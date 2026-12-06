@@ -173,6 +173,7 @@ def test_in_person_meeting_with_speaker_names(scheme, live_app, new_page):
 def test_past_sessions(scheme, live_app, new_page):
     page = new_page(*DESKTOP, scheme)
     prepare(page, live_app)
+    accept(page)
     page.goto(live_app.url + "/#past")
     expect(page.locator("#view-past .row-card.has-avatar")).to_have_count(4)
     save(page, "4-past-sessions", scheme)
