@@ -544,7 +544,7 @@ textarea { width: 100%; resize: vertical; }
   .side-list a:hover { background: var(--code-bg); }
   .side-title { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .side-meta { font-size: 12px; color: var(--muted); }
-  .side-foot { margin-top: auto; }
+  .side-foot { margin-top: auto; margin-bottom: 40px; }     /* clear of the fold-away button (fixed, bottom left) */
   .pagenav { display: none; }
 }
 

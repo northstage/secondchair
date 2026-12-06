@@ -103,8 +103,21 @@ def accept(page) -> None:
     expect(page.get_by_test_id("consent")).to_be_hidden()
 
 
+# Things the fake server and the bare CI runner would show that a real call does not: topic guesses from a
+# knowledge base lookup, stage timings of a fake model, the typed-question label, the missing speakers extra.
+HIDE_CSS = "[data-testid=topics], [data-testid=timing-strip], .thread-bar { display: none !important; }"
+HIDE_TEXT_JS = """() => {
+  for (const el of document.querySelectorAll('p, div, span')) {
+    const text = (el.textContent || '').trim();
+    if ((text.startsWith('Live answer (') || text.startsWith('speaker labels need')) && el.children.length === 0) el.style.display = 'none';
+  }
+}"""
+
+
 def save(page, name: str, scheme: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    page.add_style_tag(content=HIDE_CSS)
+    page.evaluate(HIDE_TEXT_JS)
     page.wait_for_timeout(250)
     page.screenshot(path=str(OUT / f"{name}-{scheme}.png"))
 
@@ -149,8 +162,10 @@ def test_live_answer_during_a_customer_call(scheme, live_app, new_page):
 def test_in_person_meeting_with_speaker_names(scheme, live_app, new_page):
     page = new_page(*DESKTOP, scheme)
     prepare(page, live_app)
+    accept(page)
     page.goto(live_app.url + "/#session/transcript/2026-11-30_09-15-00")
     expect(page.get_by_test_id("speakers")).to_be_visible()
+    assert "null" not in page.get_by_test_id("speakers").inner_text()
     expect(page.locator(".lines li").first).to_contain_text("Dana Demo")
     save(page, "3-meeting-speakers", scheme)
 

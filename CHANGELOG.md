@@ -14,6 +14,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ### Changed
 
+- The consent text says "the other side's audio" (it was "the interviewer's"), and the Settings link no longer sits under the fold-away button of the left bar.
 - A call added in secondchair reached the shared list an hour late: the app sent its local time without an offset and the pipeline reads that as UTC. The time now goes out as UTC.
 - Security and conduct reports can also go to devops+secondchair@northstage.io; the code of conduct no longer starts with a stray metadata block.
 - Description: the README, the package description and the repository description now present secondchair as a live assistant for any call or meeting (customer calls, interviews, meetings in the room), with its features and what it improves; the install text no longer says the repository is private.
