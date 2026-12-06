@@ -13,7 +13,7 @@ KB_DIR = Path(__file__).resolve().parent.parent / "kb"
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="secondchair", description="Live technical interview assistant")
+    parser = argparse.ArgumentParser(prog="secondchair", description="Live assistant for calls and meetings")
     sub = parser.add_subparsers(dest="command", required=True)
 
     serve = sub.add_parser("serve", help="run the local dashboard and the listening pipeline")

@@ -1,8 +1,9 @@
 # CLAUDE.md: working on secondchair
 
-secondchair is a local-first live technical interview assistant. It listens to the interviewer's side of a call
-(system audio), transcribes it on the machine, detects a technical question, and shows a short answer the candidate
-can say aloud. A second mode transcribes normal calls, and a room-microphone option transcribes meetings in person.
+secondchair is a local-first live assistant for calls and meetings. It listens to the other side of a call (system audio),
+transcribes it on the machine, detects a question, and shows a short answer the user can say aloud (customer calls, technical
+interviews and similar). A second mode transcribes normal calls, and a room-microphone option transcribes meetings in person,
+with optional speaker labels.
 Read `README.md` for the overview and `docs/ARCHITECTURE.md` for the design before changing the pipeline.
 
 If a file `CLAUDE.internal.md` exists next to this one, read it too. It holds one maintainer's private notes, it is
