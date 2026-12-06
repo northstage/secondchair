@@ -1,0 +1,667 @@
+{"question": "so, tell me how you'd test a role before it ships to the fleet", "language": "en", "expected_id": "ansible-testing-molecule", "split": "test"}
+{"question": "Which tool do people use to check Ansible roles inside a container?", "language": "en", "expected_id": "ansible-testing-molecule", "split": "test"}
+{"question": "Okay so when two places define the same Ansible variable, which one actually sticks?", "language": "en", "expected_id": "ansible-variable-precedence", "split": "dev"}
+{"question": "If I set a var in group_vars and in the play, what happens?", "language": "en", "expected_id": "ansible-variable-precedence", "split": "dev"}
+{"question": "I have a shell array and need it as JSON, how would I do that with jq?", "language": "en", "expected_id": "as1-bash-array-to-json", "split": "dev"}
+{"question": "Can you walk me through turning a list of bash values into a JSON array?", "language": "en", "expected_id": "as1-bash-array-to-json", "split": "dev"}
+{"question": "Tell me about the <( ) trick in bash for comparing two command outputs.", "language": "en", "expected_id": "as1-bash-process-substitution", "split": "dev"}
+{"question": "Can I feed a command's output to diff without writing temp files?", "language": "en", "expected_id": "as1-bash-process-substitution", "split": "dev"}
+{"question": "So, how do I make a bash script stop waiting if the user never types anything?", "language": "en", "expected_id": "as1-bash-read-timeout", "split": "test"}
+{"question": "Is there a way to give a shell read a deadline?", "language": "en", "expected_id": "as1-bash-read-timeout", "split": "test"}
+{"question": "Why does almost every cloud tool get written in Go these days?", "language": "en", "expected_id": "as1-go-cloud-native-language", "split": "dev"}
+{"question": "Why did the cloud ecosystem pick Go so heavily?", "language": "en", "expected_id": "as1-go-cloud-native-language", "split": "dev"}
+{"question": "What's the usual way to handle command-line options in a Python script, say with a dry-run switch?", "language": "en", "expected_id": "as1-python-argparse", "split": "test"}
+{"question": "How would you wire up optional flags and subcommands in a small python CLI?", "language": "en", "expected_id": "as1-python-argparse", "split": "test"}
+{"question": "Can I drive Docker from inside a Python program instead of shelling out?", "language": "en", "expected_id": "as1-python-docker-sdk", "split": "dev"}
+{"question": "How do I talk to the docker daemon from Python code?", "language": "en", "expected_id": "as1-python-docker-sdk", "split": "dev"}
+{"question": "If I need to store user passwords in Python, which hashing function should I reach for?", "language": "en", "expected_id": "as1-python-hashlib-pbkdf2", "split": "dev"}
+{"question": "How do I derive a key from a password with PBKDF2 in Python?", "language": "en", "expected_id": "as1-python-hashlib-pbkdf2", "split": "dev"}
+{"question": "Should my python tool use print statements or the standard logging library, and how do I set it up?", "language": "en", "expected_id": "as1-python-logging-practice", "split": "dev"}
+{"question": "What's the proper way to log from a Python script?", "language": "en", "expected_id": "as1-python-logging-practice", "split": "dev"}
+{"question": "Tell me about the high-level file operations module in the Python standard library.", "language": "en", "expected_id": "as1-python-shutil", "split": "test"}
+{"question": "How do I copy a whole folder or delete one with a single call in Python?", "language": "en", "expected_id": "as1-python-shutil", "split": "test"}
+{"question": "How do I make my shell script report failure to whatever called it?", "language": "en", "expected_id": "as2-bash-exit-status", "split": "test"}
+{"question": "What's the way to finish a bash script with a non-zero result?", "language": "en", "expected_id": "as2-bash-exit-status", "split": "test"}
+{"question": "If I want a bash function to run isolated, in its own process, how do I do that?", "language": "en", "expected_id": "as2-bash-function-subshell", "split": "test"}
+{"question": "Can I call a shell function inside ( ) so its variables don't leak?", "language": "en", "expected_id": "as2-bash-function-subshell", "split": "test"}
+{"question": "I want to push a local shell script onto a remote box and run it over ssh, how?", "language": "en", "expected_id": "as2-bash-ssh-remote", "split": "test"}
+{"question": "How do I execute a script on another machine without copying it there first?", "language": "en", "expected_id": "as2-bash-ssh-remote", "split": "test"}
+{"question": "Show me a tiny Groovy program with a variable in it.", "language": "en", "expected_id": "as2-groovy-simple-script", "split": "test"}
+{"question": "How do I write a basic groovy script and assign a value to a name?", "language": "en", "expected_id": "as2-groovy-simple-script", "split": "test"}
+{"question": "How do I wrap really long lines at word boundaries on the command line?", "language": "en", "expected_id": "as2-linux-fold", "split": "test"}
+{"question": "What tool breaks long text into shorter lines without cutting words?", "language": "en", "expected_id": "as2-linux-fold", "split": "test"}
+{"question": "What command gives me numbered lines for a text file?", "language": "en", "expected_id": "as2-linux-nl", "split": "dev"}
+{"question": "Is there a Linux utility that prefixes each line with a number?", "language": "en", "expected_id": "as2-linux-nl", "split": "dev"}
+{"question": "Show me how to print a file's lines in reverse order.", "language": "en", "expected_id": "as2-linux-tac", "split": "dev"}
+{"question": "Is there a cat-like command that outputs the file bottom-up?", "language": "en", "expected_id": "as2-linux-tac", "split": "dev"}
+{"question": "What's a safe way to deal with API credentials inside a python script?", "language": "en", "expected_id": "as2-python-authentication", "split": "dev"}
+{"question": "Where should a python automation keep its tokens so they don't leak?", "language": "en", "expected_id": "as2-python-authentication", "split": "dev"}
+{"question": "What's the syntax for making my own function in Python?", "language": "en", "expected_id": "as2-python-define-function", "split": "test"}
+{"question": "How do I declare a def in python with parameters and a return value?", "language": "en", "expected_id": "as2-python-define-function", "split": "test"}
+{"question": "Tell me about the property-based testing library people use with Python.", "language": "en", "expected_id": "as2-python-hypothesis", "split": "test"}
+{"question": "What is hypothesis and why would I use it for testing?", "language": "en", "expected_id": "as2-python-hypothesis", "split": "test"}
+{"question": "Is there a tool that checks type annotations in Python without running the code?", "language": "en", "expected_id": "as2-python-mypy", "split": "dev"}
+{"question": "What do people use to catch type errors in python before runtime?", "language": "en", "expected_id": "as2-python-mypy", "split": "dev"}
+{"question": "How do I keep a python project's packages separate from the system ones?", "language": "en", "expected_id": "as2-python-venv", "split": "test"}
+{"question": "What's the standard way to make an isolated environment for a python app?", "language": "en", "expected_id": "as2-python-venv", "split": "test"}
+{"question": "If the AWS bill suddenly doubled, where would you start looking, and how would you trim it without breaking things?", "language": "en", "expected_id": "aws-cost-optimisation", "split": "dev"}
+{"question": "So, tell me how you'd bring down cloud spend while keeping the service stable.", "language": "en", "expected_id": "aws-cost-optimisation", "split": "dev"}
+{"question": "If you had to lay out the network for a new production app on AWS, how would you split it up?", "language": "en", "expected_id": "aws-vpc-design", "split": "dev"}
+{"question": "Tell me how you'd structure subnets across availability zones for a live system.", "language": "en", "expected_id": "aws-vpc-design", "split": "dev"}
+{"question": "Tell me about a time a teammate and you had opposing views on something technical.", "language": "en", "expected_id": "beh-disagreement-colleague", "split": "dev"}
+{"question": "So, have you ever clashed with a coworker over an approach? How did it go?", "language": "en", "expected_id": "beh-disagreement-colleague", "split": "dev"}
+{"question": "What's a real mistake you've made at work, and how did you handle the fallout?", "language": "en", "expected_id": "beh-failure-mistake", "split": "test"}
+{"question": "Tell me about something you got wrong and had to own.", "language": "en", "expected_id": "beh-failure-mistake", "split": "test"}
+{"question": "Describe a situation where you had to get good at a new tool really fast.", "language": "en", "expected_id": "beh-learn-new-tech", "split": "test"}
+{"question": "So, how do you approach learning a system you've never touched before?", "language": "en", "expected_id": "beh-learn-new-tech", "split": "test"}
+{"question": "How do you deal with being woken up by alerts and not burning out?", "language": "en", "expected_id": "beh-on-call-stress", "split": "dev"}
+{"question": "Tell me how you cope with the strain of on-call rotations.", "language": "en", "expected_id": "beh-on-call-stress", "split": "dev"}
+{"question": "What is it about our company that made you want to apply?", "language": "en", "expected_id": "beh-why-this-company", "split": "test"}
+{"question": "So, why are you interested in working for us specifically?", "language": "en", "expected_id": "beh-why-this-company", "split": "test"}
+{"question": "What do the CIS benchmarks have to do with hardening servers and clusters?", "language": "en", "expected_id": "bp1-cis-benchmark-hardening", "split": "dev"}
+{"question": "Tell me how security hardening guides like CIS get applied in practice.", "language": "en", "expected_id": "bp1-cis-benchmark-hardening", "split": "dev"}
+{"question": "Tell me about separating the write side of a service from the read side.", "language": "en", "expected_id": "bp1-cqrs", "split": "dev"}
+{"question": "Why would someone split a system into separate models for reads and writes?", "language": "en", "expected_id": "bp1-cqrs", "split": "dev"}
+{"question": "If my database is getting hammered by reads, how do I spread the load across replicas?", "language": "en", "expected_id": "bp1-read-write-splitting", "split": "test"}
+{"question": "So, tell me how you'd send reads to standby copies while writes keep going to the main one.", "language": "en", "expected_id": "bp1-read-write-splitting", "split": "test"}
+{"question": "How would you judge how mature an organisation is at site reliability work?", "language": "en", "expected_id": "bp1-sre-maturity-model", "split": "dev"}
+{"question": "Tell me about a framework for grading reliability practices from ad hoc to advanced.", "language": "en", "expected_id": "bp1-sre-maturity-model", "split": "dev"}
+{"question": "Can you explain how systems fix themselves when an alert fires, without a human?", "language": "en", "expected_id": "bp2-auto-remediation", "split": "dev"}
+{"question": "So, how do teams script the response to common alerts so people aren't needed?", "language": "en", "expected_id": "bp2-auto-remediation", "split": "dev"}
+{"question": "Why do DevOps teams push so hard for automated tests in the pipeline?", "language": "en", "expected_id": "bp2-automated-testing-devops", "split": "dev"}
+{"question": "Tell me why tests should run automatically rather than by hand.", "language": "en", "expected_id": "bp2-automated-testing-devops", "split": "dev"}
+{"question": "How can a delivery pipeline itself enforce policy and produce audit evidence?", "language": "en", "expected_id": "bp2-compliance-in-pipeline", "split": "dev"}
+{"question": "So, tell me how you'd make compliance checks part of the release process.", "language": "en", "expected_id": "bp2-compliance-in-pipeline", "split": "dev"}
+{"question": "How do you keep third-party libraries and base images from going stale or breaking things?", "language": "en", "expected_id": "bp2-dependency-management", "split": "dev"}
+{"question": "Tell me how you'd control what versions your builds pull in.", "language": "en", "expected_id": "bp2-dependency-management", "split": "dev"}
+{"question": "Can I see what a Terraform change will cost before it gets applied?", "language": "en", "expected_id": "bp2-infracost-shift-left-cost", "split": "dev"}
+{"question": "Tell me about estimating infrastructure spend early in the review process.", "language": "en", "expected_id": "bp2-infracost-shift-left-cost", "split": "dev"}
+{"question": "What's the difference between scripted probes hitting an endpoint and collecting data from real browsers?", "language": "en", "expected_id": "bp2-synthetic-probing-vs-rum", "split": "test"}
+{"question": "So, tell me when you'd use fake transactions versus measuring actual user sessions.", "language": "en", "expected_id": "bp2-synthetic-probing-vs-rum", "split": "test"}
+{"question": "Why does everything in DevOps need to live in git?", "language": "en", "expected_id": "bp2-version-control-devops", "split": "dev"}
+{"question": "Tell me why source control is so central to a delivery workflow.", "language": "en", "expected_id": "bp2-version-control-devops", "split": "dev"}
+{"question": "How quickly should the people who write code learn whether their change worked?", "language": "en", "expected_id": "cc-a-continuous-feedback", "split": "test"}
+{"question": "So, tell me about keeping the loop short between doing something and seeing the result.", "language": "en", "expected_id": "cc-a-continuous-feedback", "split": "test"}
+{"question": "How do platform teams offer their own custom infrastructure APIs through Crossplane?", "language": "en", "expected_id": "cc-a-crossplane-xrd", "split": "test"}
+{"question": "Tell me about defining a higher-level resource in Crossplane that hides the details.", "language": "en", "expected_id": "cc-a-crossplane-xrd", "split": "test"}
+{"question": "Can I send copies of live requests to a new version without the users seeing its responses?", "language": "en", "expected_id": "cc-a-dark-traffic-mirroring", "split": "test"}
+{"question": "So, tell me about testing a new release with real traffic but no user impact.", "language": "en", "expected_id": "cc-a-dark-traffic-mirroring", "split": "test"}
+{"question": "What does it take for a system to stay up when parts of it fail?", "language": "en", "expected_id": "cc-a-high-availability", "split": "test"}
+{"question": "So, tell me what we mean by designing for uptime through component failures.", "language": "en", "expected_id": "cc-a-high-availability", "split": "test"}
+{"question": "Should we patch running machines or throw them away and build new ones?", "language": "en", "expected_id": "cc-a-immutable-infrastructure", "split": "test"}
+{"question": "Tell me about the approach where servers are never changed after they're deployed.", "language": "en", "expected_id": "cc-a-immutable-infrastructure", "split": "test"}
+{"question": "How does the trade-off between consistency and latency show up when there is no partition?", "language": "en", "expected_id": "cc-a-pacelc-theorem", "split": "dev"}
+{"question": "Tell me about the extension of CAP that covers normal operation.", "language": "en", "expected_id": "cc-a-pacelc-theorem", "split": "dev"}
+{"question": "What should I put in a write-up after an outage?", "language": "en", "expected_id": "cc-a-postmortem-sections", "split": "test"}
+{"question": "So, what's the usual layout for an incident review document?", "language": "en", "expected_id": "cc-a-postmortem-sections", "split": "test"}
+{"question": "What's the purpose of a step-by-step doc for handling a known operational problem?", "language": "en", "expected_id": "cc-a-runbook", "split": "dev"}
+{"question": "Tell me about the documents on-call people follow during an incident.", "language": "en", "expected_id": "cc-a-runbook", "split": "dev"}
+{"question": "How can infrastructure detect failures and recover without someone intervening?", "language": "en", "expected_id": "cc-a-self-healing-infrastructure", "split": "dev"}
+{"question": "So, tell me about systems that repair themselves automatically.", "language": "en", "expected_id": "cc-a-self-healing-infrastructure", "split": "dev"}
+{"question": "What's the contract-level commitment about uptime, and how does it relate to internal targets?", "language": "en", "expected_id": "cc-a-sla", "split": "dev"}
+{"question": "So, tell me what a service level agreement covers and what happens if it's breached.", "language": "en", "expected_id": "cc-a-sla", "split": "dev"}
+{"question": "What are the foundational principles behind DevOps described in the novel about IT?", "language": "en", "expected_id": "cc-a-three-ways-of-devops", "split": "dev"}
+{"question": "So, tell me about the three core principles that the DevOps books keep coming back to.", "language": "en", "expected_id": "cc-a-three-ways-of-devops", "split": "dev"}
+{"question": "How much of an engineer's week should go to repetitive manual work?", "language": "en", "expected_id": "cc-a-toil-50-percent-rule", "split": "dev"}
+{"question": "So, tell me what the guideline is for manual operational work on an SRE team.", "language": "en", "expected_id": "cc-a-toil-50-percent-rule", "split": "dev"}
+{"question": "When would I pick two identical environments over gradually replacing instances?", "language": "en", "expected_id": "cc-b-blue-green-vs-rolling", "split": "dev"}
+{"question": "So, tell me which deployment style is safer for a stateless service and why.", "language": "en", "expected_id": "cc-b-blue-green-vs-rolling", "split": "dev"}
+{"question": "Which tool scans infrastructure code for security problems before it's deployed?", "language": "en", "expected_id": "cc-b-checkov", "split": "dev"}
+{"question": "Tell me about the static checker for Terraform and CloudFormation misconfigurations.", "language": "en", "expected_id": "cc-b-checkov", "split": "dev"}
+{"question": "If I need to find out who deleted a bucket in AWS, which service has that record?", "language": "en", "expected_id": "cc-b-cloudtrail-vs-cloudwatch", "split": "dev"}
+{"question": "So, tell me which AWS logging service tracks API calls versus monitoring metrics.", "language": "en", "expected_id": "cc-b-cloudtrail-vs-cloudwatch", "split": "dev"}
+{"question": "How would someone break out of a container into the host it runs on?", "language": "en", "expected_id": "cc-b-container-escape", "split": "test"}
+{"question": "So, tell me about the ways a process inside a container can get past its isolation.", "language": "en", "expected_id": "cc-b-container-escape", "split": "test"}
+{"question": "So, tell me about splitting commands from queries in a system's design.", "language": "en", "expected_id": "cc-b-cqrs", "split": "test"}
+{"question": "Why separate the model that changes data from the one that reads it?", "language": "en", "expected_id": "cc-b-cqrs", "split": "test"}
+{"question": "When is it a good idea to stop shipping changes for a while?", "language": "en", "expected_id": "cc-b-deployment-freeze", "split": "test"}
+{"question": "So, tell me about pausing releases around sensitive periods.", "language": "en", "expected_id": "cc-b-deployment-freeze", "split": "test"}
+{"question": "What are the pieces inside a JSON web token, and is the content hidden?", "language": "en", "expected_id": "cc-b-jwt-structure", "split": "dev"}
+{"question": "So, tell me how a signed token is laid out and what it carries.", "language": "en", "expected_id": "cc-b-jwt-structure", "split": "dev"}
+{"question": "How do I query logs stored in Loki with its own language?", "language": "en", "expected_id": "cc-b-logql", "split": "dev"}
+{"question": "So, tell me about the query language for filtering logs in Grafana's log backend.", "language": "en", "expected_id": "cc-b-logql", "split": "dev"}
+{"question": "How can I stop Kubernetes from evicting too many replicas at once during maintenance?", "language": "en", "expected_id": "cc-b-pod-disruption-budget", "split": "test"}
+{"question": "So, tell me how to protect a workload during node drains.", "language": "en", "expected_id": "cc-b-pod-disruption-budget", "split": "test"}
+{"question": "Which source control systems are out there besides git?", "language": "en", "expected_id": "cc-b-popular-version-control-tools", "split": "dev"}
+{"question": "So, tell me about the version control tools teams have used over the years.", "language": "en", "expected_id": "cc-b-popular-version-control-tools", "split": "dev"}
+{"question": "So, how do you route reads to a replica and keep writes on the primary?", "language": "en", "expected_id": "cc-b-read-write-splitting", "split": "dev"}
+{"question": "Tell me about the database pattern that separates read and write traffic.", "language": "en", "expected_id": "cc-b-read-write-splitting", "split": "dev"}
+{"question": "Where can I see all my AWS security findings in one place?", "language": "en", "expected_id": "cc-b-security-hub", "split": "dev"}
+{"question": "So, tell me about the AWS service that gathers security alerts and checks against standards.", "language": "en", "expected_id": "cc-b-security-hub", "split": "dev"}
+{"question": "What guidelines are there for building apps that are easy to deploy and scale?", "language": "en", "expected_id": "cc-b-twelve-factor", "split": "dev"}
+{"question": "So, tell me about the twelve principles for cloud-friendly applications.", "language": "en", "expected_id": "cc-b-twelve-factor", "split": "dev"}
+{"question": "How can I make my Docker image builds faster by reusing earlier work?", "language": "en", "expected_id": "cc1-buildkit-cache", "split": "test"}
+{"question": "So, tell me how the newer docker builder caches intermediate results.", "language": "en", "expected_id": "cc1-buildkit-cache", "split": "test"}
+{"question": "Why do teams bother with automated build and release pipelines in the first place?", "language": "en", "expected_id": "cc1-cicd-overview", "split": "dev"}
+{"question": "So, tell me what problems an automated delivery pipeline is supposed to solve.", "language": "en", "expected_id": "cc1-cicd-overview", "split": "dev"}
+{"question": "How do I test a running web app for security holes without seeing its source?", "language": "en", "expected_id": "cc1-dast", "split": "test"}
+{"question": "Tell me about the dynamic security testing approach.", "language": "en", "expected_id": "cc1-dast", "split": "test"}
+{"question": "If one step in my workflow fails, can I let the rest of the job keep running?", "language": "en", "expected_id": "cc1-gha-continue-on-error", "split": "dev"}
+{"question": "So, tell me about allowing a failing step without marking the whole job failed.", "language": "en", "expected_id": "cc1-gha-continue-on-error", "split": "dev"}
+{"question": "How can I make a deploy wait for a human to sign off in GitHub?", "language": "en", "expected_id": "cc1-gha-environments", "split": "dev"}
+{"question": "So, tell me about approvals and restricted secrets for deployment targets.", "language": "en", "expected_id": "cc1-gha-environments", "split": "dev"}
+{"question": "What access does the automatic token in a GitHub workflow have, and how can I narrow it?", "language": "en", "expected_id": "cc1-gha-github-token", "split": "test"}
+{"question": "So, tell me how to restrict the built-in workflow credential to what it needs.", "language": "en", "expected_id": "cc1-gha-github-token", "split": "test"}
+{"question": "How do I hand credentials down to a workflow that another workflow calls?", "language": "en", "expected_id": "cc1-gha-reusable-secrets", "split": "test"}
+{"question": "So, tell me how secrets reach a called workflow.", "language": "en", "expected_id": "cc1-gha-reusable-secrets", "split": "test"}
+{"question": "What's the role of the Jenkins main node versus the machines that run builds?", "language": "en", "expected_id": "cc1-jenkins-agent-controller", "split": "dev"}
+{"question": "So, tell me how the controller and build workers divide the work in Jenkins.", "language": "en", "expected_id": "cc1-jenkins-agent-controller", "split": "dev"}
+{"question": "How do I write a Jenkins pipeline using plain Groovy instead of the declarative style?", "language": "en", "expected_id": "cc1-jenkins-scripted", "split": "test"}
+{"question": "So, tell me about the imperative pipeline syntax in Jenkins.", "language": "en", "expected_id": "cc1-jenkins-scripted", "split": "test"}
+{"question": "In a big repository with many projects, how do I avoid rebuilding everything on each commit?", "language": "en", "expected_id": "cc1-monorepo-ci", "split": "dev"}
+{"question": "So, tell me how CI can only test the parts of a monorepo that changed.", "language": "en", "expected_id": "cc1-monorepo-ci", "split": "dev"}
+{"question": "So, tell me about rolling a release out to a small slice of users and widening it step by step.", "language": "en", "expected_id": "cc1-progressive-delivery", "split": "test"}
+{"question": "How do teams gradually expose a change and watch metrics as they go?", "language": "en", "expected_id": "cc1-progressive-delivery", "split": "test"}
+{"question": "How do self-hosted GitHub runners get more capacity when the queue grows on Kubernetes?", "language": "en", "expected_id": "cc2-arc-autoscaling", "split": "test"}
+{"question": "So, tell me how the runner controller adds and removes build workers automatically.", "language": "en", "expected_id": "cc2-arc-autoscaling", "split": "test"}
+{"question": "If a canary starts failing its checks in Argo, does it undo itself?", "language": "en", "expected_id": "cc2-argo-rollouts-auto-rollback", "split": "test"}
+{"question": "So, tell me what Argo Rollouts does on its own when analysis goes bad.", "language": "en", "expected_id": "cc2-argo-rollouts-auto-rollback", "split": "test"}
+{"question": "Why would caching dependencies speed up a pipeline so much?", "language": "en", "expected_id": "cc2-caching-performance", "split": "test"}
+{"question": "So, tell me how caching shortens CI runs.", "language": "en", "expected_id": "cc2-caching-performance", "split": "test"}
+{"question": "Can I flatten an image into a single layer, and why would I?", "language": "en", "expected_id": "cc2-container-layer-squashing", "split": "test"}
+{"question": "So, tell me about merging image layers to shrink the final artifact.", "language": "en", "expected_id": "cc2-container-layer-squashing", "split": "test"}
+{"question": "So, tell me about sending live traffic to a new service in the background without answering the user from it.", "language": "en", "expected_id": "cc2-dark-launch-shadowing", "split": "dev"}
+{"question": "How do I check a new backend against production load without it affecting users?", "language": "en", "expected_id": "cc2-dark-launch-shadowing", "split": "dev"}
+{"question": "How do I measure how often my CI fails for no real reason?", "language": "en", "expected_id": "cc2-flakiness-rate", "split": "dev"}
+{"question": "So, tell me how to quantify tests and builds that fail intermittently.", "language": "en", "expected_id": "cc2-flakiness-rate", "split": "dev"}
+{"question": "What part of Flux watches git and helm repositories and pulls them down?", "language": "en", "expected_id": "cc2-flux-source-controller", "split": "dev"}
+{"question": "So, tell me about the Flux component that fetches sources.", "language": "en", "expected_id": "cc2-flux-source-controller", "split": "dev"}
+{"question": "How can I build container images inside a cluster without a privileged Docker daemon?", "language": "en", "expected_id": "cc2-kaniko-hermetic", "split": "dev"}
+{"question": "So, tell me about building images rootless in a Kubernetes pipeline.", "language": "en", "expected_id": "cc2-kaniko-hermetic", "split": "dev"}
+{"question": "Can Jenkins automatically make a pipeline for every branch in my repo?", "language": "en", "expected_id": "cc2-multibranch-pipeline", "split": "test"}
+{"question": "So, tell me about pipelines that get created per branch by scanning the repository.", "language": "en", "expected_id": "cc2-multibranch-pipeline", "split": "test"}
+{"question": "How is gradual, metric-guided rollout different from simply deploying continuously?", "language": "en", "expected_id": "cc2-progressive-delivery", "split": "test"}
+{"question": "So, tell me about releasing to users in stages, checking health at each stage.", "language": "en", "expected_id": "cc2-progressive-delivery", "split": "test"}
+{"question": "Why would I need a machine-readable statement saying a vulnerability does not apply to my product?", "language": "en", "expected_id": "cc2-vex-statement", "split": "dev"}
+{"question": "So, tell me about documents that record whether a CVE is actually exploitable in your software.", "language": "en", "expected_id": "cc2-vex-statement", "split": "dev"}
+{"question": "What's the difference between Azure's JSON templates and the newer shorter language for them?", "language": "en", "expected_id": "cl1-azure-arm-bicep", "split": "dev"}
+{"question": "So, tell me how Azure deploys resources and what Bicep brings to that.", "language": "en", "expected_id": "cl1-azure-arm-bicep", "split": "dev"}
+{"question": "How does the cycle of managing cloud spend work, with its phases?", "language": "en", "expected_id": "cl1-cloud-finops-lifecycle", "split": "dev"}
+{"question": "So, tell me about the FinOps phases for managing cloud spend.", "language": "en", "expected_id": "cl1-cloud-finops-lifecycle", "split": "dev"}
+{"question": "What does AWS offer for metrics, logs and alarms in one place?", "language": "en", "expected_id": "cl1-cloudwatch", "split": "test"}
+{"question": "So, tell me what the AWS monitoring service covers.", "language": "en", "expected_id": "cl1-cloudwatch", "split": "test"}
+{"question": "Which tools check cloud accounts for misconfigurations on an ongoing basis?", "language": "en", "expected_id": "cl1-cspm", "split": "test"}
+{"question": "So, tell me about posture management for cloud environments.", "language": "en", "expected_id": "cl1-cspm", "split": "test"}
+{"question": "How do I stop paying for CPU and memory my pods never use?", "language": "en", "expected_id": "cl1-kubernetes-right-sizing", "split": "test"}
+{"question": "So, tell me how to set resource requests based on what workloads actually consume.", "language": "en", "expected_id": "cl1-kubernetes-right-sizing", "split": "test"}
+{"question": "How can I push a new configuration to running AWS services gradually without a redeploy?", "language": "en", "expected_id": "cl2-aws-appconfig", "split": "dev"}
+{"question": "So, tell me about AWS's service for managing and rolling out runtime settings.", "language": "en", "expected_id": "cl2-aws-appconfig", "split": "dev"}
+{"question": "I have CSV files sitting in S3. Can I query them with SQL without standing up a database?", "language": "en", "expected_id": "cl2-aws-athena", "split": "test"}
+{"question": "So, tell me about the serverless query engine on top of S3 data.", "language": "en", "expected_id": "cl2-aws-athena", "split": "test"}
+{"question": "How can I manage backups for many different AWS services from one control point?", "language": "en", "expected_id": "cl2-aws-backup", "split": "test"}
+{"question": "So, tell me about the AWS service that schedules and retains backups centrally.", "language": "en", "expected_id": "cl2-aws-backup", "split": "test"}
+{"question": "How can two organisations run joint analysis on their data without exposing the underlying records?", "language": "en", "expected_id": "cl2-aws-clean-rooms", "split": "test"}
+{"question": "So, tell me about privacy-preserving collaboration on AWS datasets.", "language": "en", "expected_id": "cl2-aws-clean-rooms", "split": "test"}
+{"question": "I want an email when AWS spend jumps unexpectedly. What feature is that?", "language": "en", "expected_id": "cl2-aws-cost-anomaly-detection", "split": "dev"}
+{"question": "So, tell me about the AWS feature that flags unusual cost spikes.", "language": "en", "expected_id": "cl2-aws-cost-anomaly-detection", "split": "dev"}
+{"question": "How do I make a conversational bot on AWS?", "language": "en", "expected_id": "cl2-aws-lex", "split": "test"}
+{"question": "So, tell me about the AWS service behind voice and text chatbots.", "language": "en", "expected_id": "cl2-aws-lex", "split": "test"}
+{"question": "When I need a large data warehouse on AWS, what do I use?", "language": "en", "expected_id": "cl2-aws-redshift", "split": "dev"}
+{"question": "So, tell me about the AWS managed warehouse for big analytical workloads.", "language": "en", "expected_id": "cl2-aws-redshift", "split": "dev"}
+{"question": "Why do I sometimes see the same SQS message handled twice?", "language": "en", "expected_id": "cl2-aws-sqs-visibility-timeout", "split": "dev"}
+{"question": "So, tell me how long a queue message stays invisible to other consumers after it's pulled.", "language": "en", "expected_id": "cl2-aws-sqs-visibility-timeout", "split": "dev"}
+{"question": "How do I write a rule file for Cloud Custodian?", "language": "en", "expected_id": "cl2-cloud-custodian-policy-structure", "split": "dev"}
+{"question": "So, tell me what goes into a Cloud Custodian policy document.", "language": "en", "expected_id": "cl2-cloud-custodian-policy-structure", "split": "dev"}
+{"question": "How would I move a large Oracle database to Postgres on AWS while keeping the outage short?", "language": "en", "expected_id": "cl2-oracle-to-aurora-postgresql-migration", "split": "test"}
+{"question": "So, tell me how to switch from an old Oracle system to Aurora PostgreSQL with minimal downtime.", "language": "en", "expected_id": "cl2-oracle-to-aurora-postgresql-migration", "split": "test"}
+{"question": "How do I build real-time two-way connections through AWS API Gateway?", "language": "en", "expected_id": "cl3-api-gateway-websocket", "split": "dev"}
+{"question": "So, tell me about the WebSocket flavour of API Gateway.", "language": "en", "expected_id": "cl3-api-gateway-websocket", "split": "dev"}
+{"question": "How do companies keep their cloud setup compliant with regulations?", "language": "en", "expected_id": "cl3-cloud-compliance", "split": "dev"}
+{"question": "So, tell me how you'd prove your cloud environment meets audit requirements.", "language": "en", "expected_id": "cl3-cloud-compliance", "split": "dev"}
+{"question": "What are the different ways a cloud can be deployed, like public or on-premises mixes?", "language": "en", "expected_id": "cl3-cloud-deployment-models", "split": "dev"}
+{"question": "So, tell me about the categories of cloud hosting arrangements.", "language": "en", "expected_id": "cl3-cloud-deployment-models", "split": "dev"}
+{"question": "Which is better for running code at CloudFront's edge, the lightweight option or the full one?", "language": "en", "expected_id": "cl3-cloudfront-functions-vs-lambda-edge", "split": "dev"}
+{"question": "So, tell me how CloudFront Functions compares with Lambda running at the edge.", "language": "en", "expected_id": "cl3-cloudfront-functions-vs-lambda-edge", "split": "dev"}
+{"question": "Can data stay protected even while a cloud machine is actively computing on it?", "language": "en", "expected_id": "cl3-confidential-computing", "split": "dev"}
+{"question": "So, tell me about hardware-protected execution in cloud virtual machines.", "language": "en", "expected_id": "cl3-confidential-computing", "split": "dev"}
+{"question": "Is there a way to have DynamoDB clean out old rows on its own?", "language": "en", "expected_id": "cl3-dynamodb-ttl", "split": "test"}
+{"question": "So, tell me about the automatic expiry feature for DynamoDB items.", "language": "en", "expected_id": "cl3-dynamodb-ttl", "split": "test"}
+{"question": "Our health records and card data go into AWS. What do we have to do to stay compliant?", "language": "en", "expected_id": "cl3-hipaa-pci-storage-compliance", "split": "test"}
+{"question": "So, tell me how to store regulated medical or payment data in AWS properly.", "language": "en", "expected_id": "cl3-hipaa-pci-storage-compliance", "split": "test"}
+{"question": "What does the environmental side of the AWS architecture guidance say?", "language": "en", "expected_id": "cl3-well-architected-sustainability", "split": "test"}
+{"question": "So, tell me about the sustainability part of the AWS well-architected review.", "language": "en", "expected_id": "cl3-well-architected-sustainability", "split": "test"}
+{"question": "How do I stop a slow call in Go after a fixed amount of time?", "language": "en", "expected_id": "code-go-context-timeout", "split": "dev"}
+{"question": "Tell me how to cancel work in Go when a deadline passes.", "language": "en", "expected_id": "code-go-context-timeout", "split": "dev"}
+{"question": "Can you show me how to run jobs concurrently in Go with a fixed number of workers?", "language": "en", "expected_id": "code-go-worker-pool", "split": "test"}
+{"question": "Write a small Go program that fans work out across goroutines and gathers results.", "language": "en", "expected_id": "code-go-worker-pool", "split": "test"}
+{"question": "Write a script that goes through a log and counts how many errors happen each minute.", "language": "en", "expected_id": "code-log-errors-per-minute", "split": "test"}
+{"question": "How would you bucket error lines by minute from a log file in code?", "language": "en", "expected_id": "code-log-errors-per-minute", "split": "test"}
+{"question": "How do I cap how much disk a container can write to the node?", "language": "en", "expected_id": "ct3-k8s-ephemeral-storage", "split": "test"}
+{"question": "So, tell me about limits on temporary storage for pods.", "language": "en", "expected_id": "ct3-k8s-ephemeral-storage", "split": "test"}
+{"question": "Should I scale pods out or make them bigger, and does Kubernetes do both?", "language": "en", "expected_id": "ct3-k8s-hpa-vs-vpa", "split": "test"}
+{"question": "So, tell me the difference between horizontal and vertical autoscaling.", "language": "en", "expected_id": "ct3-k8s-hpa-vs-vpa", "split": "test"}
+{"question": "How do I make the cluster refuse images that weren't signed?", "language": "en", "expected_id": "ct3-k8s-kyverno-image-verification", "split": "test"}
+{"question": "So, tell me how to enforce image signatures at admission time.", "language": "en", "expected_id": "ct3-k8s-kyverno-image-verification", "split": "test"}
+{"question": "Why does my apply fail with a conflict, and what is that field about?", "language": "en", "expected_id": "ct3-k8s-resourceversion", "split": "test"}
+{"question": "So, tell me how Kubernetes stops two writers from clobbering each other.", "language": "en", "expected_id": "ct3-k8s-resourceversion", "split": "test"}
+{"question": "How do I change the number of copies of my app running in Kubernetes?", "language": "en", "expected_id": "ct3-k8s-scale-deployment", "split": "dev"}
+{"question": "So, tell me how to adjust replicas on a deployment.", "language": "en", "expected_id": "ct3-k8s-scale-deployment", "split": "dev"}
+{"question": "Can I run a database in Kubernetes, and what makes it different from stateless apps?", "language": "en", "expected_id": "ct3-k8s-stateful-apps", "split": "test"}
+{"question": "So, tell me how the platform handles workloads that keep data.", "language": "en", "expected_id": "ct3-k8s-stateful-apps", "split": "test"}
+{"question": "How can I make requests stay on endpoints in the same zone when possible?", "language": "en", "expected_id": "ct3-k8s-traffic-distribution", "split": "test"}
+{"question": "So, tell me about the Kubernetes setting that prefers nearby backends.", "language": "en", "expected_id": "ct3-k8s-traffic-distribution", "split": "test"}
+{"question": "Why does my volume get created in the wrong availability zone?", "language": "en", "expected_id": "ct3-k8s-volume-binding-mode", "split": "dev"}
+{"question": "So, tell me when Kubernetes actually provisions storage for a claim.", "language": "en", "expected_id": "ct3-k8s-volume-binding-mode", "split": "dev"}
+{"question": "More consumers aren't speeding up my Kafka topic. Why?", "language": "en", "expected_id": "db-kafka-partitions", "split": "test"}
+{"question": "So, tell me how partitions and consumer groups decide who reads what.", "language": "en", "expected_id": "db-kafka-partitions", "split": "test"}
+{"question": "Why does a tiny change in my code make Docker redo the whole build?", "language": "en", "expected_id": "docker-layer-cache", "split": "dev"}
+{"question": "So, tell me how Docker decides which build steps it can reuse.", "language": "en", "expected_id": "docker-layer-cache", "split": "dev"}
+{"question": "New GPU replicas take minutes before they generate their first image. What's going on?", "language": "en", "expected_id": "gpu-diffusion-cold-start", "split": "dev"}
+{"question": "So, tell me why scaling out an image model is slow to start serving.", "language": "en", "expected_id": "gpu-diffusion-cold-start", "split": "dev"}
+{"question": "What should I do when a data center GPU reports memory errors?", "language": "en", "expected_id": "gpu-ecc-errors", "split": "dev"}
+{"question": "So, tell me how you'd triage ECC faults on an accelerator.", "language": "en", "expected_id": "gpu-ecc-errors", "split": "dev"}
+{"question": "How can I tell if my GPU kernel is limited by memory bandwidth or by arithmetic?", "language": "en", "expected_id": "gpu-memory-bound-vs-compute-bound", "split": "dev"}
+{"question": "So, tell me how to figure out what's holding back a GPU workload.", "language": "en", "expected_id": "gpu-memory-bound-vs-compute-bound", "split": "dev"}
+{"question": "Why scale inference servers by how many requests are waiting instead of how busy the GPU is?", "language": "en", "expected_id": "gpu-queue-depth-autoscaling", "split": "dev"}
+{"question": "So, tell me about autoscaling model serving on the request backlog.", "language": "en", "expected_id": "gpu-queue-depth-autoscaling", "split": "dev"}
+{"question": "Which execution backend should I choose in Triton for my model?", "language": "en", "expected_id": "gpu-triton-backends-overview", "split": "dev"}
+{"question": "So, tell me how to match a model format to a Triton backend.", "language": "en", "expected_id": "gpu-triton-backends-overview", "split": "dev"}
+{"question": "How does Triton keep state across the steps of a streaming model?", "language": "en", "expected_id": "gpu-triton-sequence-batching", "split": "dev"}
+{"question": "So, tell me about serving models where each request depends on the previous one.", "language": "en", "expected_id": "gpu-triton-sequence-batching", "split": "dev"}
+{"question": "Where does git keep my password, and is the cache option any different from the store option?", "language": "en", "expected_id": "gt2-credential-store-cache", "split": "test"}
+{"question": "So, tell me how git remembers credentials and for how long.", "language": "en", "expected_id": "gt2-credential-store-cache", "split": "test"}
+{"question": "How do I force git to throw away commits nothing points to anymore?", "language": "en", "expected_id": "gt2-gc-prune-now", "split": "dev"}
+{"question": "So, tell me what garbage collection does with unreachable history.", "language": "en", "expected_id": "gt2-gc-prune-now", "split": "dev"}
+{"question": "Git history stops at a rename. How do I see a file's full past?", "language": "en", "expected_id": "gt2-log-follow", "split": "test"}
+{"question": "So, tell me how to trace one file's commits through its name changes.", "language": "en", "expected_id": "gt2-log-follow", "split": "test"}
+{"question": "How do I set up an automatic dependency update bot with a config file?", "language": "en", "expected_id": "gt2-renovate", "split": "dev"}
+{"question": "So, tell me about Renovate and its settings file.", "language": "en", "expected_id": "gt2-renovate", "split": "dev"}
+{"question": "Can I clone a repo but only grab the newest commit to save time?", "language": "en", "expected_id": "gt2-shallow-clone", "split": "test"}
+{"question": "So, tell me how to fetch just the tip of history for speed.", "language": "en", "expected_id": "gt2-shallow-clone", "split": "test"}
+{"question": "How do I turn a folder of a monorepo into its own standalone history?", "language": "en", "expected_id": "gt2-subtree-split", "split": "dev"}
+{"question": "So, tell me how git extracts a subdirectory into a separate branch.", "language": "en", "expected_id": "gt2-subtree-split", "split": "dev"}
+{"question": "How do I group tasks and handle failures in an Ansible play like try and catch?", "language": "en", "expected_id": "ia1-ansible-block-rescue", "split": "test"}
+{"question": "So, tell me how Ansible deals with errors inside a set of tasks.", "language": "en", "expected_id": "ia1-ansible-block-rescue", "split": "test"}
+{"question": "Where do I put Terraform's global CLI settings like provider mirrors?", "language": "en", "expected_id": "ia1-cli-config-terraformrc", "split": "dev"}
+{"question": "So, tell me about the per-user configuration file for the terraform binary.", "language": "en", "expected_id": "ia1-cli-config-terraformrc", "split": "dev"}
+{"question": "How do I look up an existing cloud resource from Terraform without managing it?", "language": "en", "expected_id": "ia1-data-source", "split": "dev"}
+{"question": "So, tell me how to read information about something created outside this config.", "language": "en", "expected_id": "ia1-data-source", "split": "dev"}
+{"question": "Can I bring existing resources under Terraform management declaratively in the code?", "language": "en", "expected_id": "ia1-import-block", "split": "dev"}
+{"question": "So, tell me about the import declarations added in newer Terraform versions.", "language": "en", "expected_id": "ia1-import-block", "split": "dev"}
+{"question": "Where does OpenTofu find providers and modules by default?", "language": "en", "expected_id": "ia1-opentofu-registry", "split": "test"}
+{"question": "So, tell me about the public index OpenTofu uses for providers.", "language": "en", "expected_id": "ia1-opentofu-registry", "split": "test"}
+{"question": "Can I encrypt the state file that OpenTofu writes to disk?", "language": "en", "expected_id": "ia1-opentofu-state-encryption", "split": "test"}
+{"question": "So, tell me about encrypting OpenTofu state at rest.", "language": "en", "expected_id": "ia1-opentofu-state-encryption", "split": "test"}
+{"question": "How do I supply Terraform providers when the build machines have no internet?", "language": "en", "expected_id": "ia1-provider-mirror", "split": "test"}
+{"question": "So, tell me about hosting providers locally for offline environments.", "language": "en", "expected_id": "ia1-provider-mirror", "split": "test"}
+{"question": "Is Spacelift a Terraform product, and how does it compare with Atlantis?", "language": "en", "expected_id": "ia1-spacelift", "split": "dev"}
+{"question": "So, tell me what Spacelift is for.", "language": "en", "expected_id": "ia1-spacelift", "split": "dev"}
+{"question": "How do I avoid copy-pasting the same Terraform resources across environments?", "language": "en", "expected_id": "ia1-terraform-module", "split": "dev"}
+{"question": "So, tell me about reusable packages of Terraform code.", "language": "en", "expected_id": "ia1-terraform-module", "split": "dev"}
+{"question": "How can an Ansible play run a step on a different machine than the one it targets?", "language": "en", "expected_id": "ia2-ansible-delegate-to", "split": "test"}
+{"question": "So, tell me how to pull a host out of the load balancer from within a playbook.", "language": "en", "expected_id": "ia2-ansible-delegate-to", "split": "test"}
+{"question": "How do I make sure a particular line exists in a config file using Ansible?", "language": "en", "expected_id": "ia2-ansible-lineinfile", "split": "dev"}
+{"question": "So, tell me about the Ansible module that edits single lines in text files.", "language": "en", "expected_id": "ia2-ansible-lineinfile", "split": "dev"}
+{"question": "How do I check whether someone changed a CloudFormation resource by hand?", "language": "en", "expected_id": "ia2-cfn-drift-detection", "split": "test"}
+{"question": "So, tell me how CloudFormation spots configuration that no longer matches the template.", "language": "en", "expected_id": "ia2-cfn-drift-detection", "split": "test"}
+{"question": "What are the building blocks I write inside a CloudFormation file?", "language": "en", "expected_id": "ia2-cfn-template-parts", "split": "dev"}
+{"question": "So, tell me the top-level sections of a CloudFormation template.", "language": "en", "expected_id": "ia2-cfn-template-parts", "split": "dev"}
+{"question": "Why do some Pulumi providers trail the cloud APIs while others don't?", "language": "en", "expected_id": "ia2-pulumi-native-providers", "split": "dev"}
+{"question": "So, tell me the difference between Pulumi's own providers and ones built on Terraform.", "language": "en", "expected_id": "ia2-pulumi-native-providers", "split": "dev"}
+{"question": "Is Terraform Cloud the hosted one or can I run it myself, and what's Enterprise?", "language": "en", "expected_id": "ia2-tf-cloud-enterprise", "split": "test"}
+{"question": "So, tell me about HashiCorp's managed and self-hosted Terraform offerings.", "language": "en", "expected_id": "ia2-tf-cloud-enterprise", "split": "test"}
+{"question": "Can you explain at a high level what Terraform does when I run it?", "language": "en", "expected_id": "ia2-tf-overview", "split": "test"}
+{"question": "So, tell me how Terraform turns config files into real infrastructure.", "language": "en", "expected_id": "ia2-tf-overview", "split": "test"}
+{"question": "How do I give my tool a token so it can pull modules from our private registry?", "language": "en", "expected_id": "ia2-tofu-registry-auth", "split": "dev"}
+{"question": "So, tell me how to log in to a private module source for Terraform or OpenTofu.", "language": "en", "expected_id": "ia2-tofu-registry-auth", "split": "dev"}
+{"question": "Our build agents are offline. How do they get OpenTofu providers?", "language": "en", "expected_id": "ia2-tofu-registry-mirroring", "split": "test"}
+{"question": "So, tell me how to run an internal copy of the OpenTofu provider registry.", "language": "en", "expected_id": "ia2-tofu-registry-mirroring", "split": "test"}
+{"question": "How does OpenTofu turn my passphrase into an actual encryption key for state?", "language": "en", "expected_id": "ia2-tofu-state-encryption-key", "split": "test"}
+{"question": "So, tell me about key derivation for the OpenTofu state encryption feature.", "language": "en", "expected_id": "ia2-tofu-state-encryption-key", "split": "test"}
+{"question": "One overloaded service takes down a bunch of others. How does that happen and how do I stop it?", "language": "en", "expected_id": "inc-cascading-failure", "split": "dev"}
+{"question": "So, tell me how a chain of failures spreads through services and how to contain it.", "language": "en", "expected_id": "inc-cascading-failure", "split": "dev"}
+{"question": "Suddenly nothing can find our hosts by name. What would you check first?", "language": "en", "expected_id": "inc-dns-outage", "split": "dev"}
+{"question": "So, tell me how you'd triage a sudden name-lookup failure across services.", "language": "en", "expected_id": "inc-dns-outage", "split": "dev"}
+{"question": "My pod won't start because it can't fetch its container image. What now?", "language": "en", "expected_id": "k8s-imagepullbackoff", "split": "dev"}
+{"question": "So, tell me how to diagnose a pod that keeps failing to download its image.", "language": "en", "expected_id": "k8s-imagepullbackoff", "split": "dev"}
+{"question": "How do I limit which pods are allowed to talk to each other in a cluster?", "language": "en", "expected_id": "k8s-network-policy", "split": "dev"}
+{"question": "So, tell me about the Kubernetes objects that control east-west traffic.", "language": "en", "expected_id": "k8s-network-policy", "split": "dev"}
+{"question": "A pod has been sitting in Pending for ages. How do I figure out why?", "language": "en", "expected_id": "k8s-pod-pending", "split": "test"}
+{"question": "So, tell me how you'd find out why the scheduler won't place a pod.", "language": "en", "expected_id": "k8s-pod-pending", "split": "test"}
+{"question": "What are the different health checks Kubernetes runs against containers, and what triggers a restart?", "language": "en", "expected_id": "k8s-probes", "split": "dev"}
+{"question": "So, tell me the purpose of the three probe types.", "language": "en", "expected_id": "k8s-probes", "split": "dev"}
+{"question": "What's the point of setting CPU requests versus limits on pods?", "language": "en", "expected_id": "k8s-requests-limits", "split": "test"}
+{"question": "So, tell me how resource requests and limits affect scheduling and throttling.", "language": "en", "expected_id": "k8s-requests-limits", "split": "test"}
+{"question": "Why won't my two GPUs talk directly over PCIe?", "language": "en", "expected_id": "ktn-acs-p2p", "split": "dev"}
+{"question": "So, tell me about the PCIe access control feature that can block device-to-device transfers.", "language": "en", "expected_id": "ktn-acs-p2p", "split": "dev"}
+{"question": "Is it worth changing the TCP congestion algorithm to BBR on my servers?", "language": "en", "expected_id": "ktn-bbr-congestion", "split": "dev"}
+{"question": "So, tell me whether BBR beats the default for long-distance links.", "language": "en", "expected_id": "ktn-bbr-congestion", "split": "dev"}
+{"question": "How do I reserve CPU cores for my GPU jobs, using boot options or cgroups?", "language": "en", "expected_id": "ktn-isolcpus-vs-cpuset", "split": "test"}
+{"question": "So, tell me which mechanism to pick for dedicating cores on a GPU host.", "language": "en", "expected_id": "ktn-isolcpus-vs-cpuset", "split": "test"}
+{"question": "Adding more GPUs to my training run barely helps. What do I look at?", "language": "en", "expected_id": "ktn-multigpu-scaling", "split": "dev"}
+{"question": "So, tell me why throughput doesn't grow linearly when I add accelerators.", "language": "en", "expected_id": "ktn-multigpu-scaling", "split": "dev"}
+{"question": "How do I find out where a Linux box is spending its CPU cycles?", "language": "en", "expected_id": "ktn-perf-flamegraph", "split": "test"}
+{"question": "So, tell me how to profile a running process and visualise the hot stacks.", "language": "en", "expected_id": "ktn-perf-flamegraph", "split": "test"}
+{"question": "Why do people allocate special host memory for GPU copies?", "language": "en", "expected_id": "ktn-pinned-memory", "split": "test"}
+{"question": "So, tell me the trade-off with using page-locked memory for CUDA transfers.", "language": "en", "expected_id": "ktn-pinned-memory", "split": "test"}
+{"question": "My service keeps running out of open files. How do I raise the limit under systemd?", "language": "en", "expected_id": "ktn-systemd-limits", "split": "dev"}
+{"question": "So, tell me how to set resource ceilings for a unit managed by systemd.", "language": "en", "expected_id": "ktn-systemd-limits", "split": "dev"}
+{"question": "I get \"no space left\" but df says there's room. How is that possible?", "language": "en", "expected_id": "linux-inode-exhaustion", "split": "test"}
+{"question": "So, tell me why a filesystem can refuse new files while it still has free blocks.", "language": "en", "expected_id": "linux-inode-exhaustion", "split": "test"}
+{"question": "The box feels sluggish. How would you narrow down the cause?", "language": "en", "expected_id": "linux-server-slow", "split": "dev"}
+{"question": "So, tell me how you'd track down a performance problem on a Linux server.", "language": "en", "expected_id": "linux-server-slow", "split": "dev"}
+{"question": "What's the difference between the various file timestamps in Linux?", "language": "en", "expected_id": "lx1-atime-mtime-ctime", "split": "test"}
+{"question": "So, tell me what access, modification and change times each record.", "language": "en", "expected_id": "lx1-atime-mtime-ctime", "split": "test"}
+{"question": "After a kernel update my driver stops loading. What is the mechanism that's supposed to prevent that?", "language": "en", "expected_id": "lx1-dkms", "split": "test"}
+{"question": "So, tell me about the framework that rebuilds third-party modules for new kernels.", "language": "en", "expected_id": "lx1-dkms", "split": "test"}
+{"question": "The volume is full and I need more room without taking the app down. How do I grow it?", "language": "en", "expected_id": "lx1-extend-fs-lvm", "split": "dev"}
+{"question": "So, tell me how to enlarge a logical volume and its filesystem live.", "language": "en", "expected_id": "lx1-extend-fs-lvm", "split": "dev"}
+{"question": "What's the C library difference between a typical distro and Alpine?", "language": "en", "expected_id": "lx1-glibc-musl", "split": "test"}
+{"question": "So, tell me how glibc and musl differ.", "language": "en", "expected_id": "lx1-glibc-musl", "split": "test"}
+{"question": "How do I stop application logs from filling the disk?", "language": "en", "expected_id": "lx1-logrotate", "split": "dev"}
+{"question": "So, tell me how to configure rotation for log files on Linux.", "language": "en", "expected_id": "lx1-logrotate", "split": "dev"}
+{"question": "What do the RAID numbers mean, and how do I check a software array?", "language": "en", "expected_id": "lx1-raid-levels", "split": "dev"}
+{"question": "So, tell me about the different RAID layouts and how to inspect mdadm.", "language": "en", "expected_id": "lx1-raid-levels", "split": "dev"}
+{"question": "How can I look back at what the machine was doing last night?", "language": "en", "expected_id": "lx1-sar-sysstat", "split": "dev"}
+{"question": "So, tell me about the tool that records historical system statistics.", "language": "en", "expected_id": "lx1-sar-sysstat", "split": "dev"}
+{"question": "Connections are getting dropped under load even though the app is up. How would I see if the listen queue is the problem?", "language": "en", "expected_id": "lx1-tcp-accept-queue-overflow", "split": "dev"}
+{"question": "So, tell me how to tell that a server's accept backlog is overflowing.", "language": "en", "expected_id": "lx1-tcp-accept-queue-overflow", "split": "dev"}
+{"question": "Why does forking a huge process not take long, even though it copies memory?", "language": "en", "expected_id": "lx2-cow-fork", "split": "dev"}
+{"question": "So, tell me how memory pages are shared after a fork until one side writes.", "language": "en", "expected_id": "lx2-cow-fork", "split": "dev"}
+{"question": "How do I reserve large memory pages for a database on Linux?", "language": "en", "expected_id": "lx2-hugepages", "split": "test"}
+{"question": "So, tell me about huge pages and how to set how many there are.", "language": "en", "expected_id": "lx2-hugepages", "split": "test"}
+{"question": "What runs before my program's main function to load its shared libraries?", "language": "en", "expected_id": "lx2-ld-so-dynamic-linker", "split": "test"}
+{"question": "So, tell me what the runtime linker does at program start.", "language": "en", "expected_id": "lx2-ld-so-dynamic-linker", "split": "test"}
+{"question": "Which commands show me my block devices and filesystem identifiers?", "language": "en", "expected_id": "lx2-lsblk-blkid", "split": "dev"}
+{"question": "So, tell me how to inspect disks, partitions and UUIDs on Linux.", "language": "en", "expected_id": "lx2-lsblk-blkid", "split": "dev"}
+{"question": "How do macvlan and ipvlan differ for giving containers their own network identity?", "language": "en", "expected_id": "lx2-macvlan-ipvlan", "split": "test"}
+{"question": "So, tell me when I'd choose macvlan over ipvlan.", "language": "en", "expected_id": "lx2-macvlan-ipvlan", "split": "test"}
+{"question": "How do threads differ from processes in the Linux kernel?", "language": "en", "expected_id": "lx2-pthread-vs-process", "split": "test"}
+{"question": "So, tell me whether threads share their address space in Linux.", "language": "en", "expected_id": "lx2-pthread-vs-process", "split": "test"}
+{"question": "How does Linux protect a listening socket when half-open connections pile up?", "language": "en", "expected_id": "lx2-syn-cookies", "split": "dev"}
+{"question": "So, tell me about the defence against SYN flood attacks in the kernel.", "language": "en", "expected_id": "lx2-syn-cookies", "split": "dev"}
+{"question": "My file watcher errors out saying no space left. What limit is that?", "language": "en", "expected_id": "lx2-sysctl-inotify-watches", "split": "test"}
+{"question": "So, tell me about the kernel cap on how many files can be watched.", "language": "en", "expected_id": "lx2-sysctl-inotify-watches", "split": "test"}
+{"question": "What do the different memory overcommit settings in Linux actually do?", "language": "en", "expected_id": "lx2-sysctl-overcommit-memory", "split": "dev"}
+{"question": "So, tell me why malloc can succeed and the process still gets killed later.", "language": "en", "expected_id": "lx2-sysctl-overcommit-memory", "split": "dev"}
+{"question": "How do I track down a memory leak in my C program?", "language": "en", "expected_id": "lx2-valgrind-memcheck", "split": "test"}
+{"question": "So, tell me how valgrind helps find leaks and invalid memory access.", "language": "en", "expected_id": "lx2-valgrind-memcheck", "split": "test"}
+{"question": "Why do I get one page for many identical replicas? How does Alertmanager collapse them?", "language": "en", "expected_id": "mo1-alert-fingerprinting-dedup", "split": "dev"}
+{"question": "So, tell me how Prometheus alerts are identified and merged.", "language": "en", "expected_id": "mo1-alert-fingerprinting-dedup", "split": "dev"}
+{"question": "How do I stop a bad alerting config from getting deployed?", "language": "en", "expected_id": "mo1-alertmanager-config-cicd", "split": "dev"}
+{"question": "So, tell me how to test Prometheus rules and Alertmanager config in a pipeline.", "language": "en", "expected_id": "mo1-alertmanager-config-cicd", "split": "dev"}
+{"question": "How do I change what the Slack alert text looks like?", "language": "en", "expected_id": "mo1-alertmanager-notification-template", "split": "test"}
+{"question": "So, tell me how to customise alert notification messages in Alertmanager.", "language": "en", "expected_id": "mo1-alertmanager-notification-template", "split": "test"}
+{"question": "What's the successor to Grafana Agent, and what is it used for?", "language": "en", "expected_id": "mo1-alloy-grafana-agent", "split": "test"}
+{"question": "So, tell me about Alloy and where it fits next to the OpenTelemetry collector.", "language": "en", "expected_id": "mo1-alloy-grafana-agent", "split": "test"}
+{"question": "How do I run an ad hoc query against my data in Grafana without building a dashboard?", "language": "en", "expected_id": "mo1-grafana-explore", "split": "dev"}
+{"question": "So, tell me about the free-form query view in Grafana.", "language": "en", "expected_id": "mo1-grafana-explore", "split": "dev"}
+{"question": "How do I attach a timestamped note to a trace span in OpenTelemetry?", "language": "en", "expected_id": "mo1-otel-span-events", "split": "test"}
+{"question": "So, tell me about recording events inside a span.", "language": "en", "expected_id": "mo1-otel-span-events", "split": "test"}
+{"question": "How do I compute the share of requests returning server errors in Prometheus?", "language": "en", "expected_id": "mo1-promql-error-rate", "split": "dev"}
+{"question": "So, tell me the PromQL for a 5xx percentage.", "language": "en", "expected_id": "mo1-promql-error-rate", "split": "dev"}
+{"question": "How do I keep a fixed fraction of traces so that the same trace is kept across services?", "language": "en", "expected_id": "mo1-traceid-ratio-sampler", "split": "test"}
+{"question": "So, tell me about deterministic trace sampling by trace ID.", "language": "en", "expected_id": "mo1-traceid-ratio-sampler", "split": "test"}
+{"question": "I want Alertmanager to emit structured logs. How do I switch the format?", "language": "en", "expected_id": "mo2-am-log-format", "split": "dev"}
+{"question": "So, tell me how to get Alertmanager logs in JSON.", "language": "en", "expected_id": "mo2-am-log-format", "split": "dev"}
+{"question": "How do I route alerts into a Microsoft Teams channel?", "language": "en", "expected_id": "mo2-am-msteams", "split": "dev"}
+{"question": "So, tell me how to configure Alertmanager for Teams notifications.", "language": "en", "expected_id": "mo2-am-msteams", "split": "dev"}
+{"question": "How do I get Alertmanager to open incidents in Opsgenie?", "language": "en", "expected_id": "mo2-am-opsgenie", "split": "dev"}
+{"question": "So, tell me how to wire Alertmanager up to Opsgenie.", "language": "en", "expected_id": "mo2-am-opsgenie", "split": "dev"}
+{"question": "When do I need Logstash and when is Filebeat enough?", "language": "en", "expected_id": "mo2-elk-logstash-vs-filebeat", "split": "dev"}
+{"question": "So, tell me the difference between the two log shipping tools in the Elastic stack.", "language": "en", "expected_id": "mo2-elk-logstash-vs-filebeat", "split": "dev"}
+{"question": "My Elasticsearch searches are slow. What can I change?", "language": "en", "expected_id": "mo2-elk-optimize-queries", "split": "dev"}
+{"question": "So, tell me how to speed up queries against an Elastic cluster.", "language": "en", "expected_id": "mo2-elk-optimize-queries", "split": "dev"}
+{"question": "How do I manage Grafana data sources and dashboards from files instead of the UI?", "language": "en", "expected_id": "mo2-grafana-provisioning", "split": "dev"}
+{"question": "So, tell me how to set Grafana up from config files.", "language": "en", "expected_id": "mo2-grafana-provisioning", "split": "dev"}
+{"question": "How long should I keep logs, and what does compliance say about it?", "language": "en", "expected_id": "mo2-logs-retention", "split": "test"}
+{"question": "So, tell me how I'd decide how long logs should live so an auditor is happy.", "language": "en", "expected_id": "mo2-logs-retention", "split": "test"}
+{"question": "How do I carry a key-value value along through all the calls in a trace?", "language": "en", "expected_id": "mo2-otel-baggage", "split": "dev"}
+{"question": "So, tell me about the propagation header for context values in OpenTelemetry.", "language": "en", "expected_id": "mo2-otel-baggage", "split": "dev"}
+{"question": "Can the OpenTelemetry collector scrape my Prometheus endpoints?", "language": "en", "expected_id": "mo2-otel-prometheus-receiver", "split": "dev"}
+{"question": "So, tell me about using Prometheus-style scraping inside the collector.", "language": "en", "expected_id": "mo2-otel-prometheus-receiver", "split": "dev"}
+{"question": "What does adding the bool keyword do to a PromQL comparison?", "language": "en", "expected_id": "mo2-prom-bool-comparison", "split": "test"}
+{"question": "So, tell me how a comparison can return numbers instead of filtering series.", "language": "en", "expected_id": "mo2-prom-bool-comparison", "split": "test"}
+{"question": "Is there a way to get the hour or weekday inside a PromQL expression?", "language": "en", "expected_id": "mo2-prom-date-functions", "split": "dev"}
+{"question": "So, tell me about the date helper functions in PromQL.", "language": "en", "expected_id": "mo2-prom-date-functions", "split": "dev"}
+{"question": "Which Prometheus metric type should I use to get latency percentiles, and can I combine them?", "language": "en", "expected_id": "mo2-prom-histogram-summary", "split": "dev"}
+{"question": "So, tell me the difference between histograms and summaries in Prometheus.", "language": "en", "expected_id": "mo2-prom-histogram-summary", "split": "dev"}
+{"question": "How do I know my Prometheus server is healthy, and where do I look in Grafana?", "language": "en", "expected_id": "mo2-prom-monitor-itself", "split": "dev"}
+{"question": "So, tell me how to watch the monitoring stack itself.", "language": "en", "expected_id": "mo2-prom-monitor-itself", "split": "dev"}
+{"question": "Prometheus is outgrowing a single machine. What are my options?", "language": "en", "expected_id": "mo2-prom-scaling", "split": "dev"}
+{"question": "So, tell me how to split the metric load across multiple Prometheus instances.", "language": "en", "expected_id": "mo2-prom-scaling", "split": "dev"}
+{"question": "Before a host sends a frame to a neighbour on the LAN, what lookup happens?", "language": "en", "expected_id": "nr1-arp-how-it-works", "split": "test"}
+{"question": "So, tell me how a machine learns the hardware address behind an IP on its subnet.", "language": "en", "expected_id": "nr1-arp-how-it-works", "split": "test"}
+{"question": "Two machines keep swapping MAC addresses for the same IP. What's the likely cause?", "language": "en", "expected_id": "nr1-duplicate-ip-troubleshoot", "split": "test"}
+{"question": "So, tell me about symptoms of an IP conflict on a local network.", "language": "en", "expected_id": "nr1-duplicate-ip-troubleshoot", "split": "test"}
+{"question": "Why is the Ethernet frame size limited the way it is?", "language": "en", "expected_id": "nr1-ethernet-min-max-size", "split": "dev"}
+{"question": "So, tell me about the minimum frame length and the usual payload limit on Ethernet.", "language": "en", "expected_id": "nr1-ethernet-min-max-size", "split": "dev"}
+{"question": "How do IPv6 hosts figure out link-layer addresses without ARP?", "language": "en", "expected_id": "nr1-ndp-replaces-arp", "split": "test"}
+{"question": "So, tell me about neighbour discovery in IPv6.", "language": "en", "expected_id": "nr1-ndp-replaces-arp", "split": "test"}
+{"question": "Can you work out the network and broadcast addresses for 10.0.1.200 with a 26-bit mask?", "language": "en", "expected_id": "nr1-subnet-worked-example", "split": "dev"}
+{"question": "So, tell me how to do the CIDR math for a /26 block.", "language": "en", "expected_id": "nr1-subnet-worked-example", "split": "dev"}
+{"question": "How does the default Linux TCP algorithm grow its window?", "language": "en", "expected_id": "nr2-cubic-growth", "split": "test"}
+{"question": "So, tell me about the cubic function used for congestion window growth.", "language": "en", "expected_id": "nr2-cubic-growth", "split": "test"}
+{"question": "Why is my transfer capped even though the link is fast, and how do I size the buffers?", "language": "en", "expected_id": "nr2-socket-buffers-bdp", "split": "dev"}
+{"question": "So, tell me how to size TCP buffers for a high round-trip path.", "language": "en", "expected_id": "nr2-socket-buffers-bdp", "split": "dev"}
+{"question": "What is the TCP timestamp option for, and why keep it enabled?", "language": "en", "expected_id": "nr2-tcp-timestamps-paws", "split": "dev"}
+{"question": "So, tell me about the wrapped sequence number protection in TCP.", "language": "en", "expected_id": "nr2-tcp-timestamps-paws", "split": "dev"}
+{"question": "Connections reset only when traffic peaks. How do I track down the reason?", "language": "en", "expected_id": "nr2-ts-connection-resets-under-load", "split": "test"}
+{"question": "So, tell me how to find where connection resets come from during busy periods.", "language": "en", "expected_id": "nr2-ts-connection-resets-under-load", "split": "test"}
+{"question": "The capture shows the receiver window at zero and the transfer freezes. Explain.", "language": "en", "expected_id": "nr2-zero-window-stall", "split": "test"}
+{"question": "So, tell me what it means when a TCP peer stops accepting data.", "language": "en", "expected_id": "nr2-zero-window-stall", "split": "test"}
+{"question": "Every request is slow at the start because name lookups drag. Where do I begin?", "language": "en", "expected_id": "nr3-dns-slow-lookup-triage", "split": "test"}
+{"question": "So, tell me how you'd narrow down slow DNS resolution.", "language": "en", "expected_id": "nr3-dns-slow-lookup-triage", "split": "test"}
+{"question": "What do SRV and TXT records actually carry in practice?", "language": "en", "expected_id": "nr3-dns-srv-txt-usage", "split": "test"}
+{"question": "So, tell me the real-world uses of these DNS record types.", "language": "en", "expected_id": "nr3-dns-srv-txt-usage", "split": "test"}
+{"question": "People are getting around our CDN and WAF by hitting the backend directly. How do I close that?", "language": "en", "expected_id": "nr3-edge-origin-lockdown", "split": "test"}
+{"question": "So, tell me how to make sure only the edge can reach the origin.", "language": "en", "expected_id": "nr3-edge-origin-lockdown", "split": "test"}
+{"question": "When would I want a load balancer to pin a user to one backend, and what does that cost?", "language": "en", "expected_id": "nr3-lb-sticky-sessions-tradeoffs", "split": "dev"}
+{"question": "So, tell me the downsides of session affinity on a load balancer.", "language": "en", "expected_id": "nr3-lb-sticky-sessions-tradeoffs", "split": "dev"}
+{"question": "How do I swap out service certificates without causing handshake failures between services?", "language": "en", "expected_id": "nr3-mtls-client-cert-rotation", "split": "test"}
+{"question": "So, tell me how to rotate mutual TLS credentials smoothly.", "language": "en", "expected_id": "nr3-mtls-client-cert-rotation", "split": "test"}
+{"question": "Nginx keeps opening a fresh socket for every request to my backend. How do I fix it?", "language": "en", "expected_id": "nr3-nginx-upstream-keepalive-setup", "split": "dev"}
+{"question": "So, tell me how to reuse upstream connections in nginx.", "language": "en", "expected_id": "nr3-nginx-upstream-keepalive-setup", "split": "dev"}
+{"question": "Does no-cache mean the browser won't store anything? And when is no-store right?", "language": "en", "expected_id": "nr3-no-store-vs-no-cache", "split": "test"}
+{"question": "So, tell me the difference between these two Cache-Control directives.", "language": "en", "expected_id": "nr3-no-store-vs-no-cache", "split": "test"}
+{"question": "The site works in a browser but a Java client complains about the issuer. What's wrong?", "language": "en", "expected_id": "nr3-tls-missing-intermediate-chain", "split": "dev"}
+{"question": "So, tell me why one client trusts a certificate and another rejects it.", "language": "en", "expected_id": "nr3-tls-missing-intermediate-chain", "split": "dev"}
+{"question": "Is the early data feature in TLS 1.3 safe for any request?", "language": "en", "expected_id": "nr3-tls13-0rtt-replay-safety", "split": "test"}
+{"question": "So, tell me the replay risk with 0-RTT and which methods are okay for it.", "language": "en", "expected_id": "nr3-tls13-0rtt-replay-safety", "split": "test"}
+{"question": "How do I find which rule dropped a connection using VPC flow logs?", "language": "en", "expected_id": "nr4-aws-flow-logs-reject", "split": "test"}
+{"question": "So, tell me how to read REJECT records to locate a blocked flow.", "language": "en", "expected_id": "nr4-aws-flow-logs-reject", "split": "test"}
+{"question": "My IPv6 instances need outbound access but no inbound. What's the AWS way?", "language": "en", "expected_id": "nr4-aws-ipv6-egress-only", "split": "dev"}
+{"question": "So, tell me how IPv6 workloads get out to the internet in a VPC.", "language": "en", "expected_id": "nr4-aws-ipv6-egress-only", "split": "dev"}
+{"question": "The NAT bill is shocking. How would you bring it down?", "language": "en", "expected_id": "nr4-aws-nat-gateway-cost", "split": "dev"}
+{"question": "So, tell me why NAT gateways get expensive and what to do about it.", "language": "en", "expected_id": "nr4-aws-nat-gateway-cost", "split": "dev"}
+{"question": "Which EC2 placement strategy do I pick for low latency versus fault isolation?", "language": "en", "expected_id": "nr4-aws-placement-groups", "split": "test"}
+{"question": "So, tell me the three placement group types and when each applies.", "language": "en", "expected_id": "nr4-aws-placement-groups", "split": "test"}
+{"question": "We're building a thousand-node cluster. Which network plugin would you choose?", "language": "en", "expected_id": "nr5-cni-choice-1000-nodes", "split": "test"}
+{"question": "So, tell me how you'd pick a pod networking plugin at that scale.", "language": "en", "expected_id": "nr5-cni-choice-1000-nodes", "split": "test"}
+{"question": "CoreDNS keeps struggling as the cluster grows. How many replicas and what tuning?", "language": "en", "expected_id": "nr5-coredns-capacity", "split": "test"}
+{"question": "So, tell me how to scale cluster DNS for heavy query loads.", "language": "en", "expected_id": "nr5-coredns-capacity", "split": "test"}
+{"question": "Why can containers find each other by name on my own network but not on the default one?", "language": "en", "expected_id": "nr5-docker-user-bridge-dns", "split": "test"}
+{"question": "So, tell me about built-in DNS in user-defined Docker networks.", "language": "en", "expected_id": "nr5-docker-user-bridge-dns", "split": "test"}
+{"question": "Which backend should kube-proxy use on a big cluster, iptables or nftables?", "language": "en", "expected_id": "nr5-iptables-vs-nftables-kube-proxy", "split": "dev"}
+{"question": "So, tell me how the two kube-proxy modes compare for large clusters.", "language": "en", "expected_id": "nr5-iptables-vs-nftables-kube-proxy", "split": "dev"}
+{"question": "Should we drop kube-proxy and use an eBPF datapath instead?", "language": "en", "expected_id": "nr5-kube-proxy-replacement-decision", "split": "test"}
+{"question": "So, tell me the trade-offs of replacing kube-proxy.", "language": "en", "expected_id": "nr5-kube-proxy-replacement-decision", "split": "test"}
+{"question": "What do I get from mTLS in a mesh besides encrypting the traffic?", "language": "en", "expected_id": "nr5-mesh-mtls-value", "split": "dev"}
+{"question": "So, tell me what a mesh gives each service in the way of a verifiable identity.", "language": "en", "expected_id": "nr5-mesh-mtls-value", "split": "dev"}
+{"question": "Why would I attach an eBPF program at XDP rather than at tc?", "language": "en", "expected_id": "nr5-xdp-vs-tc-hooks", "split": "test"}
+{"question": "So, tell me where in the kernel the different eBPF hooks sit.", "language": "en", "expected_id": "nr5-xdp-vs-tc-hooks", "split": "test"}
+{"question": "NCCL is talking over the wrong NIC. How do I force it onto the fast one?", "language": "en", "expected_id": "nr6-nccl-wrong-interface", "split": "test"}
+{"question": "So, tell me how to point NCCL at the right network device.", "language": "en", "expected_id": "nr6-nccl-wrong-interface", "split": "test"}
+{"question": "When does NCCL choose a ring or a tree for reductions?", "language": "en", "expected_id": "nr6-ring-vs-tree-choice", "split": "dev"}
+{"question": "So, tell me how the collective algorithms differ depending on message size.", "language": "en", "expected_id": "nr6-ring-vs-tree-choice", "split": "dev"}
+{"question": "How do I mark RoCE traffic so the switches treat it as lossless?", "language": "en", "expected_id": "nr6-roce-dscp-traffic-class", "split": "dev"}
+{"question": "So, tell me how DSCP values map onto RDMA priority classes.", "language": "en", "expected_id": "nr6-roce-dscp-traffic-class", "split": "dev"}
+{"question": "My RDMA training job sees packet loss. Where should I start looking?", "language": "en", "expected_id": "nr6-roce-packet-drops-triage", "split": "dev"}
+{"question": "So, tell me how to chase down drops on a RoCE fabric.", "language": "en", "expected_id": "nr6-roce-packet-drops-triage", "split": "dev"}
+{"question": "How do I distribute video streams across GPU nodes in several regions?", "language": "en", "expected_id": "nr6-streaming-media-lb", "split": "test"}
+{"question": "So, tell me how to send viewers to the closest generation node without losing their session.", "language": "en", "expected_id": "nr6-streaming-media-lb", "split": "test"}
+{"question": "Only one region has bad latency from our servers. How do I narrow it down?", "language": "en", "expected_id": "nr7-s-high-latency-one-region", "split": "dev"}
+{"question": "So, tell me how you'd investigate slowness toward a single destination.", "language": "en", "expected_id": "nr7-s-high-latency-one-region", "split": "dev"}
+{"question": "It works from my own machine but times out on the cloud VM. What do I check?", "language": "en", "expected_id": "nr7-s-works-on-laptop-not-vm", "split": "test"}
+{"question": "So, tell me how to find the difference between my laptop and the server.", "language": "en", "expected_id": "nr7-s-works-on-laptop-not-vm", "split": "test"}
+{"question": "How can I check whether another host already uses this IP on my LAN?", "language": "en", "expected_id": "nr7-tool-arping-duplicate-address", "split": "dev"}
+{"question": "So, tell me how to use ARP to detect a clash.", "language": "en", "expected_id": "nr7-tool-arping-duplicate-address", "split": "dev"}
+{"question": "Something sent a reset on my connection. How do I work out which side?", "language": "en", "expected_id": "nr7-tool-find-the-reset", "split": "dev"}
+{"question": "So, tell me how to find where a TCP reset originated in a capture.", "language": "en", "expected_id": "nr7-tool-find-the-reset", "split": "dev"}
+{"question": "Can flow logs confirm a packet was dropped, and what can't they tell me?", "language": "en", "expected_id": "nr7-tool-flow-logs-prove", "split": "test"}
+{"question": "So, tell me the limits of VPC flow logs for debugging.", "language": "en", "expected_id": "nr7-tool-flow-logs-prove", "split": "test"}
+{"question": "How do I see which firewall rule matched a packet on Linux?", "language": "en", "expected_id": "nr7-tool-nftables-trace", "split": "test"}
+{"question": "So, tell me how to trace a packet through nft rules.", "language": "en", "expected_id": "nr7-tool-nftables-trace", "split": "test"}
+{"question": "The static analysis says the path is open, but traffic still fails. What's going on?", "language": "en", "expected_id": "nr7-tool-reachability-analyzer-limits", "split": "dev"}
+{"question": "So, tell me what a reachability check on AWS does not cover.", "language": "en", "expected_id": "nr7-tool-reachability-analyzer-limits", "split": "dev"}
+{"question": "What tcpdump expression limits the capture to one host on one port?", "language": "en", "expected_id": "nr7-tool-tcpdump-host-port-filter", "split": "dev"}
+{"question": "So, tell me how to write a packet filter for a host and port pair.", "language": "en", "expected_id": "nr7-tool-tcpdump-host-port-filter", "split": "dev"}
+{"question": "When do I have to use the DNS challenge instead of the HTTP one for certificates?", "language": "en", "expected_id": "ns1-acme-http01-dns01", "split": "dev"}
+{"question": "So, tell me how the two ACME validation methods differ.", "language": "en", "expected_id": "ns1-acme-http01-dns01", "split": "dev"}
+{"question": "Can I narrow what an assumed role may do for one session in AWS?", "language": "en", "expected_id": "ns1-aws-iam-session-policies", "split": "dev"}
+{"question": "So, tell me about policies that restrict a temporary role session.", "language": "en", "expected_id": "ns1-aws-iam-session-policies", "split": "dev"}
+{"question": "Is there a Python toolkit for writing eBPF programs?", "language": "en", "expected_id": "ns1-bcc-ebpf", "split": "test"}
+{"question": "So, tell me about the BPF compiler collection and its tools.", "language": "en", "expected_id": "ns1-bcc-ebpf", "split": "test"}
+{"question": "How do attackers redirect internet traffic by announcing other people's prefixes?", "language": "en", "expected_id": "ns1-bgp-route-hijacking", "split": "dev"}
+{"question": "So, tell me about route hijacks in the global routing system.", "language": "en", "expected_id": "ns1-bgp-route-hijacking", "split": "dev"}
+{"question": "Why do people prefer elliptic curves over RSA these days?", "language": "en", "expected_id": "ns1-ecc-vs-rsa", "split": "test"}
+{"question": "So, tell me how ECC and RSA compare in key size and speed.", "language": "en", "expected_id": "ns1-ecc-vs-rsa", "split": "test"}
+{"question": "What issues short-lived certificates in Sigstore, and how?", "language": "en", "expected_id": "ns1-fulcio-ca", "split": "test"}
+{"question": "So, tell me about the certificate authority that Sigstore uses for signing identities.", "language": "en", "expected_id": "ns1-fulcio-ca", "split": "test"}
+{"question": "Why should I strip root privileges from a container's processes?", "language": "en", "expected_id": "ns1-linux-capabilities-drop", "split": "test"}
+{"question": "So, tell me about dropping Linux capabilities for containers.", "language": "en", "expected_id": "ns1-linux-capabilities-drop", "split": "test"}
+{"question": "How does a single IP address serve many TLS sites with different certs?", "language": "en", "expected_id": "ns1-sni", "split": "test"}
+{"question": "So, tell me about the TLS extension that names the host being requested.", "language": "en", "expected_id": "ns1-sni", "split": "test"}
+{"question": "How do workloads prove who they are without carrying static secrets?", "language": "en", "expected_id": "ns1-spiffe-spire-workload-identity", "split": "dev"}
+{"question": "So, tell me about SPIFFE identities and how SPIRE attests workloads.", "language": "en", "expected_id": "ns1-spiffe-spire-workload-identity", "split": "dev"}
+{"question": "How does an attacker push a browser from HTTPS down to plain HTTP?", "language": "en", "expected_id": "ns1-ssl-stripping", "split": "dev"}
+{"question": "So, tell me about the downgrade attack and how HSTS helps.", "language": "en", "expected_id": "ns1-ssl-stripping", "split": "dev"}
+{"question": "What can I scan with Trivy and what kind of findings does it report?", "language": "en", "expected_id": "ns1-trivy-scan-types", "split": "dev"}
+{"question": "So, tell me about the Trivy scanner's targets.", "language": "en", "expected_id": "ns1-trivy-scan-types", "split": "dev"}
+{"question": "How do big networks decide which path to send traffic on?", "language": "en", "expected_id": "ns2-bgp", "split": "test"}
+{"question": "So, tell me how the internet's routing protocol chooses routes between autonomous systems.", "language": "en", "expected_id": "ns2-bgp", "split": "test"}
+{"question": "How do signatures in DNS help stop forged answers?", "language": "en", "expected_id": "ns2-dnssec", "split": "dev"}
+{"question": "So, tell me how DNSSEC protects resolvers from spoofed records.", "language": "en", "expected_id": "ns2-dnssec", "split": "dev"}
+{"question": "Can another program subscribe to Falco's detections in real time?", "language": "en", "expected_id": "ns2-falco-grpc-output", "split": "dev"}
+{"question": "So, tell me about Falco's streaming interface for alerts.", "language": "en", "expected_id": "ns2-falco-grpc-output", "split": "dev"}
+{"question": "Where do Falco alerts go after they're raised, and how do I get them to chat?", "language": "en", "expected_id": "ns2-falcosidekick", "split": "test"}
+{"question": "So, tell me about the companion that forwards Falco events to other systems.", "language": "en", "expected_id": "ns2-falcosidekick", "split": "test"}
+{"question": "What kinds of firewalls exist, and how do stateless and stateful differ?", "language": "en", "expected_id": "ns2-firewall-types", "split": "test"}
+{"question": "So, tell me about the layers firewalls operate at and how they track connections.", "language": "en", "expected_id": "ns2-firewall-types", "split": "test"}
+{"question": "How do I apply a Gatekeeper rule to specific resources and decide if it blocks or just warns?", "language": "en", "expected_id": "ns2-gatekeeper-constraint", "split": "dev"}
+{"question": "So, tell me what a Gatekeeper constraint is and its enforcement modes.", "language": "en", "expected_id": "ns2-gatekeeper-constraint", "split": "dev"}
+{"question": "What's the point of planting a fake machine to catch intruders?", "language": "en", "expected_id": "ns2-honeypot", "split": "dev"}
+{"question": "So, tell me how honeypots lure and catch attackers.", "language": "en", "expected_id": "ns2-honeypot", "split": "dev"}
+{"question": "How does HTTP/2 make header blocks smaller over a connection?", "language": "en", "expected_id": "ns2-hpack", "split": "test"}
+{"question": "So, tell me about the header compression scheme used with HTTP/2.", "language": "en", "expected_id": "ns2-hpack", "split": "test"}
+{"question": "How do I stop something inside a pod from writing to its own filesystem?", "language": "en", "expected_id": "ns2-k8s-readonly-rootfs", "split": "test"}
+{"question": "So, tell me about making the container root filesystem immutable.", "language": "en", "expected_id": "ns2-k8s-readonly-rootfs", "split": "test"}
+{"question": "How does someone sit between two parties and read or change their traffic?", "language": "en", "expected_id": "ns2-mitm", "split": "test"}
+{"question": "So, tell me how interception attacks work and how encryption defends against them.", "language": "en", "expected_id": "ns2-mitm", "split": "test"}
+{"question": "Which web application security issues show up most often?", "language": "en", "expected_id": "ns2-owasp-top-10", "split": "test"}
+{"question": "So, tell me about the standard list of critical web risks.", "language": "en", "expected_id": "ns2-owasp-top-10", "split": "test"}
+{"question": "How do the keys get derived step by step in TLS 1.3?", "language": "en", "expected_id": "ns2-tls13-key-schedule", "split": "test"}
+{"question": "So, tell me about the derivation chain of secrets in TLS 1.3.", "language": "en", "expected_id": "ns2-tls13-key-schedule", "split": "test"}
+{"question": "How would you decide between caching patterns for a read-heavy service?", "language": "en", "expected_id": "sd-caching-strategies", "split": "test"}
+{"question": "So, tell me how to keep cache and database in step, and what a stampede is.", "language": "en", "expected_id": "sd-caching-strategies", "split": "test"}
+{"question": "How would you architect a shared build and deploy system for an entire engineering org?", "language": "en", "expected_id": "sd-ci-cd-platform", "split": "test"}
+{"question": "So, tell me how you'd design a pipeline platform used by many teams.", "language": "en", "expected_id": "sd-ci-cd-platform", "split": "test"}
+{"question": "How would you throttle clients on a public API?", "language": "en", "expected_id": "sd-rate-limiter", "split": "dev"}
+{"question": "So, tell me how to design a request limiter for many users.", "language": "en", "expected_id": "sd-rate-limiter", "split": "dev"}
+{"question": "Where should credentials live in production, and how do you keep them out of source control?", "language": "en", "expected_id": "sec-secrets-management", "split": "test"}
+{"question": "So, tell me how you handle secrets across the platform.", "language": "en", "expected_id": "sec-secrets-management", "split": "test"}
+{"question": "When should I use rate and when irate on a counter in Prometheus?", "language": "en", "expected_id": "sre-promql-rate-vs-irate", "split": "test"}
+{"question": "So, tell me how these two counter functions differ.", "language": "en", "expected_id": "sre-promql-rate-vs-irate", "split": "test"}
+{"question": "How should a client retry when a call fails, so it doesn't make things worse?", "language": "en", "expected_id": "sre-retries-backoff-jitter", "split": "test"}
+{"question": "So, tell me about spacing out retries and adding randomness.", "language": "en", "expected_id": "sre-retries-backoff-jitter", "split": "test"}
+{"question": "Someone changed a resource in the console, and now Terraform wants to change it back. How do I handle that?", "language": "en", "expected_id": "terraform-drift", "split": "test"}
+{"question": "So, tell me how to spot and deal with out-of-band changes in Terraform.", "language": "en", "expected_id": "terraform-drift", "split": "test"}
+{"question": "Ein Pod hängt schon ewig im Status Pending. Woran liegt das und wie finde ich es heraus?", "language": "de", "expected_id": "k8s-pod-pending", "split": "test"}
+{"question": "Welche Health-Checks führt Kubernetes aus und wann startet der Kubelet einen Container neu?", "language": "de", "expected_id": "k8s-probes", "split": "dev"}
+{"question": "Wozu braucht man CPU-Requests und was ist der Unterschied zu Limits bei Pods?", "language": "de", "expected_id": "k8s-requests-limits", "split": "test"}
+{"question": "Mein Pod startet nicht, weil das Container-Image nicht geladen werden kann. Was prüfe ich?", "language": "de", "expected_id": "k8s-imagepullbackoff", "split": "dev"}
+{"question": "Plötzlich können Dienste ihre Hostnamen nicht mehr auflösen. Was schaue ich mir zuerst an?", "language": "de", "expected_id": "inc-dns-outage", "split": "dev"}
+{"question": "Warum baut Docker alles neu, obwohl ich nur eine Zeile im Code geändert habe?", "language": "de", "expected_id": "docker-layer-cache", "split": "dev"}
+{"question": "Jemand hat eine Ressource in der Konsole geändert. Wie erkenne ich das in Terraform?", "language": "de", "expected_id": "terraform-drift", "split": "test"}
+{"question": "Wie vermeide ich, dieselben Terraform-Ressourcen in jeder Umgebung zu kopieren?", "language": "de", "expected_id": "ia1-terraform-module", "split": "dev"}
+{"question": "Wie funktioniert Terraform eigentlich, wenn ich apply ausführe?", "language": "de", "expected_id": "ia2-tf-overview", "split": "test"}
+{"question": "Wie erhöhe ich die Anzahl der Replicas eines Deployments in Kubernetes?", "language": "de", "expected_id": "ct3-k8s-scale-deployment", "split": "dev"}
+{"question": "Heißt no-cache, dass der Browser gar nichts speichert? Wann nehme ich no-store?", "language": "de", "expected_id": "nr3-no-store-vs-no-cache", "split": "test"}
+{"question": "Wie findet ein Host die MAC-Adresse zu einer IP im eigenen Netz?", "language": "de", "expected_id": "nr1-arp-how-it-works", "split": "test"}
+{"question": "Wie kann jemand den Verkehr zwischen zwei Parteien mitlesen oder verändern?", "language": "de", "expected_id": "ns2-mitm", "split": "test"}
+{"question": "Wie verhindere ich, dass Anwendungslogs die Festplatte vollschreiben?", "language": "de", "expected_id": "lx1-logrotate", "split": "dev"}
+{"question": "Wie finde ich ein Speicherleck in meinem C-Programm?", "language": "de", "expected_id": "lx2-valgrind-memcheck", "split": "test"}
+{"question": "Es heißt \"no space left on device\", aber df zeigt freien Platz. Wie kann das sein?", "language": "de", "expected_id": "linux-inode-exhaustion", "split": "test"}
+{"question": "Prometheus wächst über eine Maschine hinaus. Welche Möglichkeiten habe ich?", "language": "de", "expected_id": "mo2-prom-scaling", "split": "dev"}
+{"question": "Wie berechne ich in PromQL den Anteil der Anfragen mit 5xx-Fehlern?", "language": "de", "expected_id": "mo1-promql-error-rate", "split": "dev"}
+{"question": "Kann ich ein Repo nur mit dem neuesten Commit klonen, um Zeit zu sparen?", "language": "de", "expected_id": "gt2-shallow-clone", "split": "test"}
+{"question": "Wie zwinge ich git, Commits wegzuwerfen, auf die nichts mehr zeigt?", "language": "de", "expected_id": "gt2-gc-prune-now", "split": "dev"}
+{"question": "Wenn zwei Stellen dieselbe Ansible-Variable setzen, welche gewinnt?", "language": "de", "expected_id": "ansible-variable-precedence", "split": "dev"}
+{"question": "Wie teste ich eine Ansible-Rolle, bevor sie produktiv geht?", "language": "de", "expected_id": "ansible-testing-molecule", "split": "test"}
+{"question": "Wie lasse ich einen Deploy in GitHub erst nach einer Freigabe durch einen Menschen starten?", "language": "de", "expected_id": "cc1-gha-environments", "split": "dev"}
+{"question": "Ich habe CSV-Dateien in S3 und möchte sie mit SQL abfragen, ohne eine Datenbank zu betreiben. Geht das?", "language": "de", "expected_id": "cl2-aws-athena", "split": "test"}
+{"question": "Wie senke ich die AWS-Kosten, ohne die Zuverlässigkeit zu gefährden?", "language": "de", "expected_id": "aws-cost-optimisation", "split": "dev"}
+{"question": "Wie soll ein Client fehlgeschlagene Aufrufe wiederholen, ohne alles schlimmer zu machen?", "language": "de", "expected_id": "sre-retries-backoff-jitter", "split": "test"}
+{"question": "CoreDNS kommt mit wachsendem Cluster nicht mehr klar. Wie skaliere ich es?", "language": "de", "expected_id": "nr5-coredns-capacity", "split": "test"}
+{"question": "Wie bedient eine einzige IP viele HTTPS-Seiten mit unterschiedlichen Zertifikaten?", "language": "de", "expected_id": "ns1-sni", "split": "test"}
+{"question": "Was tue ich, wenn eine GPU im Rechenzentrum Speicherfehler meldet?", "language": "de", "expected_id": "gpu-ecc-errors", "split": "dev"}
+{"question": "Mehr GPUs bringen im Training kaum etwas. Wo schaue ich nach?", "language": "de", "expected_id": "ktn-multigpu-scaling", "split": "dev"}
+{"question": "Cosa dovrei includere in un documento di analisi dopo un'interruzione del servizio?", "language": "it", "expected_id": "cc-a-postmortem-sections", "split": "test"}
+{"question": "Come limito i pod che possono comunicare tra loro in un cluster?", "language": "it", "expected_id": "k8s-network-policy", "split": "dev"}
+{"question": "Un pod resta in stato Pending da molto tempo. Come capisco il motivo?", "language": "it", "expected_id": "k8s-pod-pending", "split": "test"}
+{"question": "Quali controlli di salute esegue Kubernetes sui container e cosa causa un riavvio?", "language": "it", "expected_id": "k8s-probes", "split": "dev"}
+{"question": "Come cambio il numero di copie della mia applicazione in Kubernetes?", "language": "it", "expected_id": "ct3-k8s-scale-deployment", "split": "dev"}
+{"question": "Perché una piccola modifica al codice fa rifare tutta la build di Docker?", "language": "it", "expected_id": "docker-layer-cache", "split": "dev"}
+{"question": "Qualcuno ha modificato una risorsa dalla console e ora Terraform vuole ripristinarla. Come lo gestisco?", "language": "it", "expected_id": "terraform-drift", "split": "test"}
+{"question": "Come evito di copiare sempre le stesse risorse Terraform in ogni ambiente?", "language": "it", "expected_id": "ia1-terraform-module", "split": "dev"}
+{"question": "Prima di inviare un frame a un vicino sulla LAN, quale ricerca fa l'host?", "language": "it", "expected_id": "nr1-arp-how-it-works", "split": "test"}
+{"question": "no-cache significa che il browser non salva nulla? Quando serve no-store?", "language": "it", "expected_id": "nr3-no-store-vs-no-cache", "split": "test"}
+{"question": "Come fa un attaccante a stare in mezzo tra due parti e leggere o alterare il traffico?", "language": "it", "expected_id": "ns2-mitm", "split": "test"}
+{"question": "Come faccio a impedire che i log delle applicazioni riempiano il disco?", "language": "it", "expected_id": "lx1-logrotate", "split": "dev"}
+{"question": "Come trovo una perdita di memoria nel mio programma in C?", "language": "it", "expected_id": "lx2-valgrind-memcheck", "split": "test"}
+{"question": "Ricevo \"no space left on device\" ma df mostra spazio libero. Come è possibile?", "language": "it", "expected_id": "linux-inode-exhaustion", "split": "test"}
+{"question": "Prometheus sta crescendo oltre un singolo server. Quali opzioni ho?", "language": "it", "expected_id": "mo2-prom-scaling", "split": "dev"}
+{"question": "Come calcolo in PromQL la percentuale di richieste che restituiscono errori 5xx?", "language": "it", "expected_id": "mo1-promql-error-rate", "split": "dev"}
+{"question": "Posso clonare un repository prendendo solo l'ultimo commit per risparmiare tempo?", "language": "it", "expected_id": "gt2-shallow-clone", "split": "test"}
+{"question": "Come forzo git a eliminare i commit che nessun riferimento raggiunge più?", "language": "it", "expected_id": "gt2-gc-prune-now", "split": "dev"}
+{"question": "Se due punti definiscono la stessa variabile Ansible, quale vince?", "language": "it", "expected_id": "ansible-variable-precedence", "split": "dev"}
+{"question": "Come faccio in modo che un deploy su GitHub aspetti l'approvazione di una persona?", "language": "it", "expected_id": "cc1-gha-environments", "split": "dev"}
+{"question": "Ho file CSV in S3 e vorrei interrogarli con SQL senza gestire un database. È possibile?", "language": "it", "expected_id": "cl2-aws-athena", "split": "test"}
+{"question": "Come deve un client ritentare una chiamata fallita senza peggiorare la situazione?", "language": "it", "expected_id": "sre-retries-backoff-jitter", "split": "test"}
+{"question": "Come fa un solo indirizzo IP a servire molti siti HTTPS con certificati diversi?", "language": "it", "expected_id": "ns1-sni", "split": "test"}
+{"question": "Cosa faccio quando una GPU da data center segnala errori di memoria?", "language": "it", "expected_id": "gpu-ecc-errors", "split": "dev"}
+{"question": "Aggiungere GPU al training non migliora molto le prestazioni. Dove guardo?", "language": "it", "expected_id": "ktn-multigpu-scaling", "split": "dev"}
+{"question": "Per quanto tempo devo conservare i log e cosa richiede la compliance?", "language": "it", "expected_id": "mo2-logs-retention", "split": "test"}
+{"question": "Come registro un evento con orario dentro di uno span in OpenTelemetry?", "language": "it", "expected_id": "mo1-otel-span-events", "split": "test"}
+{"question": "Come verifico se qualcuno ha cambiato a mano una risorsa di CloudFormation?", "language": "it", "expected_id": "ia2-cfn-drift-detection", "split": "test"}
+{"question": "Come limito il numero di richieste di ogni client su un'API pubblica?", "language": "it", "expected_id": "sd-rate-limiter", "split": "dev"}
+{"question": "What's a good recipe for carbonara without cream?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "How long should I boil an egg for a soft yolk?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "Who won the football world cup in 2014?", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "What are the rules of cricket for a leg before wicket decision?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "Can you recommend a novel similar to Pride and Prejudice?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "How do I train my dog to sit and stay?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "What is the best time of year to visit Lisbon?", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "How do you tune a guitar to open G?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "What was the main cause of the French Revolution?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "Give me a three day workout plan for building upper body strength.", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "How do I make sourdough starter from scratch?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "What are the symptoms of a vitamin D deficiency?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "Explain the offside rule in soccer.", "language": "en", "expected_id": null, "split": "test"}
+{"question": "How do I write a sonnet in iambic pentameter?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "What's the difference between a crocodile and an alligator?", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "Which wine goes best with grilled salmon?", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "How do I negotiate a higher salary with my landlord?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "What are the main themes of Hamlet?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "How do I start a vegetable garden on a balcony?", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "What is the capital of Australia and why isn't it Sydney?", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "How do I remove a red wine stain from a white carpet?", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "Explain the plot of the movie Inception.", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "What's a good stretching routine before running a marathon?", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "How do you calculate compound interest on a savings account?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "What causes the northern lights?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "How do I cook risotto so it stays creamy?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "What is the history of the Eiffel Tower?", "language": "en", "expected_id": null, "split": "test"}
+{"question": "What are some good board games for a family of five?", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "How do bees communicate with each other?", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "How do I learn to play jazz piano as an adult?", "language": "en", "expected_id": null, "split": "dev"}
+{"question": "Wie koche ich einen perfekten Milchkaffee zu Hause?", "language": "de", "expected_id": null, "split": "dev"}
+{"question": "Welches ist die beste Zeit für einen Besuch in Wien?", "language": "de", "expected_id": null, "split": "dev"}
+{"question": "Was war die Ursache des Ersten Weltkriegs?", "language": "de", "expected_id": null, "split": "dev"}
+{"question": "Wie backe ich einen klassischen Apfelstrudel?", "language": "de", "expected_id": null, "split": "test"}
+{"question": "Welche Pflanzen eignen sich für einen schattigen Balkon?", "language": "de", "expected_id": null, "split": "test"}
+{"question": "Come si prepara una vera pizza napoletana?", "language": "it", "expected_id": null, "split": "test"}
+{"question": "Qual è la storia di Venezia nel Rinascimento?", "language": "it", "expected_id": null, "split": "dev"}
+{"question": "Quali sono i migliori libri di Italo Calvino?", "language": "it", "expected_id": null, "split": "test"}
+{"question": "Come si dice buongiorno in giapponese?", "language": "it", "expected_id": null, "split": "test"}
+{"question": "Quanto tempo serve per imparare a suonare la chitarra?", "language": "it", "expected_id": null, "split": "test"}

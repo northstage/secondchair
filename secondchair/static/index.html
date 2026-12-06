@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>secondchair</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Main">
+    <a class="side-brand" href="#home">secondchair</a>
+    <a class="nav" href="#home" data-nav="home">Home</a>
+    <a class="nav" href="#live" data-nav="live">Live <span class="nav-dot" id="nav-dot" hidden></span></a>
+    <a class="nav" href="#past" data-nav="past">Past sessions</a>
+    <h2 class="sub">Upcoming</h2>
+    <ul class="side-list" id="side-upcoming"></ul>
+    <a class="nav side-foot" href="#settings" data-nav="settings">Settings</a>
+  </nav>
+  <div class="content">
+  <div class="view" id="view-live" hidden>
+  <header class="top" id="top">
+    <div class="row row-brand">
+      <a class="brand" href="#home" title="Home">secondchair</a>
+      <button class="badge" data-testid="language" id="language" type="button" aria-label="Interview language, click to switch" title="Click to switch the interview language">EN</button>
+      <button class="badge purpose" data-testid="purpose" id="purpose" type="button" data-purpose="live" aria-label="Call or training, click to switch while idle" title="Call: a real call. Training: practice, logged apart, no API spend.">Call</button>
+      <span class="conn" data-testid="connection" data-state="offline" id="connection">Offline</span>
+      <button type="button" class="btn ghost" id="size-down" title="Smaller answer text" aria-label="Smaller answer text">A&minus;</button>
+      <button type="button" class="btn ghost" id="size-up" title="Larger answer text" aria-label="Larger answer text">A+</button>
+      <button type="button" class="btn ghost" data-testid="history-toggle" id="history-toggle"
+              aria-expanded="false" aria-controls="history-drawer">History</button>
+    </div>
+    <div class="row row-control">
+      <span class="listening" data-testid="listening-indicator" data-on="false" id="listening" role="status">
+        <span class="dot" aria-hidden="true"></span><span class="listening-text">Idle</span>
+        <span class="meter" id="meter" aria-hidden="true" title="Sound arriving from the call"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </span>
+      <span class="shots" data-testid="call-badge" id="call-badge" hidden>Pipeline call</span>
+      <span class="shots" data-testid="screenshots-badge" id="shots" hidden title="Screenshots of the whole screen are being taken during this call">Screenshots on</span>
+      <span class="shots" data-testid="upload-badge" id="upload-badge" hidden></span>
+      <span class="cost" data-testid="cost" id="cost" title="Estimated API cost this session">cost &ndash;</span>
+      <button type="button" class="btn start" data-testid="start-button" id="start-button" disabled>Start</button>
+      <button type="button" class="btn stop" data-testid="stop-button" id="stop-button" disabled>Stop</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <p class="error" data-testid="error" id="error" role="alert" hidden></p>
+    <div class="cols">
+    <div class="col-main">
+    <section class="card follow" id="follow" data-testid="follow-up" aria-label="Follow-up" hidden>
+      <div class="follow-head">
+        <span class="follow-label">Follow-up</span>
+        <button type="button" class="btn ghost" id="follow-detach" title="This was a new question, not a follow-up">New question</button>
+      </div>
+      <p class="question" id="follow-question"></p>
+      <p class="meta" id="follow-meta"></p>
+      <h2 class="headline" data-testid="follow-headline" id="follow-headline" aria-live="polite"></h2>
+      <ol class="bullets" id="follow-bullets"><li></li><li></li><li></li></ol>
+    </section>
+    <div class="hold-bar" id="hold-bar" data-testid="hold-bar" hidden>
+      <span class="hold-label" id="hold-label"></span>
+      <button type="button" class="btn ghost" id="hold-release" title="Let new questions replace this answer again (P)">Release (P)</button>
+    </div>
+    <div class="pending" id="pending" data-testid="pending" aria-label="Questions heard while holding" hidden>
+      <div class="pending-head">
+        <span>Heard meanwhile</span>
+        <button type="button" class="btn ghost" id="pending-answer-latest" title="Answer the newest one">Answer latest</button>
+        <button type="button" class="btn ghost" id="pending-dismiss" title="Drop them all">Dismiss all</button>
+      </div>
+      <ul class="pending-list" id="pending-list"></ul>
+    </div>
+    <div class="thread-bar" id="thread-bar" hidden>
+      <span>Staying on this question</span>
+      <button type="button" class="btn ghost" id="new-topic" title="The next question starts a new topic (N)">Next is a new topic (N)</button>
+    </div>
+    <section class="card answer-card" aria-label="Answer">
+      <p class="question" data-testid="question" id="question-text"></p>
+      <button type="button" class="btn ghost correct" id="question-correct" data-testid="question-correct" hidden
+              title="The question was misheard: edit the words and answer again">Correct</button>
+      <p class="meta" id="answer-meta"></p>
+      <div class="topics" id="topics" data-testid="topics" aria-label="Confirm the topic of this question" hidden></div>
+      <h1 class="headline" data-testid="headline" id="headline" aria-live="polite"></h1>
+      <ol class="bullets" id="bullets">
+        <li data-testid="bullet-1"></li>
+        <li data-testid="bullet-2"></li>
+        <li data-testid="bullet-3"></li>
+      </ol>
+      <div class="layer2" id="layer2" data-testid="layer2">
+        <h2 class="sub" id="detail-head" hidden>Detail</h2>
+        <p class="detail" data-testid="detail" id="detail"></p>
+        <h2 class="sub" id="commands-head" hidden>Commands</h2>
+        <pre class="commands" data-testid="commands" id="commands"></pre>
+      </div>
+      <div class="rate" id="rate" data-testid="rate" aria-label="Rate this answer" hidden>
+        <span class="rate-label">Rate</span>
+        <button type="button" class="btn" data-score="1">1</button><button type="button" class="btn" data-score="2">2</button><button type="button" class="btn" data-score="3">3</button><button type="button" class="btn" data-score="4">4</button><button type="button" class="btn" data-score="5">5</button>
+        <span class="rate-sep"></span>
+        <button type="button" class="btn ghost" data-tag="wrong">wrong</button><button type="button" class="btn ghost" data-tag="too long">too long</button><button type="button" class="btn ghost" data-tag="too slow">too slow</button><button type="button" class="btn ghost" data-tag="missed the question">missed it</button><button type="button" class="btn ghost" data-tag="vague">vague</button>
+      </div>
+    </section>
+    <section class="earlier" id="earlier" data-testid="earlier" aria-label="Earlier answers" hidden></section>
+
+    </div>
+    <div class="col-side">
+    <form class="ask" data-testid="ask-form" id="ask-form" autocomplete="off">
+      <label for="ask-input" class="visually-hidden">Type a question</label>
+      <textarea id="ask-input" data-testid="ask-input" maxlength="2000" rows="1"
+                placeholder="Type a question (press /)" title="/ or Ctrl/Cmd+K focuses this box, Enter sends, Shift+Enter adds a line"></textarea>
+      <select id="ask-mode" data-testid="ask-mode" aria-label="How the typed question relates to the current one">
+        <option value="auto">Auto</option>
+        <option value="follow_up">Follow-up</option>
+        <option value="new">New question</option>
+      </select>
+      <button type="button" class="btn ghost" id="ask-attach" data-testid="ask-attach"
+              title="Attach a screenshot (or paste or drop one). It goes to the Anthropic API only when you press Ask.">Picture</button>
+      <input type="file" id="ask-file" accept="image/*" multiple hidden>
+      <button type="submit" class="btn" data-testid="ask-submit" id="ask-submit">Ask</button>
+    </form>
+    <ul class="ask-images" id="ask-images" data-testid="ask-images" hidden></ul>
+    <p class="ask-note" id="ask-note" hidden></p>
+
+    <details class="screen" id="screen-box" data-testid="screen-box">
+      <summary>Coding or whiteboard screen <span class="screen-status" id="screen-status"></span></summary>
+      <label for="screen-text" class="visually-hidden">Paste the problem, the code or the output</label>
+      <textarea id="screen-text" data-testid="screen-text" rows="6" maxlength="20000"
+                placeholder="Paste the problem, your code or the last output. Only what is new gets an answer."></textarea>
+      <div class="screen-actions screen-watch">
+        <select id="screen-window" aria-label="Window to read"><option value="">Pick the window automatically</option></select>
+        <button type="button" class="btn ghost" id="screen-refresh" title="List the windows again">Windows</button>
+        <button type="button" class="btn" id="screen-watch" data-testid="screen-watch">Watch window</button>
+        <button type="button" class="btn ghost" id="screen-readnow" title="Read the window now" hidden>Read now</button>
+        <button type="button" class="btn ghost" id="screen-picture" data-testid="screen-picture" hidden
+                title="Sends a picture of this window to the Anthropic API (a few per session). Use it for diagrams that text cannot describe.">Send picture</button>
+        <button type="button" class="btn ghost" id="screen-unwatch" hidden>Stop watching</button>
+      </div>
+      <div class="screen-actions">
+        <input type="text" id="screen-title" maxlength="300" placeholder="Window title (optional, picks the tool)">
+        <button type="button" class="btn" id="screen-read" data-testid="screen-read">Read</button>
+        <button type="button" class="btn ghost" id="screen-clear">Clear screen</button>
+      </div>
+    </details>
+
+    <section class="calls" id="calls-box" hidden>
+      <h2 class="sub">Upcoming calls</h2>
+      <ul id="calls" data-testid="calls"></ul>
+    </section>
+
+    <details class="layer3" data-testid="layer3" id="layer3">
+      <summary>Follow-ups and transcript</summary>
+      <h2 class="sub">Follow-ups</h2>
+      <ol class="followups" data-testid="followups" id="followups"></ol>
+      <h2 class="sub">Last heard</h2>
+      <ul class="transcript" data-testid="transcript" id="transcript"></ul>
+    </details>
+
+    <div class="timing" data-testid="timing-strip" id="timing-strip" aria-label="Stage timings in milliseconds">
+      <div class="stage" data-stage="stt_done"><span class="label">STT</span><span class="value">&ndash;</span></div>
+      <div class="stage" data-stage="gate_done"><span class="label">Gate</span><span class="value">&ndash;</span></div>
+      <div class="stage" data-stage="lookup_done"><span class="label">Lookup</span><span class="value">&ndash;</span></div>
+      <div class="stage" data-stage="first_token"><span class="label">1st token</span><span class="value">&ndash;</span></div>
+      <div class="stage" data-stage="headline_shown"><span class="label">Headline</span><span class="value">&ndash;</span></div>
+      <div class="stage" data-stage="answer_done"><span class="label">Done</span><span class="value">&ndash;</span></div>
+    </div>
+    </div>
+    </div>
+
+  </main>
+  </div>
+  <section class="view page" id="view-home" hidden></section>
+  <section class="view page" id="view-call" hidden></section>
+  <section class="view page" id="view-past" hidden></section>
+  <section class="view page" id="view-session" hidden></section>
+  <section class="view page" id="view-settings" hidden></section>
+  </div>
+</div>
+
+  <footer class="foot" id="foot" data-testid="build" title="The version and commit this dashboard is running"></footer>
+
+  <aside class="drawer" data-testid="history-drawer" id="history-drawer" aria-label="Earlier questions" hidden>
+    <div class="drawer-head">
+      <h2 class="sub">Earlier questions</h2>
+      <button type="button" class="btn ghost" id="history-close">Close</button>
+    </div>
+    <ol class="history" id="history-list"></ol>
+  </aside>
+
+  <dialog class="consent" data-testid="consent" id="consent" aria-labelledby="consent-title">
+    <form method="dialog" id="consent-form">
+      <h2 id="consent-title">Before listening</h2>
+      <p>secondchair listens to the interviewer's audio on this machine, transcribes it locally, and sends
+        only the transcribed question text to the Anthropic API for an answer. Raw audio is not stored.</p>
+      <p>Confirm that recording, transcription and AI assistance are permitted for this conversation.</p>
+      <label class="check"><input type="checkbox" id="consent-check" data-testid="consent-check"> I confirm this is permitted.</label>
+      <div class="actions">
+        <button type="button" class="btn" data-testid="consent-accept" id="consent-accept" disabled>Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+  <script src="/static/home.js" defer></script>
+  <button type="button" class="side-toggle" id="side-toggle" aria-controls="side" aria-expanded="true">&#9703;</button>
+  <script src="/static/layout.js" defer></script>
+</body>
+</html>

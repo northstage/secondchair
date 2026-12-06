@@ -1,0 +1,18 @@
+[
+  {"name": "CoderPad", "kind": "code", "titles": ["coderpad"], "layout": "problem and notes on the left, editor in the middle, console output below"},
+  {"name": "HackerRank", "kind": "code", "titles": ["hackerrank", "codepair"], "layout": "problem statement left, editor right, test output below"},
+  {"name": "CodeSignal", "kind": "code", "titles": ["codesignal"], "layout": "task description left, editor right, tests below"},
+  {"name": "Codility", "kind": "code", "titles": ["codility", "codelive"], "layout": "task description left, editor right, output below"},
+  {"name": "Karat", "kind": "code", "titles": ["karat"], "layout": "problem on top, editor below"},
+  {"name": "LeetCode", "kind": "code", "titles": ["leetcode"], "layout": "description left, editor right, test cases below"},
+  {"name": "Coderbyte", "kind": "code", "titles": ["coderbyte"], "layout": "problem left, editor right"},
+  {"name": "TestDome", "kind": "code", "titles": ["testdome"], "layout": "question top, editor below"},
+  {"name": "HackerEarth", "kind": "code", "titles": ["hackerearth"], "layout": "problem left, editor right"},
+  {"name": "Replit", "kind": "code", "titles": ["replit"], "layout": "files left, editor middle, console right"},
+  {"name": "CodeSandbox", "kind": "code", "titles": ["codesandbox"], "layout": "files left, editor middle, preview right"},
+  {"name": "VS Code Live Share", "kind": "code", "titles": ["live share", "visual studio code"], "layout": "explorer left, editor middle, terminal below"},
+  {"name": "Google Docs", "kind": "document", "titles": ["google docs", "docs.google.com"], "layout": "a document with the problem and the code typed in"},
+  {"name": "Google Colab", "kind": "code", "titles": ["colab", "jupyter"], "layout": "notebook cells with code and output below each cell"},
+  {"name": "Excalidraw", "kind": "whiteboard", "titles": ["excalidraw"], "layout": "hand-drawn boxes, arrows and labels on a canvas"},
+  {"name": "Miro", "kind": "whiteboard", "titles": ["miro"], "layout": "boxes, arrows and sticky notes on a canvas"}
+]

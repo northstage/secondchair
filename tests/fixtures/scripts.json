@@ -1,0 +1,28 @@
+[
+  {"id": "en-01", "language": "en", "text": "How would you design a highly available etcd cluster?", "expect_gate": "new_question", "expected_kb_topic_hint": "kubernetes"},
+  {"id": "en-02", "language": "en", "text": "And what about the backups?", "expect_gate": "follow_up", "expected_kb_topic_hint": "kubernetes"},
+  {"id": "en-03", "language": "en", "text": "How would you reduce the cost of an EKS cluster?", "expect_gate": "new_question", "expected_kb_topic_hint": "aws"},
+  {"id": "en-04", "language": "en", "text": "How do you manage Terraform state for several environments?", "expect_gate": "new_question", "expected_kb_topic_hint": "terraform"},
+  {"id": "en-05", "language": "en", "text": "What does the Linux OOM killer do when memory runs out?", "expect_gate": "new_question", "expected_kb_topic_hint": "linux"},
+  {"id": "en-06", "language": "en", "text": "Can you hear me okay?", "expect_gate": "ignore", "expected_kb_topic_hint": null},
+  {"id": "en-07", "language": "en", "text": "Sounds good, thanks.", "expect_gate": "ignore", "expected_kb_topic_hint": null},
+  {"id": "en-08", "language": "en", "text": "Tell me about a production incident you handled under pressure.", "expect_gate": "new_question", "expected_kb_topic_hint": "incidents"},
+
+  {"id": "de-01", "language": "de", "text": "Wie würden Sie eine Datenbank über mehrere Regionen hinweg aufbauen?", "expect_gate": "new_question", "expected_kb_topic_hint": "aws"},
+  {"id": "de-02", "language": "de", "text": "Erklären Sie den Unterschied zwischen Deployment und StatefulSet.", "expect_gate": "new_question", "expected_kb_topic_hint": "kubernetes"},
+  {"id": "de-03", "language": "de", "text": "Was passiert, wenn ein Pod sein Speicherlimit überschreitet?", "expect_gate": "new_question", "expected_kb_topic_hint": "kubernetes"},
+  {"id": "de-04", "language": "de", "text": "Und was passiert dabei mit den Volumes?", "expect_gate": "follow_up", "expected_kb_topic_hint": "kubernetes"},
+  {"id": "de-05", "language": "de", "text": "Wie gehen Sie mit dem Terraform-State in mehreren Umgebungen um?", "expect_gate": "new_question", "expected_kb_topic_hint": "terraform"},
+  {"id": "de-06", "language": "de", "text": "Welche Netzwerkkonfiguration würden Sie für zwei VPC-Subnetze wählen?", "expect_gate": "new_question", "expected_kb_topic_hint": "networking"},
+  {"id": "de-07", "language": "de", "text": "Können Sie mich hören?", "expect_gate": "ignore", "expected_kb_topic_hint": null},
+  {"id": "de-08", "language": "de", "text": "Danke, das war hilfreich.", "expect_gate": "ignore", "expected_kb_topic_hint": null},
+
+  {"id": "it-01", "language": "it", "text": "Come funziona lo scheduler di Kubernetes?", "expect_gate": "new_question", "expected_kb_topic_hint": "kubernetes"},
+  {"id": "it-02", "language": "it", "text": "Puoi spiegare come funziona un load balancer di rete?", "expect_gate": "new_question", "expected_kb_topic_hint": "networking"},
+  {"id": "it-03", "language": "it", "text": "E se il bilanciatore fosse in un'altra zona?", "expect_gate": "follow_up", "expected_kb_topic_hint": "networking"},
+  {"id": "it-04", "language": "it", "text": "Cosa succede quando un nodo va offline?", "expect_gate": "new_question", "expected_kb_topic_hint": "kubernetes"},
+  {"id": "it-05", "language": "it", "text": "Qual è la differenza tra un Deployment e un DaemonSet?", "expect_gate": "new_question", "expected_kb_topic_hint": "kubernetes"},
+  {"id": "it-06", "language": "it", "text": "Come gestisci lo stato di Terraform in più ambienti?", "expect_gate": "new_question", "expected_kb_topic_hint": "terraform"},
+  {"id": "it-07", "language": "it", "text": "Mi senti?", "expect_gate": "ignore", "expected_kb_topic_hint": null},
+  {"id": "it-08", "language": "it", "text": "Grazie, perfetto.", "expect_gate": "ignore", "expected_kb_topic_hint": null}
+]

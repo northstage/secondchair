@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.wav
+*.sqlite3
+.DS_Store
+kb/build/
+reports/
+test-results/
+.venv/
+__pycache__/
+*.egg-info/
+.playwright-mcp/
+native/screen/.build/
+secondchair/build.json
+
+# private maintainer notes and local artifacts, never committed
+CLAUDE.internal.md
+CLAUDE.local.md
+internal/
+home-*.png

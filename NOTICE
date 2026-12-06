@@ -1,0 +1,11 @@
+secondchair
+Copyright 2026 The secondchair contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The knowledge base in kb/ was written for this project. Study notes under kb/research/ cite the public documentation they
+were written from (for example IETF RFCs, the Linux kernel documentation and the Kubernetes documentation); see
+kb/sources.json for the sources and their licences. No text was copied from sources whose licence does not allow it.
+
+Speech recognition runs through third-party packages installed separately (faster-whisper, mlx-whisper) with models
+downloaded at first start; they keep their own licences.

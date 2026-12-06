@@ -1,0 +1,1730 @@
+[
+ {
+  "id": "ansible-dynamic-inventory",
+  "lang": "en",
+  "keywords": [
+   "dynamic inventory",
+   "aws_ec2",
+   "plugin"
+  ],
+  "topic": "ansible",
+  "text": "How do you manage inventory for cloud hosts that change constantly?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "aws-alb-vs-nlb",
+  "lang": "de",
+  "keywords": [
+   "ALB",
+   "NLB",
+   "layer 7"
+  ],
+  "topic": "aws",
+  "text": "Wann nutzt man einen Application Load Balancer und wann einen Network Load Balancer?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "beh-blameless-culture",
+  "lang": "it",
+  "keywords": [
+   "postmortem",
+   "blameless",
+   "root cause"
+  ],
+  "topic": "behavioral",
+  "text": "Cosa significa cultura blameless e come la si pratica nel team?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-dark-launch-vs-canary",
+  "lang": "en",
+  "keywords": [
+   "dark launch",
+   "canary",
+   "feature flag"
+  ],
+  "topic": "ci-cd",
+  "text": "What is Dark Launching vs Canary Deployments?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "as1-go-cobra",
+  "lang": "de",
+  "keywords": [
+   "cobra",
+   "CLI",
+   "subcommands"
+  ],
+  "topic": "coding",
+  "text": "Was ist das Cobra-Framework in Go?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-kafka-log-compaction",
+  "lang": "en",
+  "keywords": [
+   "Kafka",
+   "log compaction",
+   "cleanup.policy"
+  ],
+  "topic": "databases",
+  "text": "What is Compaction in Apache Kafka?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "as2-devops-automation-benefits",
+  "lang": "de",
+  "keywords": [
+   "automation",
+   "toil",
+   "scripting"
+  ],
+  "topic": "devops-practices",
+  "text": "Was ist Automatisierung im DevOps-Umfeld, und was bringt einem das Scripting?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-containerization-importance",
+  "lang": "en",
+  "keywords": [
+   "containers",
+   "images",
+   "Docker"
+  ],
+  "topic": "docker",
+  "text": "Why is containerization important in DevOps?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp2-version-control-devops",
+  "lang": "de",
+  "keywords": [
+   "version control",
+   "git",
+   "history"
+  ],
+  "topic": "git",
+  "text": "Warum ist Versionskontrolle im DevOps-Umfeld so wichtig?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "gg-cdi-device-names",
+  "lang": "it",
+  "keywords": [
+   "CDI",
+   "nvidia-ctk cdi generate",
+   "nvidia.com/gpu"
+  ],
+  "topic": "gpu-ml-infra",
+  "text": "Come fanno i container ad accedere alle GPU tramite CDI, e quali nomi di device usate?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-5-whys-root-cause",
+  "lang": "en",
+  "keywords": [
+   "five whys",
+   "root cause analysis",
+   "postmortem"
+  ],
+  "topic": "incidents",
+  "text": "What is Blameless Post-Mortem 5 Whys Root Cause Analysis?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp1-pod-anti-affinity",
+  "lang": "de",
+  "keywords": [
+   "podAntiAffinity",
+   "topologyKey",
+   "requiredDuringScheduling"
+  ],
+  "topic": "kubernetes",
+  "text": "Was ist Pod Anti-Affinity in Kubernetes?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "as1-bash-basename-dirname",
+  "lang": "en",
+  "keywords": [
+   "basename",
+   "dirname",
+   "path"
+  ],
+  "topic": "linux",
+  "text": "What is Bash basename and dirname?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp2-api-gateway",
+  "lang": "de",
+  "keywords": [
+   "API gateway",
+   "routing",
+   "authentication"
+  ],
+  "topic": "networking",
+  "text": "Was ist ein API-Gateway, und warum setzt man es ein?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "alerting-best-practices",
+  "lang": "en",
+  "keywords": [
+   "alerting",
+   "symptoms",
+   "burn rate"
+  ],
+  "topic": "observability-sre",
+  "text": "How do you design good alerting?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp1-cis-benchmark-hardening",
+  "lang": "it",
+  "keywords": [
+   "CIS benchmark",
+   "hardening",
+   "baseline"
+  ],
+  "topic": "security",
+  "text": "Che cos'è l'hardening secondo i benchmark CIS?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-backpressure-streaming",
+  "lang": "de",
+  "keywords": [
+   "backpressure",
+   "flow control",
+   "bounded buffer"
+  ],
+  "topic": "system-design",
+  "text": "Was bedeutet Backpressure in Streaming-Architekturen?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-infracost-shift-left-cost",
+  "lang": "en",
+  "keywords": [
+   "Infracost",
+   "Terraform",
+   "cost estimate"
+  ],
+  "topic": "terraform",
+  "text": "What is Infracost and shift-left cost estimation?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "ansible-handlers",
+  "lang": "de",
+  "keywords": [
+   "handlers",
+   "notify",
+   "flush_handlers"
+  ],
+  "topic": "ansible",
+  "text": "Was sind Handler in Ansible, und wann werden sie ausgeführt?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "aws-cloudwatch-monitoring",
+  "lang": "en",
+  "keywords": [
+   "CloudWatch",
+   "metrics",
+   "log groups"
+  ],
+  "topic": "aws",
+  "text": "How do you monitor an AWS workload with CloudWatch?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "beh-prioritisation",
+  "lang": "it",
+  "keywords": [
+   "prioritisation",
+   "impact",
+   "trade-off"
+  ],
+  "topic": "behavioral",
+  "text": "Come stabilisci le priorità quando tutto sembra urgente?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-ephemeral-preview-environment",
+  "lang": "de",
+  "keywords": [
+   "preview environment",
+   "review app",
+   "ephemeral"
+  ],
+  "topic": "ci-cd",
+  "text": "Was ist der Lebenszyklus einer ephemeren Preview-Umgebung?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "as1-go-context",
+  "lang": "en",
+  "keywords": [
+   "context.Context",
+   "WithTimeout",
+   "WithCancel"
+  ],
+  "topic": "coding",
+  "text": "What is context.Context in Go and why is it mandatory for cloud operations?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cc-a-pacelc-theorem",
+  "lang": "de",
+  "keywords": [
+   "PACELC",
+   "CAP",
+   "latency"
+  ],
+  "topic": "databases",
+  "text": "Was besagt das PACELC-Theorem?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "as2-devops-runbook-standard",
+  "lang": "en",
+  "keywords": [
+   "runbook",
+   "idempotent",
+   "dry-run"
+  ],
+  "topic": "devops-practices",
+  "text": "What is an automation runbook standard?",
+  "spoken_as": "alias"
+ },
+ {
+  "id": "cc-b-container-escape",
+  "lang": "de",
+  "keywords": [
+   "container escape",
+   "breakout",
+   "privileged"
+  ],
+  "topic": "docker",
+  "text": "Was ist ein Container-Escape?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc-a-gitflow-anti-pattern",
+  "lang": "en",
+  "keywords": [
+   "GitFlow",
+   "develop branch",
+   "release branch"
+  ],
+  "topic": "git",
+  "text": "What is GitFlow and why is it often considered an anti-pattern for CI and CD?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "gg-cuda-binary-vs-ptx",
+  "lang": "it",
+  "keywords": [
+   "cubin",
+   "PTX",
+   "fatbin"
+  ],
+  "topic": "gpu-ml-infra",
+  "text": "Qual è la differenza tra un cubin CUDA e PTX, e perché conta per il deployment?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc-a-five-whys",
+  "lang": "de",
+  "keywords": [
+   "five whys",
+   "root cause",
+   "analysis"
+  ],
+  "topic": "incidents",
+  "text": "Was ist die Five-Whys-Methode bei der Ursachenanalyse?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-sidecar-ambassador-adapter",
+  "lang": "en",
+  "keywords": [
+   "sidecar",
+   "ambassador",
+   "adapter"
+  ],
+  "topic": "kubernetes",
+  "text": "What is the Sidecar Pattern vs Ambassador Pattern vs Adapter Pattern?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "as1-bash-comm",
+  "lang": "en",
+  "keywords": [
+   "comm",
+   "sorted input",
+   "set difference"
+  ],
+  "topic": "linux",
+  "text": "What is Bash comm?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cc-b-anycast",
+  "lang": "de",
+  "keywords": [
+   "anycast",
+   "BGP",
+   "routing"
+  ],
+  "topic": "networking",
+  "text": "Was ist eine Anycast-IP-Adresse?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-continuous-profiling",
+  "lang": "it",
+  "keywords": [
+   "continuous profiling",
+   "pprof",
+   "flame graph"
+  ],
+  "topic": "observability-sre",
+  "text": "Che cos'è il continuous profiling?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-falco-ebpf-runtime-security",
+  "lang": "en",
+  "keywords": [
+   "Falco",
+   "runtime security",
+   "eBPF"
+  ],
+  "topic": "security",
+  "text": "What is Falco eBPF Runtime Security?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp1-bloom-filter",
+  "lang": "de",
+  "keywords": [
+   "Bloom filter",
+   "probabilistic",
+   "false positive"
+  ],
+  "topic": "system-design",
+  "text": "Was ist ein Bloom-Filter?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc-a-infracost",
+  "lang": "en",
+  "keywords": [
+   "Infracost",
+   "Terraform",
+   "cost estimate"
+  ],
+  "topic": "terraform",
+  "text": "What is Infracost?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "ansible-idempotency",
+  "lang": "de",
+  "keywords": [
+   "idempotent",
+   "state",
+   "changed"
+  ],
+  "topic": "ansible",
+  "text": "Was bedeutet Idempotenz in Ansible, und wie hält man Playbooks idempotent?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "aws-iam-least-privilege",
+  "lang": "en",
+  "keywords": [
+   "IAM",
+   "least privilege",
+   "roles"
+  ],
+  "topic": "aws",
+  "text": "How do you apply least privilege with IAM?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "beh-questions-for-interviewer",
+  "lang": "de",
+  "keywords": [
+   "questions",
+   "team",
+   "on-call"
+  ],
+  "topic": "behavioral",
+  "text": "Haben Sie noch Fragen an uns?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-continuous-delivery-vs-deployment",
+  "lang": "it",
+  "keywords": [
+   "continuous delivery",
+   "continuous deployment",
+   "release"
+  ],
+  "topic": "ci-cd",
+  "text": "Qual è la differenza tra continuous delivery e continuous deployment?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "as1-go-cross-compilation",
+  "lang": "en",
+  "keywords": [
+   "GOOS",
+   "GOARCH",
+   "cross-compile"
+  ],
+  "topic": "coding",
+  "text": "What is Go Cross-Compilation?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cc-b-read-write-splitting",
+  "lang": "de",
+  "keywords": [
+   "read replica",
+   "primary",
+   "replica"
+  ],
+  "topic": "databases",
+  "text": "Was ist Read-Write-Splitting?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-conways-law",
+  "lang": "en",
+  "keywords": [
+   "Conway's law",
+   "org structure",
+   "team topology"
+  ],
+  "topic": "devops-practices",
+  "text": "What is Conway's Law?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cc-b-containerization",
+  "lang": "de",
+  "keywords": [
+   "containerization",
+   "container",
+   "image"
+  ],
+  "topic": "docker",
+  "text": "Was ist Containerisierung?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc-a-monorepo-vs-polyrepo",
+  "lang": "en",
+  "keywords": [
+   "monorepo",
+   "polyrepo",
+   "multi-repo"
+  ],
+  "topic": "git",
+  "text": "What is a Monorepo vs Polyrepo?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "gg-cuda-forward-compat-package",
+  "lang": "it",
+  "keywords": [
+   "cuda-compat",
+   "forward compatibility",
+   "compat libraries"
+  ],
+  "topic": "gpu-ml-infra",
+  "text": "Quando serve il pacchetto di forward compatibility di CUDA, e quali sono i suoi limiti?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc-a-on-call-escalation-policy",
+  "lang": "de",
+  "keywords": [
+   "escalation policy",
+   "on-call",
+   "primary"
+  ],
+  "topic": "incidents",
+  "text": "Was ist eine On-Call-Eskalationsrichtlinie?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-k8s-rollback",
+  "lang": "en",
+  "keywords": [
+   "rollback",
+   "rollout undo",
+   "rollout history"
+  ],
+  "topic": "kubernetes",
+  "text": "How do you handle rollback in a Kubernetes environment?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "as1-bash-cut",
+  "lang": "de",
+  "keywords": [
+   "cut",
+   "delimiter",
+   "fields"
+  ],
+  "topic": "linux",
+  "text": "Was macht der Bash-Befehl cut?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc-b-hubble",
+  "lang": "en",
+  "keywords": [
+   "Hubble",
+   "Cilium",
+   "eBPF"
+  ],
+  "topic": "networking",
+  "text": "What is eBPF Hubble?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp1-multi-window-multi-burn-rate-alerting",
+  "lang": "it",
+  "keywords": [
+   "burn rate",
+   "multi-window",
+   "SLO"
+  ],
+  "topic": "observability-sre",
+  "text": "Che cos'è il multi-window multi-burn-rate alerting?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-keyless-image-signing-sigstore",
+  "lang": "de",
+  "keywords": [
+   "Sigstore",
+   "cosign",
+   "keyless"
+  ],
+  "topic": "security",
+  "text": "Was ist keyless Image-Signing mit Sigstore?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-bulkhead-pattern",
+  "lang": "en",
+  "keywords": [
+   "bulkhead",
+   "isolation",
+   "thread pool"
+  ],
+  "topic": "system-design",
+  "text": "What is the Bulkhead Pattern in distributed systems?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cc-b-checkov",
+  "lang": "de",
+  "keywords": [
+   "Checkov",
+   "IaC scanning",
+   "Terraform"
+  ],
+  "topic": "terraform",
+  "text": "Was ist Checkov?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "ansible-testing-molecule",
+  "lang": "en",
+  "keywords": [
+   "Molecule",
+   "ansible-lint",
+   "testinfra"
+  ],
+  "topic": "ansible",
+  "text": "How do you test Ansible roles?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "aws-iam-policy-evaluation",
+  "lang": "de",
+  "keywords": [
+   "IAM",
+   "explicit deny",
+   "implicit deny"
+  ],
+  "topic": "aws",
+  "text": "Wie entscheidet IAM, ob eine Anfrage erlaubt ist?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "beh-why-this-company",
+  "lang": "en",
+  "keywords": [
+   "research",
+   "mission",
+   "product"
+  ],
+  "topic": "behavioral",
+  "text": "Why do you want to work at this company?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp2-continuous-integration",
+  "lang": "it",
+  "keywords": [
+   "continuous integration",
+   "merge",
+   "build"
+  ],
+  "topic": "ci-cd",
+  "text": "Che cos'è la continuous integration?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "as1-go-defer",
+  "lang": "de",
+  "keywords": [
+   "defer",
+   "cleanup",
+   "LIFO"
+  ],
+  "topic": "coding",
+  "text": "Was macht das defer-Statement in Go?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc-b-replication-lag",
+  "lang": "en",
+  "keywords": [
+   "replication lag",
+   "replica",
+   "asynchronous"
+  ],
+  "topic": "databases",
+  "text": "What is Database Replication Lag?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp1-finops-inform-optimize-operate",
+  "lang": "en",
+  "keywords": [
+   "FinOps",
+   "inform",
+   "optimize"
+  ],
+  "topic": "devops-practices",
+  "text": "What is FinOps Inform, Optimize, Operate Lifecycle?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cc-b-popular-version-control-tools",
+  "lang": "it",
+  "keywords": [
+   "Git",
+   "Subversion",
+   "SVN"
+  ],
+  "topic": "git",
+  "text": "Quali sono alcuni strumenti di version control molto diffusi?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "gg-rocm-hip-vs-cuda",
+  "lang": "en",
+  "keywords": [
+   "ROCm",
+   "HIP",
+   "HIPIFY"
+  ],
+  "topic": "gpu-ml-infra",
+  "text": "What is ROCm and how does it differ from CUDA for GPU work?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cc-a-postmortem-sections",
+  "lang": "de",
+  "keywords": [
+   "post-mortem",
+   "postmortem",
+   "impact"
+  ],
+  "topic": "incidents",
+  "text": "Welche Kernabschnitte enthält ein Post-Mortem-Dokument?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-k8s-workload-right-sizing",
+  "lang": "en",
+  "keywords": [
+   "right-sizing",
+   "requests",
+   "limits"
+  ],
+  "topic": "kubernetes",
+  "text": "What is Kubernetes workload right-sizing?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "as1-bash-fold",
+  "lang": "de",
+  "keywords": [
+   "fold",
+   "wrap",
+   "width"
+  ],
+  "topic": "linux",
+  "text": "Was macht der Bash-Befehl fold?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cl1-aws-cloud-wan",
+  "lang": "en",
+  "keywords": [
+   "Cloud WAN",
+   "core network",
+   "segment"
+  ],
+  "topic": "networking",
+  "text": "What is AWS Cloud WAN?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp1-slo-error-budget-policy",
+  "lang": "de",
+  "keywords": [
+   "error budget",
+   "SLO",
+   "policy"
+  ],
+  "topic": "observability-sre",
+  "text": "Was ist eine Error-Budget-Policy für SLOs?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-shift-left-security",
+  "lang": "it",
+  "keywords": [
+   "shift-left",
+   "SAST",
+   "DAST"
+  ],
+  "topic": "security",
+  "text": "Che cosa significa shift-left per test e sicurezza?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-cache-penetration-breakdown-avalanche",
+  "lang": "en",
+  "keywords": [
+   "cache penetration",
+   "cache breakdown",
+   "cache avalanche"
+  ],
+  "topic": "system-design",
+  "text": "What is Cache Penetration vs Cache Breakdown vs Cache Avalanche?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cc-b-terratest",
+  "lang": "de",
+  "keywords": [
+   "Terratest",
+   "integration test",
+   "Terraform"
+  ],
+  "topic": "terraform",
+  "text": "Was ist Terratest?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "ansible-variable-precedence",
+  "lang": "en",
+  "keywords": [
+   "precedence",
+   "defaults",
+   "extra vars"
+  ],
+  "topic": "ansible",
+  "text": "Which ansible variable wins?",
+  "spoken_as": "alias"
+ },
+ {
+  "id": "aws-kms-keys",
+  "lang": "de",
+  "keywords": [
+   "KMS",
+   "customer managed key",
+   "envelope encryption"
+  ],
+  "topic": "aws",
+  "text": "Wie funktionieren KMS-Schlüssel, und wann nutzt man customer managed keys?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-rolling-deployments",
+  "lang": "en",
+  "keywords": [
+   "rolling deployment",
+   "rolling update",
+   "batches"
+  ],
+  "topic": "ci-cd",
+  "text": "What are rolling deployments?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "as1-go-goroutines-vs-threads",
+  "lang": "it",
+  "keywords": [
+   "goroutine",
+   "OS thread",
+   "scheduler"
+  ],
+  "topic": "coding",
+  "text": "Qual è la differenza tra goroutine e thread del sistema operativo in Go?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "db-cap-theorem",
+  "lang": "de",
+  "keywords": [
+   "CAP",
+   "partition tolerance",
+   "consistency"
+  ],
+  "topic": "databases",
+  "text": "Was sagt das CAP-Theorem aus, und was sagt es nicht aus?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-finops-unit-cost-economics",
+  "lang": "en",
+  "keywords": [
+   "unit cost",
+   "unit economics",
+   "cost per request"
+  ],
+  "topic": "devops-practices",
+  "text": "What is FinOps Unit Cost Economics?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cc-b-version-control-importance",
+  "lang": "en",
+  "keywords": [
+   "version control",
+   "history",
+   "branching"
+  ],
+  "topic": "git",
+  "text": "What is version control, and why is it important?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "gg-vllm-continuous-batching",
+  "lang": "it",
+  "keywords": [
+   "continuous batching",
+   "iteration-level scheduling",
+   "static batching"
+  ],
+  "topic": "gpu-ml-infra",
+  "text": "Che cos'è il continuous batching nel serving di LLM, e perché batte il batching statico?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "inc-disk-full",
+  "lang": "de",
+  "keywords": [
+   "lsof",
+   "deleted files",
+   "log rotation"
+  ],
+  "topic": "incidents",
+  "text": "Ein Produktionsserver meldet, dass die Festplatte voll ist. Was tun Sie jetzt?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-karpenter-spot-consolidation",
+  "lang": "en",
+  "keywords": [
+   "Karpenter",
+   "consolidation",
+   "spot"
+  ],
+  "topic": "kubernetes",
+  "text": "What is spot instance consolidation in Karpenter?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "as1-bash-paste",
+  "lang": "de",
+  "keywords": [
+   "paste",
+   "columns",
+   "join"
+  ],
+  "topic": "linux",
+  "text": "Was macht der Bash-Befehl paste?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cl1-aws-internet-gateway",
+  "lang": "en",
+  "keywords": [
+   "internet gateway",
+   "IGW",
+   "public subnet"
+  ],
+  "topic": "networking",
+  "text": "What is an IGW?",
+  "spoken_as": "alias"
+ },
+ {
+  "id": "bp1-sre-maturity-model",
+  "lang": "de",
+  "keywords": [
+   "SRE maturity",
+   "maturity model",
+   "reliability"
+  ],
+  "topic": "observability-sre",
+  "text": "Was ist ein Reifegradmodell für SRE in einem Unternehmen?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-vault-dynamic-secrets",
+  "lang": "en",
+  "keywords": [
+   "Vault",
+   "dynamic secrets",
+   "lease"
+  ],
+  "topic": "security",
+  "text": "What is HashiCorp Vault Dynamic Secrets Management?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp1-consistent-hashing",
+  "lang": "it",
+  "keywords": [
+   "consistent hashing",
+   "hash ring",
+   "virtual nodes"
+  ],
+  "topic": "system-design",
+  "text": "Che cos'è il consistent hashing?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cl3-terraform-cloud-automation",
+  "lang": "de",
+  "keywords": [
+   "Terraform",
+   "HashiCorp",
+   "HCL"
+  ],
+  "topic": "terraform",
+  "text": "Was ist Terraform, und wie hilft es bei der Automatisierung in der Cloud?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "ansible-vault-secrets",
+  "lang": "en",
+  "keywords": [
+   "ansible-vault",
+   "vault id",
+   "no_log"
+  ],
+  "topic": "ansible",
+  "text": "How do you handle secrets in Ansible?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "aws-route53-routing",
+  "lang": "en",
+  "keywords": [
+   "Route 53",
+   "failover routing",
+   "weighted routing"
+  ],
+  "topic": "aws",
+  "text": "How does Route 53 failover work?",
+  "spoken_as": "alias"
+ },
+ {
+  "id": "cc-a-artifact-repository-management",
+  "lang": "de",
+  "keywords": [
+   "artifact repository",
+   "Artifactory",
+   "Nexus"
+  ],
+  "topic": "ci-cd",
+  "text": "Was ist Artifact Repository Management?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "as1-go-kubernetes-controller",
+  "lang": "it",
+  "keywords": [
+   "controller",
+   "reconcile loop",
+   "informer"
+  ],
+  "topic": "coding",
+  "text": "Com'è fatta l'architettura di un controller Kubernetes personalizzato in Go?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "db-connection-pooling",
+  "lang": "en",
+  "keywords": [
+   "connection pool",
+   "max_connections",
+   "PgBouncer"
+  ],
+  "topic": "databases",
+  "text": "How many database connections should my app have?",
+  "spoken_as": "alias"
+ },
+ {
+  "id": "bp1-idempotency-devops-automation",
+  "lang": "de",
+  "keywords": [
+   "idempotent",
+   "re-run",
+   "convergence"
+  ],
+  "topic": "devops-practices",
+  "text": "Was bedeutet Idempotenz bei der DevOps-Automatisierung?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc1-conventional-commits",
+  "lang": "de",
+  "keywords": [
+   "Conventional Commits",
+   "feat",
+   "fix"
+  ],
+  "topic": "git",
+  "text": "Was sind Conventional Commits?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "gpu-k8s-dcgm-exporter",
+  "lang": "en",
+  "keywords": [
+   "DCGM exporter",
+   "DaemonSet",
+   "ServiceMonitor"
+  ],
+  "topic": "gpu-ml-infra",
+  "text": "How do GPU metrics reach Prometheus on Kubernetes?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "inc-dns-outage",
+  "lang": "de",
+  "keywords": [
+   "DNS",
+   "resolver",
+   "TTL"
+  ],
+  "topic": "incidents",
+  "text": "Die Namensauflösung schlägt bei vielen Diensten fehl. Was prüfen Sie?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc-a-chaos-mesh",
+  "lang": "it",
+  "keywords": [
+   "Chaos Mesh",
+   "chaos engineering",
+   "Kubernetes"
+  ],
+  "topic": "kubernetes",
+  "text": "Che cos'è Chaos Mesh?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "as1-bash-realpath",
+  "lang": "en",
+  "keywords": [
+   "realpath",
+   "absolute path",
+   "symlink"
+  ],
+  "topic": "linux",
+  "text": "What is Bash realpath?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cl1-aws-network-firewall",
+  "lang": "de",
+  "keywords": [
+   "Network Firewall",
+   "Suricata",
+   "IPS"
+  ],
+  "topic": "networking",
+  "text": "Was ist die AWS Network Firewall?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-logging-role-devops",
+  "lang": "en",
+  "keywords": [
+   "logging",
+   "structured logs",
+   "centralized logs"
+  ],
+  "topic": "observability-sre",
+  "text": "Why does DevOps need logs?",
+  "spoken_as": "alias"
+ },
+ {
+  "id": "bp2-compliance-in-pipeline",
+  "lang": "de",
+  "keywords": [
+   "compliance",
+   "compliance as code",
+   "branch protection"
+  ],
+  "topic": "security",
+  "text": "Wie erzwingen Sie Security-Compliance in einer DevOps-Pipeline?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-gossip-protocol",
+  "lang": "en",
+  "keywords": [
+   "gossip",
+   "epidemic",
+   "membership"
+  ],
+  "topic": "system-design",
+  "text": "What is a Gossip Protocol in Distributed Systems?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "ia1-atlantis",
+  "lang": "it",
+  "keywords": [
+   "Atlantis",
+   "pull request",
+   "plan"
+  ],
+  "topic": "terraform",
+  "text": "Che cos'è Atlantis per Terraform?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "ansible-vs-terraform",
+  "lang": "de",
+  "keywords": [
+   "Ansible",
+   "Terraform",
+   "provisioning"
+  ],
+  "topic": "ansible",
+  "text": "Was ist der Unterschied zwischen Ansible und Terraform?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "aws-s3-security",
+  "lang": "en",
+  "keywords": [
+   "Block Public Access",
+   "bucket policy",
+   "SSE-KMS"
+  ],
+  "topic": "aws",
+  "text": "How do you secure an S3 bucket?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cc-a-continuous-delivery-vs-deployment",
+  "lang": "de",
+  "keywords": [
+   "continuous delivery",
+   "continuous deployment",
+   "releasable"
+  ],
+  "topic": "ci-cd",
+  "text": "Was ist der Unterschied zwischen Continuous Delivery und Continuous Deployment?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "as1-go-select",
+  "lang": "en",
+  "keywords": [
+   "select",
+   "channels",
+   "default"
+  ],
+  "topic": "coding",
+  "text": "What is Go select statement?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "db-kafka-exactly-once",
+  "lang": "it",
+  "keywords": [
+   "idempotent producer",
+   "transactions",
+   "read_committed"
+  ],
+  "topic": "databases",
+  "text": "Kafka garantisce l'elaborazione exactly-once?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp1-immutable-infrastructure",
+  "lang": "de",
+  "keywords": [
+   "immutable infrastructure",
+   "golden image",
+   "baked image"
+  ],
+  "topic": "devops-practices",
+  "text": "Was ist Immutable Infrastructure, und welche Vorteile bringt sie im Betrieb?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc1-merge-queue",
+  "lang": "de",
+  "keywords": [
+   "merge queue",
+   "batch",
+   "required checks"
+  ],
+  "topic": "git",
+  "text": "Was ist eine Merge-Queue in GitHub?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "gpu-k8s-device-plugin-operator",
+  "lang": "en",
+  "keywords": [
+   "device plugin",
+   "GPU Operator",
+   "nvidia.com/gpu"
+  ],
+  "topic": "gpu-ml-infra",
+  "text": "How does a GPU get scheduled to a pod on Kubernetes?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp1-oncall-escalation-matrix",
+  "lang": "de",
+  "keywords": [
+   "on-call",
+   "escalation matrix",
+   "rotation"
+  ],
+  "topic": "incidents",
+  "text": "Was ist eine On-Call-Eskalationsmatrix mit Rotation?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc-a-karpenter-consolidation",
+  "lang": "en",
+  "keywords": [
+   "Karpenter",
+   "consolidation",
+   "disruption budget"
+  ],
+  "topic": "kubernetes",
+  "text": "What is Karpenter Node Consolidation?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "as1-bash-seq",
+  "lang": "it",
+  "keywords": [
+   "seq",
+   "range",
+   "loop"
+  ],
+  "topic": "linux",
+  "text": "Che cosa fa il comando seq in Bash?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cl1-aws-privatelink",
+  "lang": "de",
+  "keywords": [
+   "PrivateLink",
+   "interface endpoint",
+   "ENI"
+  ],
+  "topic": "networking",
+  "text": "Was ist AWS PrivateLink und was ist ein Interface VPC Endpoint?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-loki-label-indexing-architecture",
+  "lang": "en",
+  "keywords": [
+   "Loki",
+   "label index",
+   "stream labels"
+  ],
+  "topic": "observability-sre",
+  "text": "How does Grafana Loki's label indexing architecture work?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp2-devsecops",
+  "lang": "en",
+  "keywords": [
+   "DevSecOps",
+   "SAST",
+   "dependency scanning"
+  ],
+  "topic": "security",
+  "text": "How do you implement DevSecOps?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp1-lease-based-lock",
+  "lang": "de",
+  "keywords": [
+   "lease",
+   "distributed lock",
+   "TTL"
+  ],
+  "topic": "system-design",
+  "text": "Was ist ein leasebasierter Lock in verteilten Systemen?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "ia1-cli-config-terraformrc",
+  "lang": "it",
+  "keywords": [
+   "terraformrc",
+   "CLI config",
+   "TF_CLI_CONFIG_FILE"
+  ],
+  "topic": "terraform",
+  "text": "Che cos'è il file di configurazione della CLI di Terraform, il file terraformrc?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "ia1-ansible-agentless",
+  "lang": "en",
+  "keywords": [
+   "Ansible",
+   "agentless",
+   "SSH"
+  ],
+  "topic": "ansible",
+  "text": "What is Ansible and how does its agentless architecture work?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "aws-ssm-session-manager",
+  "lang": "de",
+  "keywords": [
+   "Systems Manager",
+   "Session Manager",
+   "Run Command"
+  ],
+  "topic": "aws",
+  "text": "Was kann man mit AWS Systems Manager machen, und warum nutzt man es statt SSH?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc-a-deployment-pipeline",
+  "lang": "en",
+  "keywords": [
+   "deployment pipeline",
+   "stages",
+   "gates"
+  ],
+  "topic": "ci-cd",
+  "text": "What is a Deployment Pipeline?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "as1-go-viper",
+  "lang": "de",
+  "keywords": [
+   "viper",
+   "configuration",
+   "environment"
+  ],
+  "topic": "coding",
+  "text": "Was ist das Viper-Framework in Go?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "db-kafka-partitions",
+  "lang": "en",
+  "keywords": [
+   "partition",
+   "consumer group",
+   "offset"
+  ],
+  "topic": "databases",
+  "text": "How do Kafka partitions and consumer groups work together?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp1-sre-toil",
+  "lang": "de",
+  "keywords": [
+   "toil",
+   "automation",
+   "manual work"
+  ],
+  "topic": "devops-practices",
+  "text": "Was ist SRE-Toil, und wie beseitigt man ihn?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc2-git-credential-helper",
+  "lang": "en",
+  "keywords": [
+   "credential helper",
+   "credential.helper",
+   "git-credentials"
+  ],
+  "topic": "git",
+  "text": "What is a Git credential helper in CI?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "gpu-llm-kv-cache-capacity",
+  "lang": "de",
+  "keywords": [
+   "KV cache",
+   "context length",
+   "concurrency"
+  ],
+  "topic": "gpu-ml-infra",
+  "text": "Was begrenzt, wie viele gleichzeitige LLM-Anfragen eine GPU bedienen kann?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-auto-remediation",
+  "lang": "en",
+  "keywords": [
+   "auto-remediation",
+   "runbook automation",
+   "alerts"
+  ],
+  "topic": "incidents",
+  "text": "How do you implement auto-remediation in DevOps?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cc-a-kubernetes-right-sizing",
+  "lang": "de",
+  "keywords": [
+   "right-sizing",
+   "requests",
+   "limits"
+  ],
+  "topic": "kubernetes",
+  "text": "Was ist Right-Sizing bei Kubernetes?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "as1-bash-shuf",
+  "lang": "en",
+  "keywords": [
+   "shuf",
+   "random",
+   "shuffle"
+  ],
+  "topic": "linux",
+  "text": "What is Bash shuf?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "cl1-aws-vpc-definition",
+  "lang": "it",
+  "keywords": [
+   "VPC",
+   "VNet",
+   "CIDR"
+  ],
+  "topic": "networking",
+  "text": "Che cos'è una VPC, e che cosa contiene?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-monitoring-purpose-devops",
+  "lang": "de",
+  "keywords": [
+   "monitoring",
+   "alerting",
+   "dashboards"
+  ],
+  "topic": "observability-sre",
+  "text": "Wozu dient Monitoring im DevOps-Umfeld?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-k8s-cluster-security",
+  "lang": "en",
+  "keywords": [
+   "Kubernetes security",
+   "RBAC",
+   "NetworkPolicy"
+  ],
+  "topic": "security",
+  "text": "How do you secure a Kubernetes cluster?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp1-pacelc",
+  "lang": "de",
+  "keywords": [
+   "PACELC",
+   "CAP",
+   "partition"
+  ],
+  "topic": "system-design",
+  "text": "Wie erklären Sie das PACELC-Theorem in einfachen Worten?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "ia1-crossplane-composition-function",
+  "lang": "en",
+  "keywords": [
+   "composition function",
+   "pipeline",
+   "Composition"
+  ],
+  "topic": "terraform",
+  "text": "What is a Crossplane composition function?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "ia1-ansible-async",
+  "lang": "it",
+  "keywords": [
+   "async",
+   "poll",
+   "async_status"
+  ],
+  "topic": "ansible",
+  "text": "Che cosa sono async e poll in Ansible?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "bp2-aws-privatelink-interface-endpoints",
+  "lang": "de",
+  "keywords": [
+   "PrivateLink",
+   "interface endpoint",
+   "VPC endpoint"
+  ],
+  "topic": "aws",
+  "text": "Was ist AWS PrivateLink, und was sind Interface VPC Endpoints?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc-a-rollback-strategy",
+  "lang": "en",
+  "keywords": [
+   "rollback",
+   "revert",
+   "previous version"
+  ],
+  "topic": "ci-cd",
+  "text": "What is a Rollback Strategy?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "as1-go-waitgroup",
+  "lang": "de",
+  "keywords": [
+   "sync.WaitGroup",
+   "Add",
+   "Done"
+  ],
+  "topic": "coding",
+  "text": "Was ist die WaitGroup in Go aus dem Paket sync?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "db-mysql-innodb",
+  "lang": "en",
+  "keywords": [
+   "InnoDB",
+   "MyISAM",
+   "buffer pool"
+  ],
+  "topic": "databases",
+  "text": "What should you know about MySQL's InnoDB engine?",
+  "spoken_as": "question"
+ },
+ {
+  "id": "bp2-amazon-devops-at-scale",
+  "lang": "de",
+  "keywords": [
+   "Amazon",
+   "two-pizza teams",
+   "service-oriented architecture"
+  ],
+  "topic": "devops-practices",
+  "text": "Wie hat Amazon DevOps im großen Maßstab umgesetzt?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "cc2-precommit-hooks",
+  "lang": "it",
+  "keywords": [
+   "pre-commit",
+   "git hook",
+   "pre-commit-config.yaml"
+  ],
+  "topic": "git",
+  "text": "Che cos'è un hook pre-commit di Git e il framework pre-commit?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "gpu-memory-bound-vs-compute-bound",
+  "lang": "de",
+  "keywords": [
+   "memory-bound",
+   "compute-bound",
+   "arithmetic intensity"
+  ],
+  "topic": "gpu-ml-infra",
+  "text": "Wie erkennt man, ob eine GPU-Last speichergebunden oder rechenbunden ist?",
+  "spoken_as": "translation"
+ },
+ {
+  "id": "inc-bad-deploy-rollback",
+  "lang": "en",
+  "keywords": [
+   "rollback",
+   "rollout undo",
+   "fix forward"
+  ],
+  "topic": "incidents",
+  "text": "A deploy broke production. Do you roll back or fix forward?",
+  "spoken_as": "question"
+ }
+]

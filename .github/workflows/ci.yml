@@ -1,0 +1,197 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mac:
+        description: run the macOS job (needs a secondchair-macos runner)
+        type: boolean
+        default: false
+      serve:
+        description: serve the dashboard on the Mac runner for 50 minutes (uses the runner's audio capture permission)
+        type: boolean
+        default: false
+      quality:
+        description: run the answer-quality comparison (calls the API, capped at 1.5 USD)
+        type: boolean
+        default: false
+      claude_check:
+        description: on the Mac runner, call the Claude CLI headless on the Max login (no API key, no API money) and report login and speed
+        type: boolean
+        default: false
+      live:
+        description: run the live API smoke and latency test (calls the API with the shared key, capped at 0.25 USD)
+        type: boolean
+        default: false
+
+# A new push to a pull request cancels the run it supersedes (the runners are shared); main and manual runs always finish.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  NO_PROXY: 127.0.0.1,localhost
+
+jobs:
+  unit-and-kb:
+    runs-on: ubuntu-latest      # hosted: pull requests from forks never run on a self-hosted machine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up venv
+        run: |
+          python3.12 -m venv .venv
+          .venv/bin/pip install -q -e '.[test]'
+      - name: Validate knowledge base
+        run: cd kb && ../.venv/bin/python -I validate.py
+      - name: Build index
+        run: cd kb && ../.venv/bin/python build_index.py
+      - name: Unit tests
+        run: .venv/bin/pytest tests/unit -q
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: unit-and-kb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up venv
+        run: |
+          python3.12 -m venv .venv
+          .venv/bin/pip install -q -e '.[test]'
+          .venv/bin/playwright install --with-deps chromium
+      - name: Build index
+        run: cd kb && ../.venv/bin/python build_index.py
+      - name: Pipeline and browser E2E
+        run: .venv/bin/pytest tests/e2e -q -m "e2e or ui"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-reports
+          path: |
+            reports/
+            test-results/
+          if-no-files-found: ignore
+
+  mac:
+    if: inputs.mac
+    runs-on: [self-hosted, secondchair-macos]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3.12 -m venv .venv && .venv/bin/pip install -q -e '.[test,stt-mac]'
+      - name: Build the Core Audio tap helper
+        run: cd native/tap && swift build -c release
+      - name: Build the screen reader helper (ScreenCaptureKit and Vision)
+        run: cd native/screen && swift build -c release
+      - name: Mac tests (tap capture, real audio)
+        run: .venv/bin/pytest -q -m mac
+
+  serve:
+    if: inputs.serve
+    runs-on: [self-hosted, secondchair-macos]
+    timeout-minutes: 55
+    steps:
+      - name: Serve the dashboard from ~/secondchair (arguments in ~/.config/secondchair/serve.args)
+        run: |
+          pkill -f "secondchair serve" || true
+          exec ~/bin/sc-serve-cmd
+
+  claude-check:
+    if: inputs.claude_check
+    runs-on: [self-hosted, secondchair-macos]
+    timeout-minutes: 10
+    steps:
+      - name: Headless Claude CLI on the subscription login, three small questions (names of variables only, never values)
+        run: |
+          unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL CLAUDE_CODE_OAUTH_TOKEN
+          env | grep -o '^\(ANTHROPIC\|CLAUDE\)[A-Z_]*' || echo "no ANTHROPIC or CLAUDE variables"
+          export PATH="$HOME/.local/bin:$PATH"
+          command -v claude && claude --version
+          python3 - <<'PY'
+          import json, subprocess, time
+          for q in ("Explain in one short sentence what a Kubernetes pod is.",
+                    "In one sentence: what does DHCP do?",
+                    "In one sentence: why does TCP use a three-way handshake?"):
+              t0 = time.monotonic()
+              p = subprocess.Popen(["claude", "-p", q, "--model", "claude-sonnet-5-5", "--output-format", "stream-json", "--verbose",
+                                    "--include-partial-messages", "--tools", "", "--no-session-persistence"],
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+              first = done = None
+              result = {}
+              for line in p.stdout:
+                  now = time.monotonic() - t0
+                  try:
+                      event = json.loads(line)
+                  except ValueError:
+                      continue
+                  if first is None and "text_delta" in line:
+                      first = now
+                  if event.get("type") == "result":
+                      done, result = now, event
+                      break
+              p.wait(timeout=30)
+              print("first token", first and round(first, 1), "s, done", done and round(done, 1), "s, error", result.get("is_error"),
+                    "|", str(result.get("result"))[:90])
+          PY
+
+  quality:
+    if: inputs.quality
+    runs-on: [self-hosted, secondchair-linux]
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      SECONDCHAIR_COST_CAP_USD: "1.5"
+      SECONDCHAIR_ALLOW_SPEND: "1"      # the quality input was ticked on purpose
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3.12 -m venv .venv
+          .venv/bin/pip install -q -e '.[test]'
+      - name: Haiku and Sonnet answers graded by Sonnet
+        run: |
+          unset ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL
+          .venv/bin/python scripts/quality_eval.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-eval
+          path: reports/
+          if-no-files-found: ignore
+
+  live:
+    if: inputs.live          # only when asked: a serve or mac dispatch must never spend API money
+    runs-on: [self-hosted, secondchair-linux]
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      SECONDCHAIR_COST_CAP_USD: "0.25"
+      SECONDCHAIR_ALLOW_SPEND: "1"      # the live input was ticked on purpose
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3.12 -m venv .venv
+          .venv/bin/pip install -q -e '.[test]'
+      - name: Which ANTHROPIC variables are set (names only)
+        run: env | grep -o '^ANTHROPIC_[A-Z_]*' || echo none
+      - name: Key sanity (length, prefix, HTTP status; never the key)
+        run: |
+          echo "len=${#ANTHROPIC_API_KEY} prefix=${ANTHROPIC_API_KEY:0:7}"
+          curl -s -o /dev/null -w 'curl status %{http_code}\n' https://api.anthropic.com/v1/models -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01"
+          .venv/bin/pip list 2>/dev/null | grep -i -E '^(anthropic|httpx) '
+      - name: Live smoke and model latency (capped at 0.25 USD)
+        run: |
+          unset ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL   # the SDK sends a bearer token if either is inherited from the runner
+          .venv/bin/pytest tests/live -q -m live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-latency
+          path: reports/
+          if-no-files-found: ignore

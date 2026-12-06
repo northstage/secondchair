@@ -1,0 +1,24 @@
+{
+  "checked": "2026-10-26",
+  "note": "Licenses as reported by the GitHub API. Sources without a permissive licence are used for topic lists only: no text is copied and no entry cites them. 'use' fields below record the conservative reading if that ever changes.",
+  "sources": [
+    {"id": "tech-interview-handbook", "repo": "yangshun/tech-interview-handbook", "license": "MIT", "kind": "content", "use": "may ingest with notice"},
+    {"id": "coding-interview-university", "repo": "jwasham/coding-interview-university", "license": "CC-BY-SA-4.0", "kind": "content", "use": "attribution and share-alike apply; prefer topic list"},
+    {"id": "system-design-primer", "repo": "donnemartin/system-design-primer", "license": "NOASSERTION", "kind": "content", "use": "topic list only until license text is read"},
+    {"id": "karanpratapsingh-system-design", "repo": "karanpratapsingh/system-design", "license": "NOASSERTION", "kind": "content", "use": "topic list only until license text is read"},
+    {"id": "sid24rane-system-design-questions", "repo": "sid24rane/System-Design-Interview-Questions", "license": null, "kind": "questions", "use": "topic and question list only"},
+    {"id": "awesome-behavioral-interviews", "repo": "ashishps1/awesome-behavioral-interviews", "license": "GPL-3.0", "kind": "links and questions", "use": "topic list only (GPL)"},
+    {"id": "awesome-sre", "repo": "dastergon/awesome-sre", "license": "CC0-1.0", "kind": "link list", "use": "free to use for vocabulary and reading list"},
+    {"id": "awesome-kubernetes", "repo": "ramitsurana/awesome-kubernetes", "license": "NOASSERTION", "kind": "link list", "use": "vocabulary only"},
+    {"id": "awesome-devops", "repo": "AcalephStorage/awesome-devops", "license": "MIT", "kind": "link list", "use": "vocabulary, may ingest"},
+    {"id": "awesome-terraform", "repo": "shuaibiyy/awesome-terraform", "license": "unknown", "kind": "link list", "use": "GitHub API returned 'Moved Permanently'; find the new location first"},
+    {"id": "awesome-platform-engineering", "repo": "Sarthak160/awesome-platform-engineering", "license": "unknown", "kind": "link list", "use": "GitHub API returned 'Not Found'; the repo name needs checking"},
+    {"id": "awesome-go", "repo": "avelino/awesome-go", "license": "MIT", "kind": "link list", "use": "vocabulary, may ingest"},
+    {"id": "awesome-python", "repo": "vinta/awesome-python", "license": "NOASSERTION", "kind": "link list", "use": "vocabulary only"},
+    {"id": "sayhellorob-devops-questions", "repo": "sayhellorob/DevOps-Interview-Questions", "license": null, "kind": "questions and answers", "use": "topic and question list only"},
+    {"id": "notharshhaa-devops-questions", "repo": "NotHarshhaa/DevOps-Interview-Questions", "license": null, "kind": "questions and answers", "use": "topic and question list only"},
+    {"id": "lreddy563-devops-questions", "repo": "lreddy563/devops-interview-questions", "license": "NOASSERTION", "kind": "questions", "use": "topic and question list only; content moved to devopsbit.com"},
+    {"id": "riteshatri-devops-guide", "repo": "Riteshatri/DevOps-Interview-Guide", "license": null, "kind": "guide", "use": "README says MIT but GitHub shows no license file; confirm before copying anything"},
+    {"id": "mxssl-sre-interview-prep", "repo": "mxssl/sre-interview-prep-guide", "license": null, "kind": "guide", "use": "topic list only"}
+  ]
+}
