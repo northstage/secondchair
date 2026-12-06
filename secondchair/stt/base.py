@@ -87,15 +87,36 @@ class ScriptedSTT:
 UNSURE_BELOW = 0.55      # confidence under this: the words may be misheard (to be calibrated, see docs/LEARNING-LOG.md)
 
 
+Word = tuple[int, int, str]      # start ms, end ms (from the start of the utterance), the word
+
+
 class Heard(str):
-    """The words the speech model returned, with how sure it was. Behaves as the plain text everywhere else."""
+    """The words the speech model returned, with how sure it was and, when asked for, when each word was said.
+    Behaves as the plain text everywhere else."""
 
     confidence: float | None = None
+    words: tuple[Word, ...] = ()
 
-    def __new__(cls, text: str, confidence: float | None = None):
+    def __new__(cls, text: str, confidence: float | None = None, words: tuple[Word, ...] = ()):
         obj = super().__new__(cls, text)
         obj.confidence = confidence
+        obj.words = words
         return obj
+
+
+def words_of(segments: list) -> tuple[Word, ...]:
+    """Word timings from Whisper segments (dicts from mlx-whisper, objects from faster-whisper), in milliseconds.
+    Speaker labels use them to split a row where the speaker changes inside one utterance."""
+    out: list[Word] = []
+    for seg in segments:
+        items = seg.get("words") if isinstance(seg, dict) else getattr(seg, "words", None)
+        for w in items or []:
+            text = (w.get("word") if isinstance(w, dict) else getattr(w, "word", "")) or ""
+            start = w.get("start") if isinstance(w, dict) else getattr(w, "start", None)
+            end = w.get("end") if isinstance(w, dict) else getattr(w, "end", None)
+            if text.strip() and start is not None and end is not None:
+                out.append((int(float(start) * 1000), int(float(end) * 1000), text.strip()))
+    return tuple(out)
 
 
 def confidence_of(segments: list[dict]) -> float | None:
@@ -134,8 +155,10 @@ async def _transcribe_in_thread(run: Callable[[bytes, Language], str], utt: Utte
                                 language: Language, pool: Executor | None = None) -> Transcript:
     t0 = time.perf_counter()
     text = await asyncio.get_running_loop().run_in_executor(pool, run, utt.pcm, language)
+    words = tuple((utt.start_ms + a, utt.start_ms + b, w) for a, b, w in getattr(text, "words", ()))
     return Transcript(text=str(text), language=language, start_ms=utt.start_ms, end_ms=utt.end_ms,
-                      stt_ms=(time.perf_counter() - t0) * 1000, confidence=getattr(text, "confidence", None))
+                      stt_ms=(time.perf_counter() - t0) * 1000, confidence=getattr(text, "confidence", None),
+                      words=words)
 
 
 def _silence(ms: int = 400) -> bytes:
@@ -145,8 +168,10 @@ def _silence(ms: int = 400) -> bytes:
 class FasterWhisperSTT:
     """faster-whisper on CPU (Linux). Multilingual models only; the language is never auto-detected."""
 
-    def __init__(self, model_size: str = "small", compute_type: str = "int8", prompt: str | None = INITIAL_PROMPT):
+    def __init__(self, model_size: str = "small", compute_type: str = "int8", prompt: str | None = INITIAL_PROMPT,
+                 words: bool = False):
         self._prompt = prompt
+        self._words = words         # word timings, for splitting rows by speaker (room meetings with speaker labels)
         self._model_size = model_size
         self._compute_type = compute_type
         self._model = None
@@ -160,9 +185,12 @@ class FasterWhisperSTT:
 
             self._model = WhisperModel(self._model_size, device="cpu", compute_type=self._compute_type)
         segments, _info = self._model.transcribe(_float32(pcm), language=language,
-                                                 initial_prompt=self._prompt)
+                                                 initial_prompt=self._prompt, word_timestamps=self._words)
+        segments = list(segments)
         text = " ".join(segment.text.strip() for segment in segments).strip()
-        return "" if is_phantom(text, len(pcm) / 32.0) or echoes_prompt(text, self._prompt) else text
+        if is_phantom(text, len(pcm) / 32.0) or echoes_prompt(text, self._prompt):
+            return ""
+        return Heard(text, None, words_of(segments)) if self._words else text
 
 
 class MlxWhisperSTT:
@@ -170,8 +198,9 @@ class MlxWhisperSTT:
 
     def __init__(self, model: str = "mlx-community/whisper-small-mlx", prompt: str | None = INITIAL_PROMPT,
                  strict: bool = False, model_by_language: dict[str, str] | None = None,
-                 retry_model: str | None = None, retry_below: float = UNSURE_BELOW):
+                 retry_model: str | None = None, retry_below: float = UNSURE_BELOW, words: bool = False):
         self._model = model
+        self._words = words         # word timings, for splitting rows by speaker (room meetings with speaker labels)
         self._retry_model = retry_model      # the larger model that listens again when the first pass is unsure
         self._retry_below = retry_below
         self._by_language = model_by_language or {}   # a larger model for the languages the small one handles badly
@@ -199,6 +228,8 @@ class MlxWhisperSTT:
         import mlx_whisper
 
         options: dict = {"condition_on_previous_text": False}     # no drift: a wrong word is not carried into the next segment
+        if self._words:
+            options["word_timestamps"] = True
         if self._strict:
             options |= {"no_speech_threshold": 0.5, "logprob_threshold": -1.0, "compression_ratio_threshold": 2.2}
         result = mlx_whisper.transcribe(_float32(pcm), path_or_hf_repo=repo or self._by_language.get(language, self._model), language=language,
@@ -207,9 +238,10 @@ class MlxWhisperSTT:
             kept = [seg for seg in result.get("segments", [])
                     if not (seg.get("no_speech_prob", 0) > 0.5 and seg.get("avg_logprob", 0) < -0.8)]
             text = " ".join(str(seg.get("text", "")).strip() for seg in kept).strip()
-            return "" if is_phantom(text, len(pcm) / 32.0) or echoes_prompt(text, self._prompt) else Heard(text, confidence_of(kept))
+            return "" if is_phantom(text, len(pcm) / 32.0) or echoes_prompt(text, self._prompt) else Heard(text, confidence_of(kept), words_of(kept))
         text = str(result.get("text", "")).strip()
-        return "" if is_phantom(text, len(pcm) / 32.0) or echoes_prompt(text, self._prompt) else Heard(text, confidence_of(result.get("segments", [])))
+        segments = result.get("segments", [])
+        return "" if is_phantom(text, len(pcm) / 32.0) or echoes_prompt(text, self._prompt) else Heard(text, confidence_of(segments), words_of(segments))
 
 
 def make_stt(name: str, **kw) -> SpeechToText:

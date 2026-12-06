@@ -14,8 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from secondchair.speakers import cluster, roster  # noqa: E402
-from secondchair.speakers.turns import UNCLEAR  # noqa: E402
+from secondchair.speakers import cluster, roster, transcript  # noqa: E402
+from secondchair.speakers.turns import UNCLEAR, Turn  # noqa: E402
+from secondchair.stt.base import words_of  # noqa: E402
 
 DIM = 96
 RNG = np.random.default_rng(3)
@@ -93,3 +94,108 @@ def test_long_meetings_are_pooled_before_spectral(monkeypatch):
     assert len(cents) == 3 and len(labels) == 60
 
 
+# ------------------------------------------------------------------ transcript rows
+
+NAMES = ["Alice Example", "Speaker 2"]
+TURNS = [Turn(0, 4000, 0), Turn(4000, 8000, 1), Turn(8000, 9000, UNCLEAR)]
+
+
+def test_a_row_gets_its_majority_speaker():
+    assert transcript.label_row(0, 3000, TURNS, NAMES) == "Alice Example"
+    assert transcript.label_row(3500, 8000, TURNS, NAMES) == "Speaker 2"
+
+
+def test_a_row_without_a_clear_majority_or_mostly_overlap_is_unclear():
+    assert transcript.label_row(2000, 6000, TURNS, NAMES) == "unclear"     # 50 / 50
+    assert transcript.label_row(7500, 9000, TURNS, NAMES) == "unclear"     # two thirds overlap
+    assert transcript.label_row(20000, 21000, TURNS, NAMES) == "unclear"   # no speech found
+
+
+def test_a_row_is_split_where_the_speaker_changes():
+    row = {"start_ms": 2000, "end_ms": 6000, "text": "so we agree yes we do", "language": "en",
+           "words": [[2000, 2600, "so"], [2600, 3200, "we"], [3200, 3900, "agree"],
+                     [4100, 4700, "yes"], [4700, 5300, "we"], [5300, 6000, "do"]]}
+    parts = transcript.split_row(row, TURNS, NAMES)
+    assert [(p["speaker"], p["text"], p["start_ms"], p["end_ms"]) for p in parts] == [
+        ("Alice Example", "so we agree", 2000, 3900), ("Speaker 2", "yes we do", 4100, 6000)]
+
+
+def test_a_short_blip_inside_a_row_is_not_a_turn():
+    turns = [Turn(0, 2000, 0), Turn(2000, 2300, 1), Turn(2300, 6000, 0)]
+    row = {"start_ms": 0, "end_ms": 6000, "text": "one two three four",
+           "words": [[0, 1000, "one"], [1000, 2000, "two"], [2050, 2250, "uh"], [2300, 6000, "four"]]}
+    parts = transcript.split_row(row, turns, NAMES)
+    assert len(parts) == 1 and parts[0]["speaker"] == "Alice Example" and parts[0]["text"] == "one two uh four"
+
+
+def test_without_word_timings_the_row_text_stays_whole():
+    row = {"start_ms": 2000, "end_ms": 6000, "text": "Original text, kept."}
+    assert transcript.split_row(row, TURNS, NAMES) == [{**row, "speaker": "unclear"}]
+
+
+def write_transcript(path: Path, rows: list[dict]) -> None:
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+
+
+def test_apply_labels_the_file_and_keeps_odd_rows(tmp_path):
+    path = tmp_path / "2026-11-02_10-00-00.jsonl"
+    write_transcript(path, [{"start_ms": 0, "end_ms": 3000, "text": "Hello"}, {"type": "note"},
+                            {"start_ms": 4500, "end_ms": 7000, "text": "Hi"}])
+    rows = transcript.apply(path, TURNS, NAMES)
+    assert [r.get("speaker") for r in rows] == ["Alice Example", None, "Speaker 2"]
+    assert transcript.read_rows(path) == rows
+    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert not list(tmp_path.glob(".*.tmp"))
+
+
+def test_renaming_rewrites_the_labels_and_can_merge(tmp_path):
+    path = tmp_path / "2026-11-02_10-00-00.jsonl"
+    write_transcript(path, [{"start_ms": 0, "end_ms": 1000, "text": "a", "speaker": "Speaker 2"},
+                            {"start_ms": 1000, "end_ms": 2000, "text": "b", "speaker": "Speaker 3"},
+                            {"start_ms": 2000, "end_ms": 3000, "text": "c", "speaker": "Speaker 2"}])
+    assert transcript.relabel(path, "Speaker 2", "Bruno Sample") == 2
+    assert transcript.relabel(path, "Speaker 3", "Bruno Sample") == 1          # the same person split in two
+    assert {r["speaker"] for r in transcript.read_rows(path)} == {"Bruno Sample"}
+    with pytest.raises(ValueError):
+        transcript.relabel(path, "Speaker 9", "Carla Demo")
+    with pytest.raises(ValueError):
+        transcript.relabel(path, "Bruno Sample", "  ")
+
+
+def test_who_lists_speaking_time_colours_and_who_was_not_heard():
+    rows = [{"start_ms": 0, "end_ms": 4000, "speaker": "Alice Example"},
+            {"start_ms": 4000, "end_ms": 5000, "speaker": "unclear"},
+            {"start_ms": 5000, "end_ms": 7000, "speaker": "Speaker 2"},
+            {"start_ms": 7000, "end_ms": 9000, "speaker": "Alice Example"}]
+    people = transcript.who(rows, ["Alice Example", "Carla Demo"])
+    assert people == [{"name": "Alice Example", "seconds": 6.0, "colour": 0, "heard": True},
+                      {"name": "Speaker 2", "seconds": 2.0, "colour": 1, "heard": True},
+                      {"name": "Carla Demo", "seconds": 0.0, "colour": None, "heard": False}]
+    assert transcript.unclear_seconds(rows) == 1.0
+
+
+def test_samples_are_the_longest_distinct_sentences_as_text():
+    rows = [{"speaker": "Speaker 2", "text": "Yes."}, {"speaker": "Speaker 2", "text": "The printers need a cable."},
+            {"speaker": "Speaker 2", "text": "Yes."}, {"speaker": "Speaker 3", "text": "Other person."},
+            {"speaker": "Speaker 2", "text": "x " * 150}]
+    got = transcript.samples(rows, "Speaker 2")
+    assert len(got) == 3 and got[1] == "The printers need a cable." and got[0].endswith("…")
+
+
+def test_meta_keeps_the_roster_beside_the_transcript(tmp_path):
+    path = tmp_path / "2026-11-02_10-00-00.jsonl"
+    transcript.save_meta(path, ["Alice Example", "Bruno Sample"], "fake-voices")
+    assert transcript.load_meta(path) == {"roster": ["Alice Example", "Bruno Sample"], "model": "fake-voices"}
+    assert transcript.load_meta(tmp_path / "none.jsonl") == {"roster": [], "model": None}
+
+
+def test_word_timings_from_both_whisper_backends():
+    class W:
+        def __init__(self, word, start, end):
+            self.word, self.start, self.end = word, start, end
+
+    class Seg:
+        words = [W(" hello", 0.0, 0.42), W(" ", 0.42, 0.5), W(" there", 0.5, 0.9)]
+
+    assert words_of([Seg()]) == ((0, 420, "hello"), (500, 900, "there"))
+    assert words_of([{"words": [{"word": " ok", "start": 1.0, "end": 1.25}]}, {"text": "no words"}]) == ((1000, 1250, "ok"),)

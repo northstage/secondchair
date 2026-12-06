@@ -28,6 +28,7 @@ class Transcript:
     stt_ms: float = 0.0       # time the speech-to-text step took
     confidence: float | None = None   # how sure the speech model is of its words, 0 to 1 (None: the backend does not say)
     repaired: bool = False            # the words come from a second, larger model because the first was unsure
+    words: tuple[tuple[int, int, str], ...] = ()   # (start ms, end ms, word) in stream time, when the backend was asked for them
 
 
 @dataclass(frozen=True)
