@@ -13,7 +13,7 @@ transcripts local. Please report anything that weakens that.
 
 ## How to report
 
-Use the private reporting form of this repository (Security tab, "Report a vulnerability"). Please do not open a public issue
+Use the private reporting form of this repository (Security tab, "Report a vulnerability") or write to devops+secondchair@northstage.io. Please do not open a public issue
 for a vulnerability and do not include real recordings or keys in a report. We aim to answer within a week.
 
 ## Supported versions

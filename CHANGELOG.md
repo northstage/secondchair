@@ -13,6 +13,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ### Changed
 
+- Security and conduct reports can also go to devops+secondchair@northstage.io; the code of conduct no longer starts with a stray metadata block.
 - Description: the README, the package description and the repository description now present secondchair as a live assistant for any call or meeting (customer calls, interviews, meetings in the room), with its features and what it improves; the install text no longer says the repository is private.
 - CI: the macOS job runs only when started by hand, so a push to main does not wait for a self-hosted Mac runner.
 - Knowledge base: 162 entries that cited two question collections without a permissive licence are removed, with their translations and test questions; `kb/sources.json` and `kb/README.md` no longer say "private use".
