@@ -1,3 +1,8 @@
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lockup-dark.svg">
+  <img alt="secondchair" src="docs/brand/lockup-light.svg" height="72">
+</picture></p>
+
 # secondchair
 
 **A second chair for any conversation where you have to answer questions live.** secondchair listens to a call or to a room on
@@ -26,6 +31,7 @@ Status: working prototype, tested with simulated calls and real ones. Developmen
 
 Copy the text from [docs/INSTALL-WITH-CLAUDE.md](docs/INSTALL-WITH-CLAUDE.md) into Claude Code on the machine where your calls happen.
 Claude checks the system, installs secondchair, verifies it and tells you what is left (consent, audio permission).
+The install also adds a Claude Code skill (`skills/secondchair/`) so Claude can start, update and fix it later.
 
 ## Install on a Mac from GitHub
 

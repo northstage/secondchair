@@ -7,6 +7,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ### Added
 
+- A Claude Code skill (`skills/secondchair/SKILL.md`) that the Mac installer copies to `~/.claude/skills/secondchair`; the logo and brand files in `docs/brand/`, the logo in the README.
 - Install with your Claude: a ready-made text to paste into Claude Code (`docs/INSTALL-WITH-CLAUDE.md`); the setup guide no longer calls the repository private.
 - A manual `screenshots` CI job draws the website screenshots from made-up data (Acme Web, Example Corp, invented people) and uploads them as an artifact; `live_app` accepts a custom answer for it.
 - Meetings in person: speaker labels. Type who is in the room before Start; at Stop, a local voice model (TitaNet-small via sherpa-onnx, optional extra `.[speakers]`, downloaded once after turning it on in Settings) groups the speech into speakers, names the user from an opt-in voice profile (`~/.config/secondchair/voiceprint.json`, mode 600, one-click delete) and calls the others "Speaker 2", "Speaker 3" ...; overlapping or distant speech is "unclear". Rows that hold two speakers are split using word timings. Past sessions show who was there with colours and sample sentences, and renaming a speaker rewrites the stored transcript. Comparison and licences: `docs/DIARIZATION.md`; attribution: `NOTICE`; evaluation: `scripts/speaker_eval.py`.

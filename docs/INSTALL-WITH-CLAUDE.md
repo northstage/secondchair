@@ -25,7 +25,9 @@ Do this in order, and tell me in one line what you did after each step:
    yes). Do not use --assume-consent.
 7. Verify: curl -s http://127.0.0.1:8765/api/state must answer, and the build shown must match git -C ~/secondchair rev-parse
    --short HEAD. If something fails, read docs/SETUP-NEW-USER.md section 8 and fix the cause. Do not retry blindly.
-8. Finish with a short list for me: open http://127.0.0.1:8765, accept the consent dialog, press Start; on a Mac allow the
+8. Copy ~/secondchair/skills/secondchair/SKILL.md to ~/.claude/skills/secondchair/SKILL.md (the Mac installer does it already) so
+   you can start, update and fix secondchair later.
+9. Finish with a short list for me: open http://127.0.0.1:8765, accept the consent dialog, press Start; on a Mac allow the
    audio-capture permission (System Settings, Privacy & Security, Screen & System Audio Recording, System Audio Recording Only)
    for the app that started the server; tell everyone on a call or in a room that it is transcribed.
 
@@ -50,4 +52,4 @@ rerun .venv/bin/pip install -e ".[stt-linux]" inside ~/secondchair. Restart the 
 that the build in curl -s http://127.0.0.1:8765/api/state matches git -C ~/secondchair rev-parse --short HEAD.
 ```
 
-Other ways to install (a Claude Code skill, Homebrew, Debian and Arch packages) are planned; see the issues labelled `packaging`.
+Other ways to install (Homebrew, Debian and Arch packages) are planned; see the issues labelled `packaging`.

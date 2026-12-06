@@ -53,6 +53,9 @@ say "Screen reader (Swift, for coding and whiteboard interviews)"
 (cd native/screen && swift build -c release 2>&1 | tail -2)
 [ -x "$DIR/native/screen/.build/release/secondchair-screen" ] || echo "note: the screen reader did not build; coding mode still works with the paste box"
 
+say "Claude Code skill (so Claude knows how to start and fix secondchair)"
+mkdir -p "$HOME/.claude/skills/secondchair" && cp "$DIR/skills/secondchair/SKILL.md" "$HOME/.claude/skills/secondchair/SKILL.md" && echo "installed ~/.claude/skills/secondchair"
+
 say "Live answers (your own Claude login, no API key)"
 if command -v claude >/dev/null 2>&1; then echo "Claude Code found: run 'claude' once and type /login if you have not yet (needed for live answers)"
 else echo "Claude Code is not installed: install it, run 'claude' and type /login (needed for live answers; transcribe mode works without it)"; fi
