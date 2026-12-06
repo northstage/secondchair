@@ -5,9 +5,10 @@ said what, how the choice of model was made, and what the limits are.
 
 ## What it does
 
-1. **Roster.** Before Start, the user types the names of the people in the room (one per line). The user is always
-   the first person; their name comes from Settings ("Me" if empty). Roster names also go into the speech model's
-   vocabulary, so the names themselves are spelled right.
+1. **Roster.** Before Start, the user types the names of the people in the room (separated by commas or one per
+   line). The user is always the first person; their name comes from Settings ("Me" if empty). Roster names also go
+   into the speech model's vocabulary, so the names themselves are spelled right. On a call page the box starts
+   filled (see "Roster from the invite" below).
 2. **Pass at Stop.** While the meeting runs, the transcript is written as before and the speech is held in memory
    (never on disk, at most 3 hours). At Stop, the speech is cut into 1.5 s windows (0.75 s hop), each window becomes
    a voice embedding, and the windows are grouped into speakers.
@@ -24,6 +25,22 @@ said what, how the choice of model was made, and what the limits are.
 
 Speaker labels are off by default. They need the optional extra (`pip install -e ".[speakers]"`), the setting
 "Speaker labels (room meetings)" in Settings, and the room microphone as audio source. Call audio is not touched.
+
+## Roster from the invite
+
+On a call page, the box "People in the room" starts with the people the call already names, so the user only
+corrects it:
+
+- from a calendar invite, the display name (CN) of each attendee. A name is never guessed from an address, and rooms,
+  resources (CUTYPE=ROOM or RESOURCE) and people who declined are left out;
+- from a pipeline interview or a call added by hand, the interviewers;
+- the user's own name (Settings) is dropped, because the user is always in the roster.
+
+A line under the box says where the names came from. With more than 8 people invited, the box stays empty and says
+how many were invited: the roster size is the lowest number of speakers the clustering looks for, so a long invite
+list of people who are not in the room would split real speakers. What the user types or removes is kept for that call.
+The quick start on Home has no call and stays empty. Nothing new is fetched or sent: the names come from the event
+data the page already has.
 
 ## Comparison (2026-12-06)
 
