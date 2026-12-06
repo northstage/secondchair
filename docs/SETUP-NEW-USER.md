@@ -46,7 +46,11 @@ Tell the people on a call that you transcribe it; recording others without conse
 
 On Home or a call's page, set "Audio" to "room microphone (in person)" before Start, with mode Transcribe. The default microphone of the
 machine is recorded instead of the call audio. macOS asks once for microphone permission (for the app that started the server).
-Put the microphone close to the speakers. Tell everyone in the room first. The transcript has no speaker names.
+Put the microphone close to the speakers. Tell everyone in the room first.
+
+Speaker names are optional: install the extra (`pip install -e ".[speakers]"`), turn on "Speaker labels (room meetings)" in
+Settings (the model, about 40 MB, downloads once), enter your name there and, if you like, record your voice so you are named
+automatically. Type who is in the room before Start. Details: `docs/DIARIZATION.md`.
 
 ## 5. Settings you decide for yourself (Settings page, all off until you switch them on)
 

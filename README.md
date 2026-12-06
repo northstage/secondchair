@@ -54,8 +54,11 @@ Modes (`--mode`):
 Meetings in person: choose "Audio: room microphone (in person)" next to the mode when you start (Home or a call's page),
 or start the server with `--source mic`. It records the computer's default microphone instead of the call audio (macOS asks
 once for microphone permission for the app that started the server; a MacBook has one, a Mac mini does not, so plug in a USB
-microphone or use a phone near the table). Everyone in the room must know it is being transcribed. The transcript has no speaker
-names, and a phone-in participant is only heard if the speakers play them.
+microphone or use a phone near the table). Everyone in the room must know it is being transcribed. A phone-in participant is only
+heard if the speakers play them.
+
+Speaker labels (optional): `pip install -e ".[speakers]"`, then turn on "Speaker labels (room meetings)" in Settings and type who
+is in the room before Start. At Stop the transcript gets a name per row; see `docs/DIARIZATION.md`.
 
 Click the language badge (EN, DE, IT) in the dashboard to switch the interview language while running.
 

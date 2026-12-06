@@ -7,6 +7,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ### Added
 
+- Meetings in person: speaker labels. Type who is in the room before Start; at Stop, a local voice model (TitaNet-small via sherpa-onnx, optional extra `.[speakers]`, downloaded once after turning it on in Settings) groups the speech into speakers, names the user from an opt-in voice profile (`~/.config/secondchair/voiceprint.json`, mode 600, one-click delete) and calls the others "Speaker 2", "Speaker 3" ...; overlapping or distant speech is "unclear". Rows that hold two speakers are split using word timings. Past sessions show who was there with colours and sample sentences, and renaming a speaker rewrites the stored transcript. Comparison and licences: `docs/DIARIZATION.md`; attribution: `NOTICE`; evaluation: `scripts/speaker_eval.py`.
 - Open source under the Apache License 2.0: `LICENSE`, `NOTICE`, `CONTRIBUTING.md` (including contributing with an AI assistant), `SECURITY.md` and `CODE_OF_CONDUCT.md`.
 
 ### Changed
