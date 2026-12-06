@@ -201,9 +201,10 @@ class RunningApp:
 
 
 @pytest.fixture
-def live_app(fake_api):
+def live_app(fake_api, request):
     """The real app with a 30 s silent source (so Start keeps listening), answers from the fake API
-    with a small delay so the answer streams in visibly."""
+    with a small delay so the answer streams in visibly. A test may pass another answer with
+    `@pytest.mark.parametrize("live_app", [answer], indirect=True)`."""
     from secondchair.answer.kbindex import KnowledgeBase
     from secondchair.audio.source import FileSource
     from secondchair.audio.vad import Endpointer
@@ -214,7 +215,7 @@ def live_app(fake_api):
     from secondchair.answer.cost import CostMeter
     from secondchair.answer.provider import AnthropicProvider
 
-    fake = fake_api(answer=DASHBOARD_ANSWER, delay_ms=80, chunk_size=12)
+    fake = fake_api(answer=getattr(request, "param", None) or DASHBOARD_ANSWER, delay_ms=80, chunk_size=12)
 
     def factory(hub):
         cost = CostMeter()

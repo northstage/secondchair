@@ -7,6 +7,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ### Added
 
+- A manual `screenshots` CI job draws the website screenshots from made-up data (Acme Web, Example Corp, invented people) and uploads them as an artifact; `live_app` accepts a custom answer for it.
 - Meetings in person: speaker labels. Type who is in the room before Start; at Stop, a local voice model (TitaNet-small via sherpa-onnx, optional extra `.[speakers]`, downloaded once after turning it on in Settings) groups the speech into speakers, names the user from an opt-in voice profile (`~/.config/secondchair/voiceprint.json`, mode 600, one-click delete) and calls the others "Speaker 2", "Speaker 3" ...; overlapping or distant speech is "unclear". Rows that hold two speakers are split using word timings. Past sessions show who was there with colours and sample sentences, and renaming a speaker rewrites the stored transcript. Comparison and licences: `docs/DIARIZATION.md`; attribution: `NOTICE`; evaluation: `scripts/speaker_eval.py`.
 - Meetings in person: on a call page, "People in the room" starts with the invite's attendee names (display names only; rooms, resources and declines left out) or the interviewers, without your own name; above 8 people it stays empty and says how many were invited. The audio choice on a call page is now kept when the page draws itself again.
 - Open source under the Apache License 2.0: `LICENSE`, `NOTICE`, `CONTRIBUTING.md` (including contributing with an AI assistant), `SECURITY.md` and `CODE_OF_CONDUCT.md`.

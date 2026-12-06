@@ -21,6 +21,10 @@ on:
         description: on the Mac runner, call the Claude CLI headless on the Max login (no API key, no API money) and report login and speed
         type: boolean
         default: false
+      screenshots:
+        description: draw the website screenshots from made-up data (no API, no real calls) and upload them as an artifact
+        type: boolean
+        default: false
       live:
         description: run the live API smoke and latency test (calls the API with the shared key, capped at 0.25 USD)
         type: boolean
@@ -81,6 +85,29 @@ jobs:
             reports/
             test-results/
           if-no-files-found: ignore
+
+  screenshots:
+    if: inputs.screenshots
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up venv
+        run: |
+          python3.12 -m venv .venv
+          .venv/bin/pip install -q -e '.[test]'
+          .venv/bin/playwright install --with-deps chromium
+      - name: Build index
+        run: cd kb && ../.venv/bin/python build_index.py
+      - name: Draw the screenshots (made-up data only, fake answer server)
+        run: SECONDCHAIR_DEMO_SHOTS=1 .venv/bin/pytest tests/e2e/test_demo_screenshots.py -q -m "e2e or ui"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website-screenshots
+          path: reports/demo/
+          if-no-files-found: error
 
   mac:
     if: inputs.mac
