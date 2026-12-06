@@ -14,6 +14,7 @@ dependencies = [
 [project.optional-dependencies]
 stt-linux = ["faster-whisper>=1.0", "numpy>=1.26"]
 stt-mac = ["mlx-whisper>=0.4", "numpy>=1.26"]
+speakers = ["sherpa-onnx>=1.10", "numpy>=1.26"]   # who said what in room meetings (a small ONNX model, downloaded once)
 test = [
     "pytest>=8",
     "numpy>=1.26",

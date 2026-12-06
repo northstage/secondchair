@@ -14,13 +14,34 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from secondchair.speakers import cluster, roster, transcript  # noqa: E402
+from secondchair.speakers import cluster, diarize, roster, transcript  # noqa: E402
 from secondchair.speakers.turns import UNCLEAR, Turn  # noqa: E402
 from secondchair.stt.base import words_of  # noqa: E402
 
 DIM = 96
 RNG = np.random.default_rng(3)
 VOICES = cluster.normalize(RNG.normal(size=(5, DIM)))      # five made-up voices, far apart in 96 dimensions
+
+
+def level_pcm(level: int, ms: int) -> bytes:
+    """A waveform whose constant level names the voice (level 1 = voice 0, ...)."""
+    return (np.full(ms * 16, level * 1000, dtype="<i2")).tobytes()
+
+
+class FakeEmbedder:
+    name = "fake-voices"
+
+    def __init__(self, noise: float = 0.05) -> None:
+        self.noise = noise
+        self.rng = np.random.default_rng(0)
+
+    def embed(self, batch):
+        rows = []
+        for wave in batch:
+            voice = int(round(float(np.max(np.abs(wave))) * 32.768)) - 1     # the loudest sample names the voice (silence around speech does not count)
+            rows.append(VOICES[voice] + self.rng.normal(scale=self.noise, size=DIM))
+        return np.stack(rows)
+
 
 # ------------------------------------------------------------------ roster
 
@@ -92,6 +113,30 @@ def test_long_meetings_are_pooled_before_spectral(monkeypatch):
     monkeypatch.setattr(cluster, "SPECTRAL_MAX", 20)
     labels, cents = cluster.cluster_count(windows_of([0, 1, 2], each=20), 3, 5)
     assert len(cents) == 3 and len(labels) == 60
+
+
+# ------------------------------------------------------------------ windows and turns
+
+def test_windows_cover_long_speech_and_skip_short_bits():
+    chunks = [(0, level_pcm(1, 4000)), (5000, level_pcm(1, 300)), (6000, level_pcm(1, 900))]
+    wins = diarize.windows(chunks)
+    starts = [w[3] for w in wins]
+    assert starts == [0, 750, 1500, 2250, 2500, 6000]    # hop 750 ms, a tail window flush with the end, 300 ms skipped
+    assert wins[-1][2] - wins[-1][1] == 900 * 16
+
+
+def test_turns_merge_neighbours_and_split_overlaps_in_the_middle():
+    spans = [(0, 1500), (750, 2250), (1500, 3000)]
+    turns = diarize.turns_from(spans, np.array([0, 0, 1]))
+    assert turns == [Turn(0, 1875, 0), Turn(1875, 3000, 1)]
+
+
+def test_diarize_labels_three_people_with_a_roster():
+    chunks = [(0, level_pcm(1, 3000)), (3500, level_pcm(2, 3000)), (7000, level_pcm(3, 3000)), (10500, level_pcm(1, 3000))]
+    result = diarize.diarize(chunks, FakeEmbedder(), people=3)
+    assert len(result.centroids) == 3
+    speakers = [t.speaker for t in result.turns]
+    assert speakers == [0, 1, 2, 0]
 
 
 # ------------------------------------------------------------------ transcript rows
