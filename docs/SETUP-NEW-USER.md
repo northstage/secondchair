@@ -1,12 +1,14 @@
 # Setting secondchair up for one person (written so your Claude can follow it)
 
+Shortcut: paste the ready-made text from `docs/INSTALL-WITH-CLAUDE.md` into Claude Code and it does the steps below for you.
+
 This is for someone who wants secondchair on their own machine. It does not need anything from the person who
 wrote it: no pipeline system, no shared server, no API key. Everything optional is off until you switch it on.
 
 ## 1. Get the code and keep it current
 
 ```bash
-gh repo clone northstage/secondchair ~/secondchair      # the repository is private: ask for access, then `gh auth login`
+git clone https://github.com/northstage/secondchair ~/secondchair
 cd ~/secondchair && git checkout main && git pull
 ```
 

@@ -22,6 +22,11 @@ Status: working prototype, tested with simulated calls and real ones. Developmen
 - Answers are short on purpose (a headline, up to three points), so they can be read in seconds while you talk.
 - A record of who said what in a meeting, without sending audio to a service.
 
+## Install with your Claude
+
+Copy the text from [docs/INSTALL-WITH-CLAUDE.md](docs/INSTALL-WITH-CLAUDE.md) into Claude Code on the machine where your calls happen.
+Claude checks the system, installs secondchair, verifies it and tells you what is left (consent, audio permission).
+
 ## Install on a Mac from GitHub
 
 Apple Silicon, macOS 14 or newer, Xcode command line tools, Python 3.12 (or `uv`). Clone the repository with `gh` (or `git`)
