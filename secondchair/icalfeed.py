@@ -80,6 +80,23 @@ def _local(value: Any) -> datetime | None:
     return None
 
 
+SKIP_CUTYPES = ("ROOM", "RESOURCE")
+
+
+def attendee_names(attendees: list[Any]) -> list[str]:
+    """Display names of the people invited: the CN parameter only, never a name guessed from an address. Rooms,
+    resources and people who declined are left out."""
+    names: list[str] = []
+    for attendee in attendees:
+        params = getattr(attendee, "params", {}) or {}
+        if str(params.get("CUTYPE", "")).upper() in SKIP_CUTYPES or str(params.get("PARTSTAT", "")).upper() == "DECLINED":
+            continue
+        name = " ".join(str(params.get("CN", "")).strip().strip('"').split())
+        if name and "@" not in name and not any(ord(c) < 32 for c in name) and name not in names:
+            names.append(name[:80])
+    return names[:20]
+
+
 def parse_events(text: str, start: datetime, end: datetime) -> list[dict[str, Any]]:
     """Events between two naive local datetimes, recurring ones expanded, earliest first."""
     calendar = icalendar.Calendar.from_ical(text)
@@ -111,6 +128,7 @@ def parse_events(text: str, start: datetime, end: datetime) -> list[dict[str, An
             "location": location,
             "description": description[:4000],
             "attendees": [re.sub(r"(?i)^mailto:", "", str(a)) for a in attendees][:20],
+            "attendee_names": attendee_names(attendees),
             "suggested_mode": suggest_mode(title),
             "source": "calendar",
         })

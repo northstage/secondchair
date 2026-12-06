@@ -89,3 +89,33 @@ def test_webcal_links_become_https_and_other_schemes_are_refused():
 def test_meeting_link_platforms():
     assert icalfeed.meeting_link("see https://zoom.us/j/123.")[1] == "Zoom"
     assert icalfeed.meeting_link("no link here") == (None, None)
+
+
+INVITE = """BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//test//EN
+BEGIN:VEVENT
+UID:room-1
+DTSTART:20261027T130000Z
+DTEND:20261027T140000Z
+SUMMARY:Workshop at Example Corp
+ATTENDEE;CN=Alice Example;PARTSTAT=ACCEPTED:mailto:alice@example.com
+ATTENDEE;CN="Bruno Sample":mailto:bruno@example.com
+ATTENDEE:mailto:nobody-named@example.com
+ATTENDEE;CN=carla@example.com:mailto:carla@example.com
+ATTENDEE;CN=Dario Test;PARTSTAT=DECLINED:mailto:dario@example.com
+ATTENDEE;CN=Room 4 (8 seats);CUTYPE=ROOM:mailto:room4@example.com
+ATTENDEE;CN=Projector;CUTYPE=RESOURCE:mailto:projector@example.com
+END:VEVENT
+END:VCALENDAR
+"""
+
+
+def test_attendee_names_come_only_from_the_display_name_and_skip_rooms_and_declines():
+    event = icalfeed.upcoming([INVITE], days=7, now=datetime(2026, 10, 27, 8, 0))[0]
+    assert event["attendee_names"] == ["Alice Example", "Bruno Sample"]       # no name guessed from an address
+    assert len(event["attendees"]) == 7                                         # the addresses stay as they were
+
+
+def test_an_event_without_attendees_has_no_names():
+    assert all(e["attendee_names"] == [] for e in events())
