@@ -317,6 +317,13 @@ def shared_row(start, id="acme-1", **more):
             "language": "de", "namespace": "acme", "source": "acme-agent", "interviewers": "Anna Muster", **more}
 
 
+def test_a_call_time_without_an_offset_is_sent_as_utc_so_it_does_not_show_an_hour_late():
+    """conftest pins Europe/Zurich: 09:10 local on 7 December is 08:10 UTC; a time with an offset keeps its meaning."""
+    assert pipelinesys.call_body({"title": "T", "start": "2026-12-07T09:10"})["start"] == "2026-12-07T08:10:00.000Z"
+    assert pipelinesys.call_body({"title": "T", "start": "2026-12-07T09:10:00+01:00"})["start"] == "2026-12-07T08:10:00.000Z"
+    assert pipelinesys.call_body({"title": "T", "start": "2026-12-07T08:10:00Z"})["start"] == "2026-12-07T08:10:00.000Z"
+
+
 def test_shared_calls_client_reads_with_the_reader_token_and_writes_with_the_calls_token():
     http = FakeHTTP([])
     sys_ = pipelinesys.PipelineSystem("https://pipeline.example.com", TOKEN, opener=http, calls_token="calls-tok")

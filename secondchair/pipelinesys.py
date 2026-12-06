@@ -22,7 +22,7 @@ import stat
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlencode, urlparse
@@ -287,9 +287,18 @@ def to_event(row: dict[str, Any], process: dict[str, Any] | None = None) -> dict
             "vocabulary": callplan.vocabulary(people, callplan.company_term(item.get("company")))}
 
 
+def _utc(stamp: str) -> str:
+    """A call time with an offset: the pipeline reads a time without one as UTC, so a local 09:10 would show an hour late."""
+    try:
+        when = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    except ValueError:
+        return stamp
+    return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
 def call_body(call: dict[str, Any], namespace: str = "manual", source: str = "secondchair") -> dict[str, Any]:
     """A call added in secondchair (the CallIn fields) as the body of PUT /calls/{id}."""
-    body = {"title": call["title"], "start": call["start"], "namespace": namespace, "source": source,
+    body = {"title": call["title"], "start": _utc(call["start"]), "namespace": namespace, "source": source,
             "vocabulary": call.get("vocabulary") or [], "technical": call.get("technical")}
     for key in ("url", "language", "interviewers"):
         if call.get(key):
