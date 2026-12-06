@@ -487,6 +487,7 @@ body[data-mode="transcribe"] .followups, body[data-mode="transcribe"] .layer3 .s
 .chip.warn { color: var(--over); border-color: var(--over); }
 
 .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.panel[hidden] { display: none; }
 .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .seg { min-height: 40px; padding: 6px 16px; border: 0; background: var(--btn-bg); color: var(--fg); font: inherit; cursor: pointer; }

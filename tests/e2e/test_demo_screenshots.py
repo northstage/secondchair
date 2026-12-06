@@ -187,4 +187,5 @@ def test_consent_dialog_and_settings(scheme, live_app, new_page):
     accept(page)
     page.goto(live_app.url + "/#settings")
     expect(page.locator("#view-settings")).to_be_visible()
+    page.wait_for_timeout(800)             # the speakers check answers after the page is drawn
     save(page, "5b-settings", scheme)
