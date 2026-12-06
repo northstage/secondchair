@@ -349,3 +349,39 @@ def test_start_can_choose_the_room_microphone(live_app, new_page):
     page.get_by_role("button", name="Start listening").click()
     page.wait_for_timeout(300)
     assert sent and sent[0]["audio"] == "mic"
+
+
+def test_a_call_page_fills_the_people_in_the_room_from_the_invite(live_app, new_page):
+    """The invite's names fill the roster box; what the user types survives a redraw and is what Start sends.
+    A big invite fills nothing and says how many were invited."""
+    import json
+    from datetime import datetime, timedelta
+    start = (datetime.now() + timedelta(days=1)).replace(microsecond=0, second=0).isoformat(timespec="minutes")
+    base = {"end": None, "url": None, "platform": None, "location": "", "description": "", "attendees": [], "suggested_mode": "transcribe",
+            "language": "en", "vocabulary": [], "interviewers": [], "technical": None, "start": start, "source": "calendar"}
+    events = [{**base, "id": "small", "title": "Workshop at Example Corp",
+               "room": {"names": ["Alice Example", "Bruno Sample"], "count": 2, "source": "calendar"}},
+              {**base, "id": "big", "title": "All hands", "room": {"names": [], "count": 14, "source": "calendar"}}]
+    sent = []
+    page = new_page(*PHONE)
+    page.route("**/api/upcoming*", lambda route: route.fulfill(content_type="application/json", body=json.dumps({"events": events, "errors": []})))
+    page.route("**/api/start", lambda route: (sent.append(json.loads(route.request.post_data or "{}")), route.fulfill(
+        content_type="application/json", body=json.dumps({"listening": True, "consent": True}))))
+    page.goto(live_app.url + "/#call/small")
+    accept_consent(page)
+    roster = page.locator("#view-call").get_by_test_id("roster")
+    expect(roster).to_be_hidden()                                                  # call audio: no roster
+    page.locator("#view-call").get_by_test_id("audio-source").select_option("mic")
+    expect(roster).to_have_value("Alice Example, Bruno Sample")
+    expect(page.locator("#view-call").get_by_test_id("roster-hint")).to_contain_text("From the calendar invite")
+    roster.fill("Alice Example, Carla Demo")
+    page.evaluate("() => window.dispatchEvent(new HashChangeEvent('hashchange'))")     # the page draws itself again
+    expect(roster).to_be_visible()                                                 # still the room microphone
+    expect(roster).to_have_value("Alice Example, Carla Demo")
+    page.get_by_role("button", name="Start without joining").click()
+    page.wait_for_timeout(300)
+    assert sent and sent[0]["roster"] == ["Alice Example", "Carla Demo"]
+    page.goto(live_app.url + "/#call/big")
+    page.locator("#view-call").get_by_test_id("audio-source").select_option("mic")
+    expect(page.locator("#view-call").get_by_test_id("roster")).to_have_value("")
+    expect(page.locator("#view-call").get_by_test_id("roster-hint")).to_have_text("Invite has 14 people; type who is in the room.")

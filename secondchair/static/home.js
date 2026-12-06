@@ -199,7 +199,7 @@
     location.hash = "#live";
   }
 
-  function startControls(initial, onChange) {
+  function startControls(initial, onChange, rosterHint) {
     const choice = { ...initial };
     const modeButtons = MODES.map(([value, name]) => h("button", {
       type: "button", class: "seg" + (choice.mode === value ? " on" : ""), "aria-pressed": choice.mode === value,
@@ -224,12 +224,22 @@
       placeholder: "People in the room, separated by commas (you are always included)",
       oninput: (e) => { choice.roster = e.target.value; onChange(choice); } });
     roster.value = choice.roster;
+    const hint = rosterHint ? h("p", { class: "muted small", "data-testid": "roster-hint", text: rosterHint }) : null;
     const audio = select([["system", "Audio: the call on this computer"], ["mic", "Audio: room microphone (in person)"]], choice.audio,
-      (v) => { choice.audio = v; room.hidden = v !== "mic"; roster.hidden = v !== "mic"; onChange(choice); }, "Audio source");
+      (v) => { choice.audio = v; room.hidden = v !== "mic"; roster.hidden = v !== "mic"; if (hint) hint.hidden = v !== "mic"; onChange(choice); }, "Audio source");
     audio.setAttribute("data-testid", "audio-source");
     room.hidden = choice.audio !== "mic";
     roster.hidden = choice.audio !== "mic";
-    return { choice, node: h("div", { class: "controls" }, h("div", { class: "segmented", role: "group", "aria-label": "Mode" }, modeButtons), language, audio, room, roster) };
+    if (hint) hint.hidden = choice.audio !== "mic";
+    return { choice, node: h("div", { class: "controls" }, h("div", { class: "segmented", role: "group", "aria-label": "Mode" }, modeButtons), language, audio, room, roster, hint) };
+  }
+
+  // Where the names in "People in the room" on a call page came from, or why the box is empty.
+  function roomHint(room) {
+    if (!room || !room.count) return null;
+    if (!room.names.length) return "Invite has " + room.count + " people; type who is in the room.";
+    return (room.source === "calendar" ? "From the calendar invite" : "From the people named for this call") +
+      ": edit if someone is missing or not in the room.";
   }
 
   // The names typed before a room meeting: they go to the speech model and become the roster for speaker labels.
@@ -393,11 +403,14 @@
       language: saved.language || event.language || "en",
       vocabulary: saved.vocabulary !== undefined ? saved.vocabulary : (event.vocabulary || []).join(", "),
       notes: saved.notes || "",
+      audio: saved.audio || "system",        // kept like the Home choice, so a redraw does not switch back to the call audio
+      // who is in the room: the invite's names until the user types or removes any (then their text is kept)
+      roster: saved.roster !== undefined ? saved.roster : ((event.room && event.room.names) || []).join(", "),
     };
     let screenshots = false;       // never remembered: it is chosen again for every call
     const remember = () => store("sc.call." + id, choice);
     const minutes = minutesBetween(event.start, event.end);
-    const controls = startControls(choice, (c) => { choice.mode = c.mode; choice.language = c.language; choice.roster = c.roster; remember(); });
+    const controls = startControls(choice, (c) => { choice.mode = c.mode; choice.language = c.language; choice.audio = c.audio; choice.roster = c.roster; remember(); }, roomHint(event.room));
     const vocabulary = h("textarea", { rows: "2", placeholder: "Names and terms to help the speech model, separated by commas", "aria-label": "Vocabulary",
       oninput: (e) => { choice.vocabulary = e.target.value; remember(); } });
     vocabulary.value = choice.vocabulary;
