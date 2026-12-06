@@ -1,6 +1,7 @@
 """Per-user settings file (~/.config/secondchair/settings.json, mode 600): calendar feeds, the default language,
-whether a finished call's transcript is uploaded to the pipeline system (off by default) and where live answers come
-from when `serve` is started without --provider ("claude-cli", the default, or "api").
+whether a finished call's transcript is uploaded to the pipeline system (off by default), where live answers come
+from when `serve` is started without --provider ("claude-cli", the default, or "api"), and whether room meetings get
+speaker labels (off by default) with the name the user's own voice is shown as.
 
 A calendar feed URL is a secret: it is stored here only, shown masked, and never logged.
 """
@@ -15,7 +16,7 @@ from urllib.parse import urlparse
 from secondchair.icalfeed import normalize_url
 
 DEFAULT = {"calendars": [], "default_language": "en", "upload_transcripts": False, "company_logos": False, "company_domains": {},
-           "provider": "claude-cli"}
+           "provider": "claude-cli", "speaker_labels": False, "my_name": ""}
 PROVIDERS = ("api", "claude-cli")
 
 
@@ -51,6 +52,7 @@ def masked(url: str) -> str:
 def public(data: dict[str, Any]) -> dict[str, Any]:
     return {"default_language": data["default_language"], "upload_transcripts": bool(data["upload_transcripts"]),
             "company_logos": bool(data["company_logos"]), "company_domains": dict(data["company_domains"]),
+            "speaker_labels": bool(data["speaker_labels"]), "my_name": str(data["my_name"] or ""),
             "calendars": [{"id": c["id"], "name": c["name"], "masked": masked(c["url"])} for c in data["calendars"]]}
 
 

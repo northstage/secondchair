@@ -14,7 +14,7 @@ import time
 from dataclasses import replace
 from datetime import datetime, timedelta
 from collections.abc import Awaitable, Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import quote
@@ -34,6 +34,11 @@ from secondchair.hub import Hub
 from secondchair.answer.clicli import check_cli
 from secondchair.keycheck import check_key
 from secondchair.pipeline import Pipeline, build_pipeline
+from secondchair.audio.mac_tap import make_live_source
+from secondchair import speakers as speaker_labels
+from secondchair.speakers import roster as speaker_roster
+from secondchair.speakers import transcript as speaker_transcript
+from secondchair.speakers import voiceprint
 
 log = logging.getLogger(__name__)
 
@@ -85,6 +90,11 @@ class Config:
     pipeline_dir: str | None = None    # folder with pipeline.json and pipeline_token (optional pipeline system), default ~/.config/secondchair
     titles_path: str | None = None     # names given to past sessions, default beside the settings file
     settings_path: str | None = None   # calendar feeds and defaults, default ~/.config/secondchair/settings.json
+    roster: list[str] = field(default_factory=list)   # room meetings: the people present, typed before Start
+    speaker_labels: bool = False       # room meetings: label who said what at Stop (a Settings choice, read at build time)
+    self_name: str | None = None       # the name the user's own voice is shown as
+    voice_path: str | None = None      # the enrolled voice, default ~/.config/secondchair/voiceprint.json
+    voice_recorder: Callable[..., Any] | None = None   # tests: stands in for the microphone during voice enrolment
 
 
 def is_loopback(host: str) -> bool:
@@ -144,6 +154,29 @@ class TitleIn(BaseModel):
     title: str = Field(default="", max_length=200)
 
 
+class SpeakerRenameIn(BaseModel):
+    old: str = Field(min_length=1, max_length=60)
+    new: str = Field(min_length=1, max_length=60)
+
+
+class EnrollIn(BaseModel):
+    seconds: int = Field(default=20, ge=10, le=60)
+
+
+async def record_microphone(seconds: int) -> bytes:
+    """`seconds` of the room microphone as 16 kHz mono PCM, for voice enrolment. Kept in memory only."""
+    source = make_live_source("mic")
+    pcm = bytearray()
+    async for frame in source.frames():
+        pcm.extend(frame)
+        if len(pcm) >= seconds * 32000:
+            break
+    close = getattr(source, "close", None)
+    if callable(close):
+        close()
+    return bytes(pcm)
+
+
 class WatchIn(BaseModel):
     window_id: int | None = None      # none: pick the one window that matches a known coding tool
 
@@ -191,6 +224,7 @@ class StartIn(BaseModel):
     screenshots: bool | None = None   # a few screenshots of the whole screen during this call; None keeps the setting
     planned_minutes: int | None = Field(default=None, ge=5, le=240)
     audio: str | None = Field(default=None, pattern="^(system|mic)$")   # system: the call on this computer; mic: a meeting in the room
+    roster: list[str] | None = Field(default=None, max_length=20)       # room meetings: who is present; None keeps it
 
 
 class CalendarIn(BaseModel):
@@ -207,6 +241,8 @@ class SettingsIn(BaseModel):
     default_language: str | None = Field(default=None, pattern="^(en|de|it)$")
     upload_transcripts: bool | None = None      # send the transcript of a linked call to the pipeline system when it ends
     company_logos: bool | None = None           # look up each company's logo on its own website (kept on this machine)
+    speaker_labels: bool | None = None          # room meetings: label who said what (downloads a small model once)
+    my_name: str | None = Field(default=None, max_length=60)   # how the user's own voice is shown in transcripts
 
 
 class HoldIn(BaseModel):
@@ -259,7 +295,9 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
     session = _Session(config.assume_consent)
     def default_factory(h: Hub) -> Pipeline:
         vocab = config.vocab or vocab_for_now(load_calls() + pipeline_cache["events"] + pipeline_cache["shared"])   # an explicit --vocab wins over the call list
-        return build_pipeline(replace(config, vocab=vocab), h)
+        prefs = usersettings.load(settings_file)
+        return build_pipeline(replace(config, vocab=vocab, speaker_labels=bool(prefs["speaker_labels"]),
+                                      self_name=prefs["my_name"] or None), h)
 
     factory = pipeline_factory or default_factory
 
@@ -740,6 +778,12 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
             data["upload_transcripts"] = body.upload_transcripts
         if body.company_logos is not None:
             data["company_logos"] = body.company_logos
+        if body.speaker_labels is not None and body.speaker_labels != data["speaker_labels"]:
+            data["speaker_labels"] = body.speaker_labels
+            if session.pipeline is not None and not session.pipeline.listening:
+                session.pipeline = None       # the choice is read when the pipeline is built
+        if body.my_name is not None:
+            data["my_name"] = speaker_roster.clean_name(body.my_name)
         usersettings.save(settings_file, data)
         return usersettings.public(data)
 
@@ -843,6 +887,69 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
         system = pipeline_system()
         return {"configured": system is not None, "url": system.url if system else None}
 
+    voice_file = Path(config.voice_path) if config.voice_path else voiceprint.default_path()
+
+    @app.get("/api/voice")
+    async def api_voice() -> dict[str, Any]:
+        """Whether the user's voice is enrolled (never the numbers) and whether speaker labels can run here."""
+        problem = speaker_labels.available()
+        return {**voiceprint.status(voice_file), "available": problem is None, "problem": problem}
+
+    @app.delete("/api/voice")
+    async def api_voice_delete() -> dict[str, Any]:
+        """One click deletes the voice profile."""
+        return {"deleted": await asyncio.to_thread(voiceprint.delete, voice_file), "enrolled": False}
+
+    @app.post("/api/voice/enroll")
+    async def api_voice_enroll(body: EnrollIn | None = None) -> dict[str, Any]:
+        """Record the user reading aloud with the room microphone, keep only the embedding, drop the audio."""
+        body = body or EnrollIn()
+        if session.pipeline is not None and session.pipeline.listening:
+            raise HTTPException(status_code=409, detail="stop listening before enrolling your voice")
+        problem = speaker_labels.available()
+        if problem:
+            raise HTTPException(status_code=503, detail=problem)
+        from secondchair.speakers.diarize import OnnxEmbedder          # numpy and sherpa-onnx: only with the extra
+        from secondchair.speakers.speakerpass import enroll as speaker_enroll
+        record = config.voice_recorder or record_microphone
+        embedder = OnnxEmbedder()
+        try:
+            pcm = await record(body.seconds)
+            vector = await asyncio.to_thread(speaker_enroll, pcm, embedder)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except (OSError, RuntimeError) as exc:
+            raise HTTPException(status_code=503, detail=f"the microphone could not be read ({type(exc).__name__})") from exc
+        return voiceprint.save(voice_file, [float(x) for x in vector], embedder.name, len(pcm) / 32000)
+
+    def transcript_file(name: str) -> Path:
+        if not session_store.NAME.match(name):
+            raise HTTPException(status_code=404, detail="unknown session")
+        path = transcript_dir() / f"{name}.jsonl"
+        if not path.is_file():
+            raise HTTPException(status_code=404, detail="unknown session")
+        return path
+
+    @app.get("/api/sessions/transcript/{name}/speakers")
+    async def api_speakers(name: str) -> dict[str, Any]:
+        """Who was there, and two or three sentences per speaker so they can be named without replaying audio."""
+        path = transcript_file(name)
+        rows = await asyncio.to_thread(speaker_transcript.read_rows, path)
+        meta = speaker_transcript.load_meta(path)
+        people = speaker_transcript.who(rows, meta["roster"])
+        return {"speakers": people, "roster": meta["roster"], "unclear_s": speaker_transcript.unclear_seconds(rows),
+                "samples": {p["name"]: speaker_transcript.samples(rows, p["name"]) for p in people if p["heard"]}}
+
+    @app.put("/api/sessions/transcript/{name}/speakers")
+    async def api_speaker_rename(name: str, body: SpeakerRenameIn) -> dict[str, Any]:
+        """Rename a speaker: the labels in the stored transcript are rewritten. The same name twice merges them."""
+        path = transcript_file(name)
+        try:
+            changed = await asyncio.to_thread(speaker_transcript.relabel, path, body.old, body.new)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"changed": changed, **(await api_speakers(name))}
+
     @app.put("/api/sessions/{kind}/{name}/title")
     async def api_session_title(kind: str, name: str, body: TitleIn) -> dict[str, str]:
         """Rename a past session (an empty name goes back to the default). Only the display name changes."""
@@ -943,6 +1050,10 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
                 vocab = ", ".join(v.strip() for v in body.vocabulary if v.strip()) or None
                 if vocab != config.vocab:
                     config.vocab, changed = vocab, True
+            if body.roster is not None:
+                people = [n for n in (speaker_roster.clean_name(x) for x in body.roster) if n]
+                if people != config.roster:
+                    config.roster, changed = people, True
             if changed:
                 session.pipeline = None   # the mode and the speech hint are fixed when the pipeline is built
         error = await start_listening()

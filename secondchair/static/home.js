@@ -215,13 +215,26 @@
     }));
     const language = select(LANGS, choice.language, (v) => { choice.language = v; onChange(choice); }, "Language");
     choice.audio = choice.audio || "system";
+    const labels = !!(data.settings && data.settings.speaker_labels);
     const room = h("p", { class: "notice", "data-testid": "room-note",
-      text: "Room microphone: this computer's microphone records everyone in the room. Tell them before you start, and keep the microphone close. The transcript has no speaker names." });
+      text: "Room microphone: this computer's microphone records everyone in the room. Tell them before you start, and keep the microphone close. " +
+        (labels ? "Speaker names are added when you press Stop." : "The transcript has no speaker names (Settings: Speaker labels).") });
+    choice.roster = choice.roster || "";
+    const roster = h("textarea", { rows: "2", "data-testid": "roster", "aria-label": "People in the room",
+      placeholder: "People in the room, separated by commas (you are always included)",
+      oninput: (e) => { choice.roster = e.target.value; onChange(choice); } });
+    roster.value = choice.roster;
     const audio = select([["system", "Audio: the call on this computer"], ["mic", "Audio: room microphone (in person)"]], choice.audio,
-      (v) => { choice.audio = v; room.hidden = v !== "mic"; onChange(choice); }, "Audio source");
+      (v) => { choice.audio = v; room.hidden = v !== "mic"; roster.hidden = v !== "mic"; onChange(choice); }, "Audio source");
     audio.setAttribute("data-testid", "audio-source");
     room.hidden = choice.audio !== "mic";
-    return { choice, node: h("div", { class: "controls" }, h("div", { class: "segmented", role: "group", "aria-label": "Mode" }, modeButtons), language, audio, room) };
+    roster.hidden = choice.audio !== "mic";
+    return { choice, node: h("div", { class: "controls" }, h("div", { class: "segmented", role: "group", "aria-label": "Mode" }, modeButtons), language, audio, room, roster) };
+  }
+
+  // The names typed before a room meeting: they go to the speech model and become the roster for speaker labels.
+  function rosterNames(text) {
+    return String(text || "").split(/[,;\n]/).map((t) => t.trim()).filter(Boolean).slice(0, 20);
   }
 
   // ------------------------------------------------------------------ pages
@@ -251,7 +264,8 @@
       go.disabled = true;
       message.hidden = true;
       try {
-        await startSession({ mode: start.choice.mode, language: start.choice.language, vocabulary: [], audio: start.choice.audio });
+        await startSession({ mode: start.choice.mode, language: start.choice.language, vocabulary: [], audio: start.choice.audio,
+          roster: start.choice.audio === "mic" ? rosterNames(start.choice.roster) : [] });
       } catch (error) {
         message.textContent = error.message;
         message.hidden = false;
@@ -383,7 +397,7 @@
     let screenshots = false;       // never remembered: it is chosen again for every call
     const remember = () => store("sc.call." + id, choice);
     const minutes = minutesBetween(event.start, event.end);
-    const controls = startControls(choice, (c) => { choice.mode = c.mode; choice.language = c.language; remember(); });
+    const controls = startControls(choice, (c) => { choice.mode = c.mode; choice.language = c.language; choice.roster = c.roster; remember(); });
     const vocabulary = h("textarea", { rows: "2", placeholder: "Names and terms to help the speech model, separated by commas", "aria-label": "Vocabulary",
       oninput: (e) => { choice.vocabulary = e.target.value; remember(); } });
     vocabulary.value = choice.vocabulary;
@@ -401,7 +415,7 @@
       const terms = choice.vocabulary.split(/[,\n]/).map((t) => t.trim()).filter(Boolean);
       try {
         await startSession({ mode: choice.mode, language: choice.language, audio: controls.choice.audio, vocabulary: terms, interview_id: event.interview_id || null, interview_title: event.interview_id ? event.title : null, call_title: event.interview_id ? null : event.title,
-          screenshots, planned_minutes: minutes || null });
+          screenshots, planned_minutes: minutes || null, roster: controls.choice.audio === "mic" ? rosterNames(controls.choice.roster) : [] });
       } catch (error) {
         message.textContent = error.message;
         message.hidden = false;
@@ -569,8 +583,58 @@
       if (detail.answers.length === 0) view.append(h("p", { class: "muted", text: "No answers in this session." }));
       view.append(h("ol", { class: "answers" }, detail.answers.map(answerCard)));
     } else {
-      view.append(h("ul", { class: "lines" }, detail.lines.map((line) => h("li", {}, h("time", { text: line.at ? clock(line.at) : "" }), " ", line.text))));
+      const labelled = detail.lines.some((line) => typeof line.speaker === "string");
+      const speakersPanel = h("section", { class: "panel", hidden: !labelled, "data-testid": "speakers" });
+      const lines = h("ul", { class: "lines" });
+      view.append(speakersPanel, lines);
+      const draw = (colours) => lines.replaceChildren(...detail.lines.map((line) => h("li", {},
+        h("time", { text: line.at ? clock(line.at) : "" }), " ",
+        line.speaker ? h("strong", { class: "speaker" + (line.speaker in colours ? " spk-" + colours[line.speaker] : " muted"),
+          text: line.speaker + ": " }) : null,
+        line.text)));
+      draw({});
+      if (labelled) renderSpeakers(speakersPanel, name, async (colours) => {
+        detail = await api("GET", "/api/sessions/transcript/" + encodeURIComponent(name));
+        draw(colours);
+      }, draw);
     }
+  }
+
+  // Who was there, with colours; a speaker the tool could not name shows two or three of their sentences (text, no
+  // audio) and can be named from the roster. Renaming rewrites the labels in the stored transcript.
+  async function renderSpeakers(panel, name, onRenamed, draw) {
+    let info;
+    try {
+      info = await api("GET", "/api/sessions/transcript/" + encodeURIComponent(name) + "/speakers");
+    } catch (_) {
+      panel.hidden = true;
+      return;
+    }
+    const colours = Object.fromEntries(info.speakers.filter((p) => p.heard).map((p) => [p.name, p.colour]));
+    draw(colours);
+    const heard = info.speakers.filter((p) => p.heard);
+    const missing = info.speakers.filter((p) => !p.heard).map((p) => p.name);
+    const rows = heard.map((p) => {
+      const input = h("input", { type: "text", maxlength: "60", list: "roster-" + name, "aria-label": "New name for " + p.name, placeholder: "Name" });
+      const rename = h("button", { type: "button", class: "btn ghost", text: "Rename", onclick: async () => {
+        if (!input.value.trim()) return;
+        await api("PUT", "/api/sessions/transcript/" + encodeURIComponent(name) + "/speakers", { old: p.name, new: input.value.trim() });
+        await onRenamed(colours);
+        renderSpeakers(panel, name, onRenamed, draw);
+      } });
+      const samples = (info.samples[p.name] || []).map((t) => h("li", { class: "muted small", text: "\u201c" + t + "\u201d" }));
+      return h("li", { class: "setting-row" },
+        h("span", {}, h("strong", { class: "speaker spk-" + p.colour, text: p.name }), " ", h("span", { class: "muted", text: Math.round(p.seconds / 60 * 10) / 10 + " min" }),
+          /^Speaker \d+$/.test(p.name) ? h("ul", { class: "plain" }, samples) : null),
+        h("span", {}, input, rename));
+    });
+    panel.replaceChildren(
+      h("h2", { class: "sub", text: "Who was there" }),
+      h("datalist", { id: "roster-" + name }, info.roster.map((n) => h("option", { value: n }))),
+      h("ul", { class: "plain" }, rows),
+      missing.length ? h("p", { class: "muted small", text: "Not heard: " + missing.join(", ") }) : null,
+      info.unclear_s ? h("p", { class: "muted small", text: Math.round(info.unclear_s) + " s marked unclear (overlapping or distant speech)" }) : null);
+    panel.hidden = false;
   }
 
   function answerCard(a) {
@@ -652,6 +716,39 @@
         domainMessage.hidden = false;
       }
     } });
+    const labelsBox = h("input", { type: "checkbox", "aria-label": "Label who said what in room meetings", "data-testid": "speaker-labels",
+      onchange: async (e) => { data.settings = await api("POST", "/api/settings", { speaker_labels: e.target.checked }); renderSettings(); } });
+    labelsBox.checked = !!(data.settings && data.settings.speaker_labels);
+    const myName = h("input", { type: "text", maxlength: "60", "aria-label": "Your name in transcripts", placeholder: "Your name (default: Me)",
+      onchange: async (e) => { data.settings = await api("POST", "/api/settings", { my_name: e.target.value }); } });
+    myName.value = (data.settings && data.settings.my_name) || "";
+    const voicePanel = h("div", {});
+    const drawVoice = async () => {
+      let voice = { enrolled: false, available: false };
+      try { voice = await api("GET", "/api/voice"); } catch (_) { /* optional */ }
+      const note = h("p", { class: "muted small", role: "status" });
+      const enrol = h("button", { type: "button", class: "btn", text: voice.enrolled ? "Enrol again" : "Enrol my voice", disabled: !voice.available, onclick: async () => {
+        enrol.disabled = true;
+        note.textContent = "Recording 20 seconds: read the text below aloud\u2026";
+        try {
+          await api("POST", "/api/voice/enroll", { seconds: 20 });
+        } catch (error) {
+          note.textContent = error.message;
+          enrol.disabled = false;
+          return;
+        }
+        drawVoice();
+      } });
+      const remove = h("button", { type: "button", class: "btn ghost", text: "Delete my voice profile", hidden: !voice.enrolled, "data-testid": "voice-delete",
+        onclick: async () => { await api("DELETE", "/api/voice"); drawVoice(); } });
+      voicePanel.replaceChildren(
+        h("p", {}, voice.enrolled ? "Your voice is enrolled" + (voice.at ? " (" + new Date(voice.at).toLocaleDateString() + ")" : "") + "." : "Your voice is not enrolled: your own lines show as a numbered speaker until you name them."),
+        voice.available ? null : h("p", { class: "notice warn", text: voice.problem || "Speaker labels are not available here." }),
+        h("div", { class: "form-row" }, enrol, remove),
+        h("p", { class: "muted small", text: "Text to read: \u201cThe quick brown fox jumps over the lazy dog. I am reading this short text so the tool can learn my voice. It keeps only a list of numbers, never the recording.\u201d" }),
+        note);
+    };
+    drawVoice();
     const state = data.state || {};
     view.append(
       h("section", { class: "panel" }, h("h2", { class: "sub", text: "Calendars" }),
@@ -665,6 +762,12 @@
       h("section", { class: "panel" }, h("h2", { class: "sub", text: "Call transcripts" }),
         h("label", { class: "form-row" }, uploadBox, " Send the transcript to the pipeline system when a call ends"),
         h("p", { class: "muted small", text: "Off by default. Only for a call linked to a pipeline interview, and only the transcript of the whole call (what both sides said), not the questions or answers. The pipeline keeps it for 90 days so your other Claude sessions can read it. Tell the people on the call that it is transcribed and stored. The copy on this machine stays." })),
+      h("section", { class: "panel" }, h("h2", { class: "sub", text: "Speaker labels (room meetings)" }),
+        h("label", { class: "form-row" }, labelsBox, " Label who said what when a room meeting stops"),
+        h("p", { class: "muted small", text: "Off by default. A small speaker model (about 40 MB) is downloaded once, the first time it is used; after that nothing goes over the network and the audio never leaves this computer. Other people's voices are never stored: they are compared only during the meeting and named afterwards from the names you typed." }),
+        h("label", { class: "form-row" }, "Your name ", myName),
+        voicePanel,
+        h("p", { class: "muted small", text: "Your voice profile is a list of numbers (no recording), kept only on this computer in ~/.config/secondchair/voiceprint.json, and only for your own voice. Delete it any time." })),
       h("section", { class: "panel" }, h("h2", { class: "sub", text: "Company logos" }),
         h("label", { class: "form-row" }, logoBox, " Show each company's logo in the call list"),
         h("p", { class: "muted small", text: "Off by default. The logo is fetched once from the company's own website and kept on this machine; no logo or favicon service is asked. That site can see a request from this connection. A company's website is never guessed: a few are built in, and you can add more below. Without a known website you see the company's initials." }),
