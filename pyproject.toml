@@ -1,7 +1,7 @@
 [project]
 name = "secondchair"
 version = "0.3.0"
-description = "Local-first live technical interview assistant"
+description = "Local-first live assistant for calls and meetings: transcribes on your machine, answers questions as they come up, and says who spoke"
 requires-python = ">=3.12"
 dependencies = [
     "icalendar>=6",

@@ -13,6 +13,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ### Changed
 
+- Description: the README, the package description and the repository description now present secondchair as a live assistant for any call or meeting (customer calls, interviews, meetings in the room), with its features and what it improves; the install text no longer says the repository is private.
 - CI: the macOS job runs only when started by hand, so a push to main does not wait for a self-hosted Mac runner.
 - Knowledge base: 162 entries that cited two question collections without a permissive licence are removed, with their translations and test questions; `kb/sources.json` and `kb/README.md` no longer say "private use".
 - Preparing for open source: `CLAUDE.md` is now public (no private notes, no tracker ids); a maintainer's private notes go in `CLAUDE.internal.md`, which is git-ignored and never committed. Real names and companies are gone from the tests (made-up ones), the company logo list that shipped built in is empty (each user adds their own websites in Settings), private addresses are gone from the docs and scripts, and `tests/unit/test_public_repo.py` fails when tracker ids, private addresses or private mail domains come back.

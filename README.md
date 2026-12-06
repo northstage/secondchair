@@ -1,16 +1,31 @@
 # secondchair
 
-A local-first live technical reference tool for interviews. It listens to the interviewer's side of a
-call, transcribes it on the machine, detects technical questions and shows short, structured
-suggestions as written text, produced with the Anthropic Claude API.
+**A second chair for any conversation where you have to answer questions live.** secondchair listens to a call or to a room on
+your own computer, writes the transcript there, and when someone asks a question it shows a short answer you can say out loud.
+Audio never leaves your machine, and everything that does leave it is off by default.
 
-Status: working prototype, tested with simulated interviews and real calls. Development happens on `main`
-through pull requests.
+Status: working prototype, tested with simulated calls and real ones. Development happens on `main` through pull requests.
+
+## Where it helps
+
+- **Customer and sales calls.** A prospect asks about timeline, hosting, price or how a change would work. You see a short,
+  spoken-style answer within seconds instead of scrambling, and the whole call is transcribed afterwards.
+- **Technical interviews you take part in**, with everyone's knowledge: prepared answers for common infrastructure and
+  software questions, and live answers for the rest.
+- **Meetings in person.** Put the laptop on the table: the room is transcribed and, with speaker labels, every line has a name.
+- **Support, consulting and recruiting calls.** A searchable record of what was asked and agreed, in English, German or Italian.
+
+## What it improves
+
+- Less searching for facts in the middle of a call, so you stay in the conversation.
+- Nothing is lost afterwards: a transcript of every call, kept on your machine.
+- Answers are short on purpose (a headline, up to three points), so they can be read in seconds while you talk.
+- A record of who said what in a meeting, without sending audio to a service.
 
 ## Install on a Mac from GitHub
 
-Apple Silicon, macOS 14 or newer, Xcode command line tools, Python 3.12 (or `uv`). The repository is private, so sign in
-to GitHub first (`gh auth login`). Then:
+Apple Silicon, macOS 14 or newer, Xcode command line tools, Python 3.12 (or `uv`). Clone the repository with `gh` (or `git`)
+and run the installer:
 
 ```bash
 gh repo clone northstage/secondchair ~/secondchair && ~/secondchair/scripts/install-mac.sh
@@ -23,12 +38,21 @@ that is not merged yet.
 
 ## What it does
 
-- Captures the interviewer's audio on the Mac (system audio through a Core Audio tap).
-- Transcribes locally (Apple Silicon Whisper backend; faster-whisper on Linux).
-- Detects technical questions, ignores small talk, suppresses duplicates.
-- Sends the question and a little context to Claude and streams a structured answer: normalized
-  question, key points, steps, commands, trade-offs, follow-ups.
-- Shows transcript and suggestions in a dark, plain browser dashboard. Text only, no audio output.
+- **Live answers.** Hears the other side of a call (system audio through a Core Audio tap on the Mac, a speaker monitor on
+  Linux), transcribes it locally, spots a question, ignores small talk and duplicates, and shows a short structured answer:
+  a headline, a few points, steps, commands, follow-ups. Text only, in a plain browser dashboard.
+- **Prepared answers first.** A knowledge base of about 2,700 reviewed technical entries (networking, security, observability,
+  AWS, Linux, CI/CD, Terraform, Kubernetes, Git and more) answers common questions at once; Claude answers the rest, through your
+  own Claude login, no API key needed.
+- **Call transcripts.** A transcribe mode for normal calls: the larger speech model, the names and terms of the call as
+  vocabulary, nothing sent to a model.
+- **Meetings in person.** The room microphone, a list of who is there (filled from the calendar invite), and optional speaker
+  labels that name each line, recognise you from an opt-in voice profile and call unknown voices "Speaker 4".
+- **Your calls in one place.** Upcoming calls from calendar feeds, a pipeline system or your own list, company logos you choose,
+  and past sessions with their transcripts, speakers and a debrief.
+- **English, German and Italian**, switchable while running.
+- **Private by design.** Consent and an explicit Start first, a "Listening" indicator that stays visible, audio and keys stay on
+  your machine, and it never hides from the people on the call or from screen sharing.
 
 ## Quick start (Mac)
 
