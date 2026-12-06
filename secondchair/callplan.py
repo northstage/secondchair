@@ -5,6 +5,9 @@ kind, a prep note) into the same few fields: names for the speech model and whet
 from __future__ import annotations
 
 import re
+from typing import Any
+
+from secondchair.speakers import roster
 
 MAX_NAMES = 12
 MAX_TERM = 80
@@ -55,3 +58,23 @@ def company_from_title(title: str | None) -> str | None:
     if ":" not in (title or "") or not 2 <= len(head) <= 28 or re.fullmatch(r"(interview|call|meeting)", head, re.I):
         return None
     return head
+
+
+PREFILL_MAX = 8          # more people than this in an invite: the user types who is actually in the room
+
+
+def room_from(event: dict[str, Any], self_name: str | None) -> dict[str, Any]:
+    """Who is probably in the room, to fill the roster box on the call page: the invite's display names, else the
+    interviewers. The user's own name is dropped (they are always in the roster). Above PREFILL_MAX people nothing is
+    filled in, because the roster size is the lowest number of speakers the clustering looks for."""
+    names = event.get("attendee_names") or []
+    source = "calendar" if names else "interviewers"
+    names = names or event.get("interviewers") or []
+    me = roster.clean_name(self_name or "").casefold()
+    out: list[str] = []
+    for name in (roster.clean_name(n) for n in names if isinstance(n, str)):
+        if name and name.casefold() != me and name.casefold() not in {o.casefold() for o in out}:
+            out.append(name)
+    if not out:
+        return {"names": [], "count": 0, "source": None}
+    return {"names": out if len(out) <= PREFILL_MAX else [], "count": len(out), "source": source}

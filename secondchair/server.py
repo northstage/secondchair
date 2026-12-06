@@ -725,6 +725,7 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
         prefs = usersettings.load(settings_file)
         events = [{**e, "language": e.get("language") or default} for e in events]
         for e in events:
+            e["room"] = callplan.room_from(e, prefs.get("my_name"))     # fills "People in the room" on the call page
             e["company"] = e.get("company") or callplan.company_from_title(e.get("title"))
             if logo := logo_url(e["company"], prefs):
                 e["logo"] = logo

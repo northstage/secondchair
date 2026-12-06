@@ -83,6 +83,7 @@ def test_a_manual_call_with_interviewers_feeds_the_speech_model_without_any_pipe
         event = client.get("/api/upcoming").json()["events"][0]
         assert event["source"] == "manual" and event["interviewers"] == ["Eva Meier", "Jan"]
         assert event["technical"] is False and event["language"] == "de"
+        assert event["room"] == {"names": ["Eva Meier", "Jan"], "count": 2, "source": "interviewers"}    # the roster box on the call page
         assert client.post("/api/calls", json={"title": "x", "start": start, "technical": "maybe"}).status_code == 422
 
 
@@ -282,3 +283,20 @@ def test_a_call_stopped_and_started_again_uploads_all_its_sessions_in_one_text(t
     puts, upload, _ = run_upload_session(tmp_path, monkeypatch, http, setting=True)
     text = json.loads(puts[0][3])["text"]
     assert upload["state"] == "sent" and text.index("FIRST HALF") < text.index("HEARD TEXT") and text.count("## Session") == 2
+
+
+def test_the_room_comes_from_the_invite_names_without_the_user():
+    event = {"attendee_names": ["Alice Example", "Bruno Sample", "alice example", "Carla Demo"], "interviewers": ["Dario Test"]}
+    assert callplan.room_from(event, "Carla Demo") == {"names": ["Alice Example", "Bruno Sample"], "count": 2, "source": "calendar"}
+
+
+def test_the_room_falls_back_to_the_interviewers():
+    event = {"attendee_names": [], "interviewers": ["Bruno Sample", "Dario Test"]}
+    assert callplan.room_from(event, None) == {"names": ["Bruno Sample", "Dario Test"], "count": 2, "source": "interviewers"}
+    assert callplan.room_from({}, "Me") == {"names": [], "count": 0, "source": None}
+
+
+def test_a_big_invite_fills_nothing_but_says_how_many_were_invited():
+    names = [f"Person {i}" for i in range(callplan.PREFILL_MAX + 1)]
+    assert callplan.room_from({"attendee_names": names}, None) == {"names": [], "count": 9, "source": "calendar"}
+    assert len(callplan.room_from({"attendee_names": names[:-1]}, None)["names"]) == callplan.PREFILL_MAX
