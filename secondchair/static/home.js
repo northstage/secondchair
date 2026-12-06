@@ -641,12 +641,13 @@
           /^Speaker \d+$/.test(p.name) ? h("ul", { class: "plain" }, samples) : null),
         h("span", {}, input, rename));
     });
-    panel.replaceChildren(
+    panel.replaceChildren(...[
       h("h2", { class: "sub", text: "Who was there" }),
       h("datalist", { id: "roster-" + name }, info.roster.map((n) => h("option", { value: n }))),
       h("ul", { class: "plain" }, rows),
       missing.length ? h("p", { class: "muted small", text: "Not heard: " + missing.join(", ") }) : null,
-      info.unclear_s ? h("p", { class: "muted small", text: Math.round(info.unclear_s) + " s marked unclear (overlapping or distant speech)" }) : null);
+      info.unclear_s ? h("p", { class: "muted small", text: Math.round(info.unclear_s) + " s marked unclear (overlapping or distant speech)" }) : null,
+    ].filter(Boolean));       // replaceChildren turns a null into the text "null"
     panel.hidden = false;
   }
 

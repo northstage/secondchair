@@ -60,6 +60,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ### Fixed
 
+- The "Who was there" panel of a transcript printed the word "null" twice when everyone on the roster was heard.
 - Shared calls: a call kept on this device is not uploaded when the shared list already has a call with the same meeting link (the same call added on two devices, or posted by another lane), so it is not listed twice.
 - Stop answers with the state after the stop. It used to answer while the run was still ending, so the page took "listening: true" from that answer and could keep showing Listening for a session that had stopped (if the live update was missed). The server now waits for the run to end (up to 10 s), the page asks again if it still hears "listening", and the server log records every start and stop request.
 - Upcoming: a call kept only on this device (added by hand while the shared list could not take it) shows a "This device only" badge, so it is not mistaken for one every device sees.

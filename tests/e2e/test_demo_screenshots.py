@@ -105,8 +105,8 @@ def accept(page) -> None:
 
 # Things the fake server and the bare CI runner would show that a real call does not: topic guesses from a
 # knowledge base lookup, stage timings of a fake model, the typed-question label, the missing speakers extra.
-HIDE_CSS = "[data-testid=topics], [data-testid=timing-strip], .thread-bar { display: none !important; }"
-HIDE_TEXT_JS = """() => {
+HIDE_JS = """() => {
+  for (const el of document.querySelectorAll('[data-testid=topics], [data-testid=timing-strip], .thread-bar')) el.style.display = 'none';
   for (const el of document.querySelectorAll('p, div, span')) {
     const text = (el.textContent || '').trim();
     if ((text.startsWith('Live answer (') || text.startsWith('speaker labels need')) && el.children.length === 0) el.style.display = 'none';
@@ -116,8 +116,7 @@ HIDE_TEXT_JS = """() => {
 
 def save(page, name: str, scheme: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    page.add_style_tag(content=HIDE_CSS)
-    page.evaluate(HIDE_TEXT_JS)
+    page.evaluate(HIDE_JS)                 # element styles, not a style tag: the page's policy forbids inline CSS
     page.wait_for_timeout(250)
     page.screenshot(path=str(OUT / f"{name}-{scheme}.png"))
 
