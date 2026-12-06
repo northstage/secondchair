@@ -14,9 +14,11 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from secondchair.speakers import cluster, diarize, roster, transcript  # noqa: E402
+from secondchair.speakers import cluster, diarize, roster, transcript, voiceprint  # noqa: E402
+from secondchair.speakers.speakerpass import SpeakerPass, enroll  # noqa: E402
 from secondchair.speakers.turns import UNCLEAR, Turn  # noqa: E402
 from secondchair.stt.base import words_of  # noqa: E402
+from secondchair.types import Utterance  # noqa: E402
 
 DIM = 96
 RNG = np.random.default_rng(3)
@@ -67,6 +69,30 @@ def test_roster_names_go_first_into_the_vocabulary_without_the_placeholder():
 def test_clean_name_refuses_control_characters():
     assert roster.clean_name("Bad\x00Name") == ""
     assert roster.clean_name("  Dario   Test ") == "Dario Test"
+
+
+# ------------------------------------------------------------------ voice profile
+
+def test_voiceprint_is_private_and_deletable(tmp_path):
+    path = tmp_path / "cfg" / "voiceprint.json"
+    shown = voiceprint.save(path, [0.1] * DIM, "model-a", 19.84)
+    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert shown == {"enrolled": True, "model": "model-a", "seconds": 19.8, "at": shown["at"]}
+    assert "vector" not in voiceprint.status(path)               # the numbers are never shown
+    assert voiceprint.load(path, "model-a") == pytest.approx([0.1] * DIM)
+    assert voiceprint.load(path, "model-b") is None              # another model's numbers cannot be compared
+    assert voiceprint.delete(path) is True and not path.exists()
+    assert voiceprint.delete(path) is False
+    assert voiceprint.status(path) == {"enrolled": False}
+
+
+def test_voiceprint_refuses_what_is_not_an_embedding(tmp_path):
+    with pytest.raises(ValueError):
+        voiceprint.save(tmp_path / "v.json", [1.0, 2.0], "m", 10)
+    with pytest.raises(ValueError):
+        voiceprint.save(tmp_path / "v.json", [float("nan")] * DIM, "m", 10)
+    (tmp_path / "broken.json").write_text("{not json")
+    assert voiceprint.load(tmp_path / "broken.json") is None
 
 
 # ------------------------------------------------------------------ clustering
@@ -232,6 +258,29 @@ def test_meta_keeps_the_roster_beside_the_transcript(tmp_path):
     transcript.save_meta(path, ["Alice Example", "Bruno Sample"], "fake-voices")
     assert transcript.load_meta(path) == {"roster": ["Alice Example", "Bruno Sample"], "model": "fake-voices"}
     assert transcript.load_meta(tmp_path / "none.jsonl") == {"roster": [], "model": None}
+
+
+# ------------------------------------------------------------------ the pass at Stop
+
+def test_the_pass_recognises_the_user_and_numbers_a_late_voice(tmp_path):
+    voice_file = tmp_path / "voiceprint.json"
+    voiceprint.save(voice_file, [float(x) for x in enroll(level_pcm(1, 12000), FakeEmbedder())], "fake-voices", 12)
+    path = tmp_path / "2026-11-02_10-00-00.jsonl"
+    plan = [(1, 0), (2, 3500), (3, 7000), (1, 10500), (4, 14000), (2, 17500)]     # voice 4 nobody announced
+    write_transcript(path, [{"start_ms": s, "end_ms": s + 3000, "text": f"line {i}"} for i, (_, s) in enumerate(plan)])
+    sp = SpeakerPass(["Alice Example", "Bruno Sample", "Carla Demo"], FakeEmbedder, voice_file)
+    for level, start in plan:
+        sp.add(Utterance(pcm=level_pcm(level, 3000), start_ms=start, end_ms=start + 3000))
+    result = sp.run(path)
+    labels = [r["speaker"] for r in transcript.read_rows(path)]
+    assert labels == ["Alice Example", "Speaker 2", "Speaker 3", "Alice Example", "Speaker 4", "Speaker 2"]
+    assert result["user_recognised"] is True and result["speech_s"] == 18.0
+    assert transcript.load_meta(path)["roster"] == ["Alice Example", "Bruno Sample", "Carla Demo"]
+
+
+def test_enrolment_needs_enough_speech():
+    with pytest.raises(ValueError):
+        enroll(level_pcm(1, 2000), FakeEmbedder())
 
 
 def test_word_timings_from_both_whisper_backends():

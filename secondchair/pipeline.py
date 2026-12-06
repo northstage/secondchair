@@ -18,7 +18,7 @@ import time
 from datetime import datetime
 from collections import deque
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from secondchair.buildinfo import build_info
 from secondchair.answer.budget import limits, truncate_words
@@ -34,9 +34,15 @@ from secondchair.gate import QuestionGate, join_rest
 from secondchair.hub import Hub
 from secondchair.screen import ScreenContext, detect_tool, split_text
 from secondchair.shots import Shots
+from secondchair import speakers as speaker_labels
+from secondchair.speakers import roster as speaker_roster
+from secondchair.speakers import voiceprint
 from secondchair.stt.base import INITIAL_PROMPT, UNSURE_BELOW, make_stt
 from secondchair.topics import clean_topic, suggest
 from secondchair.types import Timings, Utterance
+
+if TYPE_CHECKING:
+    from secondchair.speakers.speakerpass import SpeakerPass
 
 log = logging.getLogger(__name__)
 
@@ -107,6 +113,7 @@ class Pipeline:
         log_path: Path | None = None,
         capture_path: Path | None = None,
         shots: Shots | None = None,
+        speakers: SpeakerPass | None = None,
     ) -> None:
         self.source = source
         self.endpointer = endpointer
@@ -123,6 +130,8 @@ class Pipeline:
         self.capture_path = capture_path         # interview mode: every heard line, so the whole call is kept, not only questions
         self.shots = shots                       # a few screenshots of the whole screen during the call (opt-in per call)
         self._shot_tasks: set[asyncio.Task[Any]] = set()
+        self.speakers = speakers                 # room meetings: who said what, labelled in one pass at Stop
+        self._speaker_task: asyncio.Task[None] | None = None
         self._qid = 0
         self._questions: dict[int, str] = {}
         self._parent: dict[int, int] = {}        # follow-up id -> the question it refines
@@ -210,6 +219,8 @@ class Pipeline:
             self._publish_backlog()
             self._run_task = None
             self._set_listening(False)
+            if self.speakers is not None and self.transcript_path is not None and self.speakers.seconds > 0:
+                self._speaker_task = asyncio.create_task(self._label_speakers(self.transcript_path))
 
     async def _enqueue(self, utt: Utterance) -> None:
         """Hand an utterance to the transcription worker without ever stalling the capture of a live call."""
@@ -386,7 +397,9 @@ class Pipeline:
                 heard.update(confidence=transcript.confidence, unsure=unsure, repaired=transcript.repaired)
             self._publish(heard)
             if self.transcript_path is not None:
-                self._save_line(utt, text, self.transcript_path)
+                self._save_line(utt, text, self.transcript_path, transcript.words if self.speakers else ())
+                if self.speakers is not None:
+                    self.speakers.add(utt)
                 return
             if self.capture_path is not None:
                 self._save_line(utt, text, self.capture_path)    # before the gate: small talk and statements count too
@@ -432,11 +445,29 @@ class Pipeline:
             raise ValueError("unknown question")
         self._log({"type": "rating", "id": qid, "score": score, "tag": tag})
 
-    def _save_line(self, utt: Utterance, text: str, path: Path) -> None:
-        line = {"at": datetime.now().isoformat(timespec="seconds"), "start_ms": utt.start_ms, "end_ms": utt.end_ms,
-                "language": self.language, "text": text}
+    def _save_line(self, utt: Utterance, text: str, path: Path, words: tuple = ()) -> None:
+        line: dict[str, Any] = {"at": datetime.now().isoformat(timespec="seconds"), "start_ms": utt.start_ms,
+                                "end_ms": utt.end_ms, "language": self.language, "text": text}
+        if words:
+            line["words"] = [list(w) for w in words]
         with path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(line, ensure_ascii=False) + "\n")
+
+    async def _label_speakers(self, path: Path) -> None:
+        """The pass at Stop: the speech model is idle now, so the speaker model runs alone, in a thread."""
+        self.hub.publish({"type": "speakers", "state": "working", "name": path.stem})
+        try:
+            result = await asyncio.to_thread(self.speakers.run, path)    # type: ignore[union-attr]
+        except Exception as exc:       # labels are a nicety: the transcript is already saved without them
+            log.warning("speaker labels failed: %s", type(exc).__name__)
+            self.hub.publish({"type": "speakers", "state": "failed", "name": path.stem, "detail": type(exc).__name__})
+            return
+        self.hub.publish({"type": "speakers", "state": "done", "name": path.stem, **result})
+
+    async def speakers_done(self) -> None:
+        """Wait for the pass at Stop, if one runs (tests, and a clean shutdown)."""
+        if self._speaker_task is not None:
+            await asyncio.wait({self._speaker_task})
 
     def steer(self, qid: int, topic: str) -> None:
         """Answer question `qid` again with a confirmed topic. The old answer is cleared and replaced in place."""
@@ -748,6 +779,18 @@ def _shots_for(config: Any, log_path: Path | None) -> Shots | None:
     return Shots(log_path.parent / f"{log_path.stem}-shots", planned_s=minutes * 60 if minutes else None)
 
 
+def _speakers_for(config: Any) -> SpeakerPass | None:
+    """Speaker labels run for a room meeting in transcribe mode when the user turned them on in Settings and the
+    optional `speakers` extra is installed. The roster is the user plus the names typed before Start."""
+    if not getattr(config, "speaker_labels", False) or config.source != "mic" or speaker_labels.available():
+        return None
+    from secondchair.speakers.diarize import OnnxEmbedder          # numpy and sherpa-onnx: only with the extra
+    from secondchair.speakers.speakerpass import SpeakerPass
+    people = speaker_roster.build(list(getattr(config, "roster", None) or []), getattr(config, "self_name", None))
+    voice = getattr(config, "voice_path", None)
+    return SpeakerPass(people, OnnxEmbedder, Path(voice) if voice else voiceprint.default_path())
+
+
 def build_pipeline(config: Any, hub: Hub, *, api_key: str | None = None, base_url: str | None = None) -> Pipeline:
     """Build the production pipeline from a server Config. Raises ValueError or RuntimeError when the
     configured source or backend is not usable."""
@@ -762,12 +805,18 @@ def build_pipeline(config: Any, hub: Hub, *, api_key: str | None = None, base_ur
 
     transcribe_only = getattr(config, "mode", "interview") == "transcribe"
     transcript_path = None
+    speakers = None
     if transcribe_only:
         folder = Path(getattr(config, "transcript_dir", None) or Path.home() / "Documents" / "secondchair" / "transcripts")
         folder.mkdir(parents=True, exist_ok=True)
         transcript_path = folder / f"{datetime.now():%Y-%m-%d_%H-%M-%S}.jsonl"
         vocab = getattr(config, "vocab", None)
+        speakers = _speakers_for(config)
+        if speakers is not None:
+            vocab = speaker_roster.vocabulary(speakers.roster, vocab)      # the names present help Whisper spell them
         stt_kwargs = {"prompt": vocab or None} if config.stt in ("mlx", "faster-whisper") else {}   # the interview hint is not used here
+        if speakers is not None and config.stt in ("mlx", "faster-whisper"):
+            stt_kwargs["words"] = True        # word timings, to split a row where the speaker changes
         if config.stt == "mlx":
             stt_kwargs["strict"] = True
             stt_kwargs["model"] = getattr(config, "stt_model", None) or MEETING_MODEL
@@ -822,4 +871,5 @@ def build_pipeline(config: Any, hub: Hub, *, api_key: str | None = None, base_ur
         log_path=log_path,
         capture_path=capture_path,
         shots=_shots_for(config, log_path),
+        speakers=speakers,
     )
