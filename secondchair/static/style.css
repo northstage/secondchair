@@ -746,3 +746,8 @@ select, input[type="url"], input[type="text"], textarea, .ask select { border-ra
 .top { border-bottom-color: var(--border); }
 a { color: var(--accent); }
 .btn.primary, .btn.start, .btn.stop { font-size: 16px; min-height: 44px; padding: 6px 20px; }
+
+/* The header row is 46px high and clips its overflow: keep Start and Stop inside it (they were 44px plus a border). */
+.row .btn.start, .row .btn.stop { min-height: 36px; height: 38px; padding: 0 20px; font-size: 15px; line-height: 1; }
+.row .btn.ghost { min-height: 36px; height: 36px; }
+.btn.start:disabled { background: transparent; color: var(--muted); border-color: var(--border); opacity: 0.7; }
