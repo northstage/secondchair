@@ -9,15 +9,28 @@ class Secondchair < Formula
   depends_on :macos
   depends_on "python@3.12"
 
+  # The Python environment is created on first run, in the user's own data folder: Homebrew cannot relocate the
+  # compiled wheels (mlx and friends) that pip puts into a keg, so the formula keeps only the source, the two
+  # Swift helpers and a small launcher in the keg.
   def install
-    venv = libexec/"venv"
-    system Formula["python@3.12"].opt_bin/"python3.12", "-m", "venv", venv
-    system venv/"bin/pip", "install", "--quiet", ".[stt-mac]"
     system "swift", "build", "--disable-sandbox", "-c", "release", "--package-path", "native/tap"
     system "swift", "build", "--disable-sandbox", "-c", "release", "--package-path", "native/screen"
     libexec.install "native/tap/.build/release/secondchair-tap"
     libexec.install "native/screen/.build/release/secondchair-screen"
-    bin.install_symlink venv/"bin/secondchair"
+    (libexec/"src").install Dir["*"]
+    (bin/"secondchair").write <<~SH
+      #!/bin/bash
+      set -e
+      VENV="${XDG_DATA_HOME:-$HOME/.local/share}/secondchair/venv-#{version}"
+      if [ ! -x "$VENV/bin/secondchair" ]; then
+        echo "secondchair: first run, setting up its Python environment (a few minutes)" >&2
+        "#{Formula["python@3.12"].opt_bin}/python3.12" -m venv "$VENV"
+        "$VENV/bin/pip" install --quiet "#{libexec}/src[stt-mac]"
+      fi
+      export SECONDCHAIR_TAP="#{libexec}/secondchair-tap"
+      export SECONDCHAIR_SCREEN="#{libexec}/secondchair-screen"
+      exec "$VENV/bin/secondchair" "$@"
+    SH
   end
 
   service do
