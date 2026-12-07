@@ -1,6 +1,6 @@
 [project]
 name = "secondchair"
-version = "0.3.2"
+version = "0.3.3"
 description = "Local-first live assistant for calls and meetings: transcribes on your machine, answers questions as they come up, and says who spoke"
 requires-python = ">=3.12"
 dependencies = [

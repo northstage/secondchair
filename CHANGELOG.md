@@ -5,6 +5,8 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-07
+
 - The live page now says what to do after 15 seconds without sound: choose the room microphone for a meeting in the room, or check that the microphone is not muted.
 - Start and Stop in the live header fit their row again (the restyle had made them taller than the header and clipped them); a disabled Start is a quiet outline instead of a dull fill.
 
