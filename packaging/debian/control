@@ -1,0 +1,22 @@
+Source: secondchair
+Section: sound
+Priority: optional
+Maintainer: Ivo Marino <ivo@northstage.io>
+Build-Depends: debhelper-compat (= 13), dh-python, python3-all, python3-setuptools, pybuild-plugin-pyproject
+Standards-Version: 4.7.0
+Homepage: https://github.com/northstage/secondchair
+Rules-Requires-Root: no
+
+Package: secondchair
+Architecture: all
+Depends: ${python3:Depends}, ${misc:Depends}, python3-fastapi, python3-uvicorn, python3-anthropic, python3-icalendar, pulseaudio-utils
+Recommends: python3-numpy
+Suggests: python3-faster-whisper
+Description: local-first live assistant for calls and meetings
+ secondchair listens to a call or a room on your own machine, writes the
+ transcript there, and shows a short answer when someone asks a question.
+ Audio stays on the machine. Live answers use your own Claude login.
+ .
+ Speech to text needs faster-whisper, which is not yet packaged in Debian;
+ until it is, install it with pip. Typing questions and prepared answers work
+ without it.

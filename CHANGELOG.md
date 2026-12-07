@@ -5,6 +5,10 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+### Added
+
+- Draft package definitions in `packaging/` (Arch PKGBUILD, Homebrew formula, Debian skeleton); none is built or tested yet.
+
 ## [0.3.1] - 2026-12-07
 
 ### Added
