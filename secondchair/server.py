@@ -134,6 +134,7 @@ class CallIn(BaseModel):
     vocabulary: list[str] = Field(default_factory=list, max_length=50)   # names and terms for the speech model
     interviewers: str | None = Field(default=None, max_length=300)       # names are added to the vocabulary
     technical: bool | None = None                                        # None: not said
+    namespace: str | None = Field(default=None, pattern=r"^[a-z0-9][a-z0-9_-]{0,39}$")   # the shared list's group, default "manual"
 
 
 class RatingIn(BaseModel):

@@ -552,3 +552,8 @@ def test_a_session_started_from_a_call_without_a_pipeline_interview_takes_the_na
         client.post("/api/start", json={"mode": "interview", "call_title": "Acme: Intro Pat"})
         client.post("/api/stop")
         assert json.loads((tmp_path / "session_titles.json").read_text()) == {"transcript/2026-12-03_10-00-00": "My own name"}
+
+
+def test_call_body_namespace():
+    assert pipelinesys.call_body({"title": "T", "start": "2026-12-07T09:10"})["namespace"] == "manual"
+    assert pipelinesys.call_body({"title": "T", "start": "2026-12-07T09:10", "namespace": "liip"})["namespace"] == "liip"

@@ -5,6 +5,8 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+- Adding a call can name the shared list's namespace (`namespace` in `POST /api/calls`), so a call booked for a pipeline group lands in that group instead of "manual".
+
 - The bundled fonts keep their licences: SIL OFL texts next to the files, entries in NOTICE and the Debian copyright file, and the Debian package now ships NOTICE (lintian error).
 
 - Dashboard restyled to match northstage.io: Domine headings over Source Sans 3 (bundled, nothing loaded from outside), pill buttons, teal on light and amber on dark as the single accent.

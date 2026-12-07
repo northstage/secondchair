@@ -298,7 +298,7 @@ def _utc(stamp: str) -> str:
 
 def call_body(call: dict[str, Any], namespace: str = "manual", source: str = "secondchair") -> dict[str, Any]:
     """A call added in secondchair (the CallIn fields) as the body of PUT /calls/{id}."""
-    body = {"title": call["title"], "start": _utc(call["start"]), "namespace": namespace, "source": source,
+    body = {"title": call["title"], "start": _utc(call["start"]), "namespace": call.get("namespace") or namespace, "source": source,
             "vocabulary": call.get("vocabulary") or [], "technical": call.get("technical")}
     for key in ("url", "language", "interviewers"):
         if call.get(key):
