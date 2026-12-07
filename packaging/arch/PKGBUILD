@@ -1,6 +1,6 @@
 # Maintainer: Ivo Marino <ivo@northstage.io>
 pkgname=secondchair
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc='Local-first live assistant for calls and meetings: transcribes on your machine and shows short answers'
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=('python-faster-whisper: speech to text on Linux (needed to transcrib
             'python-sherpa-onnx: speaker labels for meetings in person'
             'claude-code: live answers through your own Claude login')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('e273b1976db4a1085573bbb02f46c509cc5b21c0754cd409e6b721b7f852b12e')
+sha256sums=('fef8613fdf9f303fd179d28a68614307e88c91de53d34fb70b549fc4abb3c1f2')
 
 build() {
   cd "$pkgname-$pkgver"

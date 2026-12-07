@@ -5,6 +5,8 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+- Package drafts (Arch, Homebrew, Debian) point at the 0.3.2 release tarball.
+
 ## [0.3.2] - 2026-12-07
 
 - Setting "Prepared answers only": no question text is sent to a model; a question without a prepared answer shows a note instead. Off by default, shown as `prepared_only` in `/api/state` (issue 20).
