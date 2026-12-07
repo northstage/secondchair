@@ -5,6 +5,8 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-07
+
 ### Added
 
 - `scripts/install-linux.sh` (venv, speech extras, audio check, skill, optional systemd user unit) and a release workflow: pushing a tag `vX.Y.Z` publishes a GitHub release with the source tarball and `SHA256SUMS`.
