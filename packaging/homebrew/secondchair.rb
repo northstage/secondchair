@@ -49,6 +49,10 @@ class Secondchair < Formula
   end
 
   test do
-    assert_match "secondchair", shell_output("#{bin}/secondchair --help")
+    # The first run builds the Python environment (minutes, needs the network), so the test only checks the keg.
+    assert_path_exists libexec/"secondchair-tap"
+    assert_path_exists libexec/"secondchair-screen"
+    assert_path_exists libexec/"src/pyproject.toml"
+    assert_match "SECONDCHAIR_TAP", (bin/"secondchair").read
   end
 end
