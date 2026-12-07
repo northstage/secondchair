@@ -7,6 +7,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ### Added
 
+- `scripts/install-linux.sh` (venv, speech extras, audio check, skill, optional systemd user unit) and a release workflow: pushing a tag `vX.Y.Z` publishes a GitHub release with the source tarball and `SHA256SUMS`.
 - Issue templates (bug, idea, question); a five-minute try-it section and the limits at the top of the README, and a README line that says what leaves the machine.
 - A Claude Code skill (`skills/secondchair/SKILL.md`) that the Mac installer copies to `~/.claude/skills/secondchair`; the logo and brand files in `docs/brand/`, the logo in the README.
 - Install with your Claude: a ready-made text to paste into Claude Code (`docs/INSTALL-WITH-CLAUDE.md`); the setup guide no longer calls the repository private.

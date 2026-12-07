@@ -16,9 +16,8 @@ Do this in order, and tell me in one line what you did after each step:
    and ask before installing system software. Never use sudo without asking me first.
 3. Clone https://github.com/northstage/secondchair into ~/secondchair (git clone, no login needed). If it is already there,
    run git pull --ff-only instead.
-4. Mac: run ~/secondchair/scripts/install-mac.sh. Linux: create the virtual environment with Python 3.12 and run
-   .venv/bin/pip install -e ".[stt-linux]" inside ~/secondchair; for hearing a call it needs PipeWire or PulseAudio and the parec
-   command (package pulseaudio-utils or pipewire-pulse).
+4. Mac: run ~/secondchair/scripts/install-mac.sh. Linux: run ~/secondchair/scripts/install-linux.sh (it needs Python 3.12 or uv; for hearing a call it needs
+   PipeWire or PulseAudio and the parec command, package pulseaudio-utils or libpulse).
 5. Check that Claude Code is logged in on this machine (live answers use my own Claude login, never an API key). Do not create,
    request or store any API key, and do not use --provider api.
 6. Start the server from my own desktop session with the start command the installer prints (Mac: add --launchagent only if I say

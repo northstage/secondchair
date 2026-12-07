@@ -1,0 +1,34 @@
+name: release
+# Push a tag vX.Y.Z (same X.Y.Z as pyproject.toml) to publish a GitHub release with the source tarball and its checksum.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag must match the version in the code
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          p="$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml | head -1)"
+          [ "$v" = "$p" ] || { echo "tag $v does not match pyproject.toml $p"; exit 1; }
+      - name: Source tarball and checksum
+        run: |
+          n="secondchair-${GITHUB_REF_NAME#v}"
+          git archive --format=tar.gz --prefix="$n/" -o "$n.tar.gz" "$GITHUB_REF_NAME"
+          sha256sum "$n.tar.gz" > SHA256SUMS
+          cat SHA256SUMS
+      - name: Release notes from the changelog
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > NOTES.md
+          [ -s NOTES.md ] || echo "See CHANGELOG.md." > NOTES.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "secondchair-${GITHUB_REF_NAME#v}.tar.gz" SHA256SUMS \
+            --title "secondchair ${GITHUB_REF_NAME#v}" --notes-file NOTES.md
