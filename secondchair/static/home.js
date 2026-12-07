@@ -730,6 +730,9 @@
         domainMessage.hidden = false;
       }
     } });
+    const preparedBox = h("input", { type: "checkbox", "aria-label": "Prepared answers only", "data-testid": "prepared-only",
+      onchange: async (e) => { data.settings = await api("POST", "/api/settings", { prepared_only: e.target.checked }); renderSettings(); } });
+    preparedBox.checked = !!(data.settings && data.settings.prepared_only);
     const labelsBox = h("input", { type: "checkbox", "aria-label": "Label who said what in room meetings", "data-testid": "speaker-labels",
       onchange: async (e) => { data.settings = await api("POST", "/api/settings", { speaker_labels: e.target.checked }); renderSettings(); } });
     labelsBox.checked = !!(data.settings && data.settings.speaker_labels);
@@ -773,6 +776,9 @@
         h("label", { class: "form-row" }, "Language ", select(LANGS, data.settings.default_language, async (v) => {
           data.settings = await api("POST", "/api/settings", { default_language: v });
         }, "Default language"))),
+      h("section", { class: "panel" }, h("h2", { class: "sub", text: "Live answers" }),
+        h("label", { class: "form-row" }, preparedBox, " Prepared answers only (nothing goes to a model)"),
+        h("p", { class: "muted small", text: "Off by default. Normally a question without a confident match in the built-in knowledge base goes to Claude through your own login. With this on, no question text leaves this computer: a question without a prepared answer just shows a note. Takes effect at the next Start." })),
       h("section", { class: "panel" }, h("h2", { class: "sub", text: "Call transcripts" }),
         h("label", { class: "form-row" }, uploadBox, " Send the transcript to the pipeline system when a call ends"),
         h("p", { class: "muted small", text: "Off by default. Only for a call linked to a pipeline interview, and only the transcript of the whole call (what both sides said), not the questions or answers. The pipeline keeps it for 90 days so your other Claude sessions can read it. Tell the people on the call that it is transcribed and stored. The copy on this machine stays." })),

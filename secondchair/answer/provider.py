@@ -320,6 +320,16 @@ class PreparedProvider:
         yield AnswerEvent("done", {"usage": {}, "model": "prepared", "ms": 0.0, "first_token_ms": 0.0})
 
 
+class NoModelProvider:
+    """Prepared answers only: a question without a prepared answer ends here, and nothing is sent to any model."""
+
+    model = None
+
+    async def stream(self, question: str, language: Language, candidates: list[dict],
+                     context: str | None = None, images: list[str] | None = None) -> AsyncIterator[AnswerEvent]:
+        yield AnswerEvent("error", "No prepared answer for this question, and live answers are off (Settings).")
+
+
 _RETRYABLE = (anthropic.APIConnectionError, anthropic.RateLimitError, anthropic.InternalServerError)
 
 

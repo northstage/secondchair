@@ -91,6 +91,7 @@ class Config:
     titles_path: str | None = None     # names given to past sessions, default beside the settings file
     settings_path: str | None = None   # calendar feeds and defaults, default ~/.config/secondchair/settings.json
     roster: list[str] = field(default_factory=list)   # room meetings: the people present, typed before Start
+    prepared_only: bool = False        # interview mode: prepared answers only, no model call (a Settings choice, read at build time)
     speaker_labels: bool = False       # room meetings: label who said what at Stop (a Settings choice, read at build time)
     self_name: str | None = None       # the name the user's own voice is shown as
     voice_path: str | None = None      # the enrolled voice, default ~/.config/secondchair/voiceprint.json
@@ -242,6 +243,7 @@ class SettingsIn(BaseModel):
     default_language: str | None = Field(default=None, pattern="^(en|de|it)$")
     upload_transcripts: bool | None = None      # send the transcript of a linked call to the pipeline system when it ends
     company_logos: bool | None = None           # look up each company's logo on its own website (kept on this machine)
+    prepared_only: bool | None = None           # answer only from the built-in knowledge base; no question text goes to a model
     speaker_labels: bool | None = None          # room meetings: label who said what (downloads a small model once)
     my_name: str | None = Field(default=None, max_length=60)   # how the user's own voice is shown in transcripts
 
@@ -297,7 +299,7 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
     def default_factory(h: Hub) -> Pipeline:
         vocab = config.vocab or vocab_for_now(load_calls() + pipeline_cache["events"] + pipeline_cache["shared"])   # an explicit --vocab wins over the call list
         prefs = usersettings.load(settings_file)
-        return build_pipeline(replace(config, vocab=vocab, speaker_labels=bool(prefs["speaker_labels"]),
+        return build_pipeline(replace(config, vocab=vocab, speaker_labels=bool(prefs["speaker_labels"]), prepared_only=bool(prefs["prepared_only"]),
                                       self_name=prefs["my_name"] or None), h)
 
     factory = pipeline_factory or default_factory
@@ -425,6 +427,7 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
             "interview": current_call() if config.purpose == "live" else None,
             "screenshots": config.screenshots and config.purpose == "live" and config.mode == "interview",
             "cost": pipe.cost_summary() if pipe else {},
+            "prepared_only": bool(usersettings.load(settings_file)["prepared_only"]),
             "transcript_upload": session.upload,
             "build": build_info(),
         }
@@ -780,6 +783,10 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
             data["upload_transcripts"] = body.upload_transcripts
         if body.company_logos is not None:
             data["company_logos"] = body.company_logos
+        if body.prepared_only is not None and body.prepared_only != data["prepared_only"]:
+            data["prepared_only"] = body.prepared_only
+            if session.pipeline is not None and not session.pipeline.listening:
+                session.pipeline = None       # the choice is read when the pipeline is built
         if body.speaker_labels is not None and body.speaker_labels != data["speaker_labels"]:
             data["speaker_labels"] = body.speaker_labels
             if session.pipeline is not None and not session.pipeline.listening:

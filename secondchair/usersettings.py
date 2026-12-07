@@ -16,7 +16,7 @@ from urllib.parse import urlparse
 from secondchair.icalfeed import normalize_url
 
 DEFAULT = {"calendars": [], "default_language": "en", "upload_transcripts": False, "company_logos": False, "company_domains": {},
-           "provider": "claude-cli", "speaker_labels": False, "my_name": ""}
+           "provider": "claude-cli", "prepared_only": False, "speaker_labels": False, "my_name": ""}
 PROVIDERS = ("api", "claude-cli")
 
 
@@ -52,7 +52,7 @@ def masked(url: str) -> str:
 def public(data: dict[str, Any]) -> dict[str, Any]:
     return {"default_language": data["default_language"], "upload_transcripts": bool(data["upload_transcripts"]),
             "company_logos": bool(data["company_logos"]), "company_domains": dict(data["company_domains"]),
-            "speaker_labels": bool(data["speaker_labels"]), "my_name": str(data["my_name"] or ""),
+            "prepared_only": bool(data["prepared_only"]), "speaker_labels": bool(data["speaker_labels"]), "my_name": str(data["my_name"] or ""),
             "calendars": [{"id": c["id"], "name": c["name"], "masked": masked(c["url"])} for c in data["calendars"]]}
 
 

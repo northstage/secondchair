@@ -5,6 +5,8 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+- Setting "Prepared answers only": no question text is sent to a model; a question without a prepared answer shows a note instead. Off by default, shown as `prepared_only` in `/api/state` (issue 20).
+
 - Adding a call can name the shared list's namespace (`namespace` in `POST /api/calls`), so a call booked for a pipeline group lands in that group instead of "manual".
 
 - The bundled fonts keep their licences: SIL OFL texts next to the files, entries in NOTICE and the Debian copyright file, and the Debian package now ships NOTICE (lintian error).

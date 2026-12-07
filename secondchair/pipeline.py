@@ -25,7 +25,7 @@ from secondchair.answer.budget import limits, truncate_words
 from secondchair.answer.cost import CostMeter
 from secondchair.answer.kbindex import KnowledgeBase
 from secondchair.answer.clicli import ClaudeCliProvider
-from secondchair.answer.provider import AnthropicProvider, PreparedProvider
+from secondchair.answer.provider import AnthropicProvider, NoModelProvider, PreparedProvider
 from secondchair.audio.source import FileSource
 from secondchair.audio.mac_tap import LIVE_SOURCES, make_live_source
 from secondchair.audio.vad import Endpointer, meter, utterances
@@ -846,7 +846,9 @@ def build_pipeline(config: Any, hub: Hub, *, api_key: str | None = None, base_ur
     cap_text = os.environ.get(COST_CAP_ENV)
     cost = CostMeter(cap_usd=float(cap_text) if cap_text else None)
     provider = None
-    if not transcribe_only and getattr(config, "provider", "api") == "claude-cli":
+    if not transcribe_only and getattr(config, "prepared_only", False):
+        provider = NoModelProvider()           # no question text ever leaves the machine
+    elif not transcribe_only and getattr(config, "provider", "api") == "claude-cli":
         provider = ClaudeCliProvider(model=config.model)   # the subscription login, no key and no API spend
     elif not transcribe_only:                  # transcript-only needs no API key and makes no model call
         if api_key is None:
