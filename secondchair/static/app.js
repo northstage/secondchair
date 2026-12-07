@@ -342,6 +342,7 @@
     model.screenshots = !!s.screenshots;
     model.call = s.interview || null;
     model.consent = !!s.consent;
+    model.audio = s.audio === "mic" ? "mic" : "system";
     model.language = String(s.language || "en").toLowerCase();
     els.language.textContent = model.language.toUpperCase();
     model.mode = s.mode || "interview";
@@ -394,6 +395,15 @@
     if (level > 0.15) quietSince = 0;
     else if (!quietSince) quietSince = now;
     const silent = model.listening && quietSince && now - quietSince > 8000;
+    // After 15 s of silence say what to do: listening to the call audio is the usual mistake in a room meeting.
+    const note = document.getElementById("silence-note");
+    const longSilence = model.listening && quietSince && now - quietSince > 15000;
+    note.hidden = !longSilence;
+    if (longSilence) {
+      note.textContent = model.audio === "mic"
+        ? "No sound from the microphone. Check that it is not muted and that it is the default input."
+        : "No sound from the call on this computer. For a meeting in the room, press Stop, choose \u201cRoom microphone\u201d and press Start again.";
+    }
     els.listening.dataset.heard = String(level > 0.3);
     els.listening.querySelector(".listening-text").textContent = !model.listening ? "Idle" : silent ? "Listening, no sound" : "Listening";
   }

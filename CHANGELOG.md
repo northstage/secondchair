@@ -5,6 +5,8 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+- The live page now says what to do after 15 seconds without sound: choose the room microphone for a meeting in the room, or check that the microphone is not muted.
+
 - Package drafts (Arch, Homebrew, Debian) point at the 0.3.2 release tarball.
 
 ## [0.3.2] - 2026-12-07
