@@ -1,6 +1,8 @@
 #!/usr/bin/make -f
 export PYBUILD_NAME=secondchair
 export PYBUILD_SYSTEM=pyproject
+# the test suite needs pytest, playwright and a browser: CI runs it upstream
+export PYBUILD_DISABLE=test
 
 %:
 	dh $@ --with python3 --buildsystem=pybuild

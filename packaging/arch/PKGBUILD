@@ -6,7 +6,7 @@ pkgdesc='Local-first live assistant for calls and meetings: transcribes on your 
 arch=('any')
 url='https://github.com/northstage/secondchair'
 license=('Apache-2.0')
-depends=('python' 'python-fastapi' 'uvicorn' 'python-anthropic' 'python-icalendar' 'python-recurring-ical-events' 'libpulse')
+depends=('python' 'python-fastapi' 'uvicorn' 'python-anthropic' 'python-pydantic' 'python-icalendar' 'python-recurring-ical-events' 'libpulse')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 optdepends=('python-faster-whisper: speech to text on Linux (needed to transcribe a call)'
             'python-numpy: audio handling for the speech extras'

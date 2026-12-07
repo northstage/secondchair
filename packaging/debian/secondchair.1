@@ -1,0 +1,24 @@
+.TH SECONDCHAIR 1 "December 2026" "secondchair" "User Commands"
+.SH NAME
+secondchair \- local assistant for calls and meetings
+.SH SYNOPSIS
+.B secondchair serve
+[\fIoptions\fR]
+.SH DESCRIPTION
+Starts a local web page (http://127.0.0.1:8765) that transcribes a call or a room on this machine and shows short answers to questions.
+Listening starts only after you accept the consent dialog and press Start. Tell everyone on a call or in a room that it is transcribed.
+.SH OPTIONS
+.TP
+.B \-\-source tap|monitor|mic|file
+Where the audio comes from (on Linux: monitor, mic or file).
+.TP
+.B \-\-mode interview|transcribe
+Show answers, or only transcribe.
+.TP
+.B \-\-language en|de|it
+Language of the speakers.
+.TP
+.B \-\-provider claude\-cli|api
+Live answers through your own Claude login (default) or an API key.
+.SH SEE ALSO
+https://github.com/northstage/secondchair

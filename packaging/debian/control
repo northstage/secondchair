@@ -9,7 +9,7 @@ Rules-Requires-Root: no
 
 Package: secondchair
 Architecture: all
-Depends: ${python3:Depends}, ${misc:Depends}, python3-fastapi, python3-uvicorn, python3-anthropic, python3-icalendar, pulseaudio-utils
+Depends: ${python3:Depends}, ${misc:Depends}, python3-fastapi, python3-uvicorn, python3-anthropic, python3-pydantic, python3-icalendar, python3-recurring-ical-events, pulseaudio-utils
 Recommends: python3-numpy
 Suggests: python3-faster-whisper
 Description: local-first live assistant for calls and meetings
