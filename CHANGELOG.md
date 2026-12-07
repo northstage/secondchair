@@ -7,6 +7,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ### Added
 
+- The Homebrew formula draft installs and passes its test on a clean hosted Apple Silicon runner: Swift helpers built without SwiftPM's sandbox, the Python environment created on first run (Homebrew cannot relink compiled wheels in a keg).
 - A manual `packaging` workflow installs the Homebrew formula draft on a hosted Apple Silicon runner and runs its test.
 - Draft package definitions in `packaging/` (Arch PKGBUILD, Homebrew formula, Debian skeleton); none is built or tested yet.
 
