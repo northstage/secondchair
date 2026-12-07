@@ -1,0 +1,16 @@
+name: Question
+description: Ask how something works
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Please do not paste real call content or personal data.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System (optional)
+      description: macOS or Linux, and the build from the dashboard header

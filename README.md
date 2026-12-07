@@ -7,9 +7,31 @@
 
 **A second chair for any conversation where you have to answer questions live.** secondchair listens to a call or to a room on
 your own computer, writes the transcript there, and when someone asks a question it shows a short answer you can say out loud.
-Audio never leaves your machine, and everything that does leave it is off by default.
+Audio and transcripts stay on your machine. In interview mode the text of a question goes to Claude through your own login when the
+built-in knowledge base has no confident answer; transcribe mode sends nothing to a model. Everything else that could leave the machine is off by default.
 
 Status: working prototype, tested with simulated calls and real ones. Development happens on `main` through pull requests.
+
+## Try it in 5 minutes (no Mac, no API key)
+
+On Linux or a Mac with Python 3.12:
+
+```bash
+git clone https://github.com/northstage/secondchair && cd secondchair
+python3.12 -m venv .venv && .venv/bin/pip install -e ".[stt-linux]"
+.venv/bin/secondchair serve --source monitor --language en
+```
+
+Open http://127.0.0.1:8765, accept the consent dialog and type a question such as "How does a Kubernetes liveness probe differ from a
+readiness probe?" into the box. About 2,700 prepared answers appear at once, without a model call or a login. Live answers for
+other questions use your own Claude CLI login (run `claude`, then `/login`), never an API key.
+
+Limits, up front:
+
+- Apple Silicon Macs are the main target (the system-audio tap). Linux hears a call through a PipeWire or PulseAudio monitor and is less tested.
+- Live answers need your own Claude CLI login. Without it, prepared answers and transcripts still work.
+- English is the strongest language; German and Italian work but the speech model is weaker and fewer answers are translated.
+- It is a working prototype (0.3.0). Tell everyone on a call or in a room that it is transcribed.
 
 ## Where it helps
 

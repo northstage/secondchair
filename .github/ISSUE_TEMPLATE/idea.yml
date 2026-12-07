@@ -1,0 +1,17 @@
+name: Idea
+description: A feature or change you would like
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: secondchair will not get features that hide it from other people on a call, from screen sharing or from proctoring software.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?

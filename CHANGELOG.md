@@ -7,6 +7,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ### Added
 
+- Issue templates (bug, idea, question); a five-minute try-it section and the limits at the top of the README, and a README line that says what leaves the machine.
 - A Claude Code skill (`skills/secondchair/SKILL.md`) that the Mac installer copies to `~/.claude/skills/secondchair`; the logo and brand files in `docs/brand/`, the logo in the README.
 - Install with your Claude: a ready-made text to paste into Claude Code (`docs/INSTALL-WITH-CLAUDE.md`); the setup guide no longer calls the repository private.
 - A manual `screenshots` CI job draws the website screenshots from made-up data (Acme Web, Example Corp, invented people) and uploads them as an artifact; `live_app` accepts a custom answer for it.
