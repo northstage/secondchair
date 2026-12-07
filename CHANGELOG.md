@@ -5,17 +5,14 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-07
+
 - Setting "Prepared answers only": no question text is sent to a model; a question without a prepared answer shows a note instead. Off by default, shown as `prepared_only` in `/api/state` (issue 20).
-
 - Adding a call can name the shared list's namespace (`namespace` in `POST /api/calls`), so a call booked for a pipeline group lands in that group instead of "manual".
-
 - The bundled fonts keep their licences: SIL OFL texts next to the files, entries in NOTICE and the Debian copyright file, and the Debian package now ships NOTICE (lintian error).
-
 - Dashboard restyled to match northstage.io: Domine headings over Source Sans 3 (bundled, nothing loaded from outside), pill buttons, teal on light and amber on dark as the single accent.
 - Debian packaging: the man page path in `secondchair.manpages` is now `debian/secondchair.1`, so the binary build finds it.
-
 ### Added
-
 - Packaging fixes from the first Debian and Arch builds: the Debian build skips the test suite (needs pytest and a browser; CI runs it), a manual page, a watch file and python3-pydantic; the PKGBUILD depends on python-pydantic.
 - The Homebrew formula draft installs and passes its test on a clean hosted Apple Silicon runner: Swift helpers built without SwiftPM's sandbox, the Python environment created on first run (Homebrew cannot relink compiled wheels in a keg).
 - A manual `packaging` workflow installs the Homebrew formula draft on a hosted Apple Silicon runner and runs its test.

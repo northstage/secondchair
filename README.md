@@ -31,7 +31,7 @@ Limits, up front:
 - Apple Silicon Macs are the main target (the system-audio tap). Linux hears a call through a PipeWire or PulseAudio monitor and is less tested.
 - Live answers need your own Claude CLI login. Without it, prepared answers and transcripts still work.
 - English is the strongest language; German and Italian work but the speech model is weaker and fewer answers are translated.
-- It is a working prototype (0.3.1). Tell everyone on a call or in a room that it is transcribed.
+- It is a working prototype (0.3.2). Tell everyone on a call or in a room that it is transcribed.
 
 ## Where it helps
 
