@@ -13,8 +13,8 @@ class Secondchair < Formula
     venv = libexec/"venv"
     system Formula["python@3.12"].opt_bin/"python3.12", "-m", "venv", venv
     system venv/"bin/pip", "install", "--quiet", ".[stt-mac]"
-    system "swift", "build", "-c", "release", "--package-path", "native/tap"
-    system "swift", "build", "-c", "release", "--package-path", "native/screen"
+    system "swift", "build", "--disable-sandbox", "-c", "release", "--package-path", "native/tap"
+    system "swift", "build", "--disable-sandbox", "-c", "release", "--package-path", "native/screen"
     libexec.install "native/tap/.build/release/secondchair-tap"
     libexec.install "native/screen/.build/release/secondchair-screen"
     bin.install_symlink venv/"bin/secondchair"
