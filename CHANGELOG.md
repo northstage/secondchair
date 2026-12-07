@@ -5,6 +5,8 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+- Dashboard restyled to match northstage.io: Domine headings over Source Sans 3 (bundled, nothing loaded from outside), pill buttons, teal on light and amber on dark as the single accent.
+
 ### Added
 
 - Packaging fixes from the first Debian and Arch builds: the Debian build skips the test suite (needs pytest and a browser; CI runs it), a manual page, a watch file and python3-pydantic; the PKGBUILD depends on python-pydantic.

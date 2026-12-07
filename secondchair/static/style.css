@@ -1,22 +1,31 @@
+/* Northstage look (same tokens and fonts as northstage.io): Domine headings over Source Sans 3, pill buttons,
+   the accent only as an edge or a filled button. Fonts are bundled so the app works offline and sends nothing out. */
+@font-face { font-family: "Domine"; font-weight: 400; font-display: swap; src: url("/static/fonts/domine-400.woff2") format("woff2"); }
+@font-face { font-family: "Domine"; font-weight: 600; font-display: swap; src: url("/static/fonts/domine-600.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("/static/fonts/sourcesans3-400.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: swap; src: url("/static/fonts/sourcesans3-600.woff2") format("woff2"); }
+
 /* secondchair dashboard. Compact, no horizontal scroll, light and dark via custom properties. */
 
 :root {
+  --display: Domine, Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light dark;
-  --bg: #f4f5f7;
+  --bg: #f4f6f6;
   --card: #ffffff;
-  --fg: #111418;
-  --muted: #4b5563;
-  --key: #0b3d6e;
-  --accent: #0b5cad;
-  --border: #c9ced6;
-  --code-bg: #eef1f5;
-  --skeleton: #dfe3e9;
+  --fg: #14191a;
+  --muted: #4d5a5b;
+  --key: #0b6b63;
+  --accent: #0b6b63;
+  --border: #c9d2d2;
+  --code-bg: #e9eeee;
+  --skeleton: #dde3e3;
   --over: #92400e;
   --err-bg: #fde8e8;
   --err-fg: #7f1d1d;
-  --focus: #0b5cad;
+  --focus: #0b6b63;
   --btn-bg: #ffffff;
-  --start: #14532d;
+  --start: #0b6b63;
   --stop: #7f1d1d;
   --dot-on: #15803d;
   --dot-off: #6b7280;
@@ -25,21 +34,21 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0f1115;
-    --card: #181c23;
-    --fg: #f3f4f6;
-    --muted: #b6bec9;
-    --key: #9fd6ff;
-    --accent: #7cc4ff;
-    --border: #3a4250;
-    --code-bg: #0b0d11;
-    --skeleton: #2a303b;
+    --bg: #16191b;
+    --card: #1f2427;
+    --fg: #eef2f1;
+    --muted: #a7b1b0;
+    --key: #f2b33d;
+    --accent: #f2b33d;
+    --border: #39424a;
+    --code-bg: #101315;
+    --skeleton: #2f3639;
     --over: #fcd34d;
     --err-bg: #3b1212;
     --err-fg: #fecaca;
-    --focus: #7cc4ff;
-    --btn-bg: #222833;
-    --start: #86efac;
+    --focus: #f2b33d;
+    --btn-bg: #262d31;
+    --start: #f2b33d;
     --stop: #fca5a5;
     --dot-on: #4ade80;
     --dot-off: #9ca3af;
@@ -48,21 +57,21 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1115;
-  --card: #181c23;
-  --fg: #f3f4f6;
-  --muted: #b6bec9;
-  --key: #9fd6ff;
-  --accent: #7cc4ff;
-  --border: #3a4250;
-  --code-bg: #0b0d11;
-  --skeleton: #2a303b;
+  --bg: #16191b;
+  --card: #1f2427;
+  --fg: #eef2f1;
+  --muted: #a7b1b0;
+  --key: #f2b33d;
+  --accent: #f2b33d;
+  --border: #39424a;
+  --code-bg: #101315;
+  --skeleton: #2f3639;
   --over: #fcd34d;
   --err-bg: #3b1212;
   --err-fg: #fecaca;
-  --focus: #7cc4ff;
-  --btn-bg: #222833;
-  --start: #86efac;
+  --focus: #f2b33d;
+  --btn-bg: #262d31;
+  --start: #f2b33d;
   --stop: #fca5a5;
   --dot-on: #4ade80;
   --dot-off: #9ca3af;
@@ -79,7 +88,7 @@ html, body {
 body {
   background: var(--bg);
   color: var(--fg);
-  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 17px/1.4 var(--body);
   min-height: 100vh;
 }
 
@@ -718,3 +727,22 @@ select, input[type="text"], input[type="url"] { min-height: 32px; padding: 4px 8
 .spk-0 { color: #2f6fde; } .spk-1 { color: #d9480f; } .spk-2 { color: #2b8a3e; } .spk-3 { color: #9c36b5; }
 .spk-4 { color: #c92a2a; } .spk-5 { color: #0b7285; } .spk-6 { color: #b35c00; } .spk-7 { color: #5c7cfa; }
 .spk-8 { color: #a61e4d; } .spk-9 { color: #6b7280; }
+
+
+/* ---- Northstage look, last so it wins ---- */
+.brand, .headline, h1, h2, h3, .screen h2, .panel h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.005em; }
+.brand { font-size: 18px; }
+.headline { font-weight: 600; }
+.btn, .seg, .segmented { border-radius: 9999px; }
+.btn { border-color: var(--border); }
+.btn.primary, .btn.start { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.btn.start:not(:disabled):hover { background: transparent; color: var(--fg); }
+.btn.stop { border-color: var(--stop); }
+.segmented { padding: 2px; }
+.seg { border-radius: 9999px; }
+.card, .panel, .screen, .answer, .row-card { border-radius: 12px; }
+.card.answer-card, .answer { border-left: 4px solid var(--accent); }
+select, input[type="url"], input[type="text"], textarea, .ask select { border-radius: 12px; }
+.top { border-bottom-color: var(--border); }
+a { color: var(--accent); }
+.btn.primary, .btn.start, .btn.stop { font-size: 16px; min-height: 44px; padding: 6px 20px; }
