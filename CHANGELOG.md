@@ -7,6 +7,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ### Added
 
+- A manual `packaging` workflow installs the Homebrew formula draft on a hosted Apple Silicon runner and runs its test.
 - Draft package definitions in `packaging/` (Arch PKGBUILD, Homebrew formula, Debian skeleton); none is built or tested yet.
 
 ## [0.3.1] - 2026-12-07

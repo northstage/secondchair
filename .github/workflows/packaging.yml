@@ -1,0 +1,19 @@
+name: packaging
+# Manual: install the Homebrew formula draft on a hosted Apple Silicon runner (a clean machine) and run its test.
+on:
+  workflow_dispatch:
+jobs:
+  homebrew:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the formula from a throwaway tap
+        run: |
+          brew tap-new --no-git local/test
+          mkdir -p "$(brew --repository local/test)/Formula"
+          cp packaging/homebrew/secondchair.rb "$(brew --repository local/test)/Formula/secondchair.rb"
+          brew install --formula local/test/secondchair
+      - name: Run the formula test
+        run: brew test local/test/secondchair
+      - name: The command runs
+        run: secondchair --help
