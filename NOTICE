@@ -24,3 +24,8 @@ TitaNet-small speaker embedding model (nemo_en_titanet_small.onnx)
   ONNX export distributed by the sherpa-onnx project. Downloaded on first use; not redistributed here.
   Used under the terms NVIDIA publishes for the NeMo toolkit and its models (Apache License 2.0 for the toolkit;
   NVIDIA's model card for the TitaNet family states CC BY 4.0). See docs/DIARIZATION.md.
+
+Fonts bundled in the dashboard (secondchair/static/fonts), so the app loads nothing from outside:
+  Domine, Copyright 2012 Pablo Impallari and Rodrigo Fuenzalida, 2020 The Domine Project Authors.
+  Source Sans 3, Copyright 2010-2024 Adobe, with Reserved Font Name 'Source'.
+  Both are licensed under the SIL Open Font License 1.1; the licence texts sit next to the font files.
