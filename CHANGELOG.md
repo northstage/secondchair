@@ -5,6 +5,8 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+- Transcribe mode on a wide screen shows the transcript as one wide, readable column that follows the newest line (older lines dimmed, no timing figures, no answer card or ask box). Before it sat in the narrow side column and did not scroll to the end.
+
 ## [0.3.3] - 2026-12-07
 
 - The live page now says what to do after 15 seconds without sound: choose the room microphone for a meeting in the room, or check that the microphone is not muted.

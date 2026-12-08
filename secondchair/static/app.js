@@ -204,7 +204,7 @@
         if (!ev.on) showLevel(0);
         break;
       case "transcript":
-        model.transcript.push(typeof ev.stt_ms === "number" ? ev.text + "  [" + (ev.stt_ms / 1000).toFixed(1) + " s]" : ev.text);
+        model.transcript.push(typeof ev.stt_ms === "number" && model.mode !== "transcribe" ? ev.text + "  [" + (ev.stt_ms / 1000).toFixed(1) + " s]" : ev.text);
         const keep = model.mode === "transcribe" ? 500 : 3;
         if (model.transcript.length > keep) model.transcript.splice(0, model.transcript.length - keep);
         break;
@@ -653,6 +653,8 @@
   }
 
   function renderTranscript() {
+    const box = els.transcript;
+    const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 80;     // follow the newest line unless the reader scrolled up
     els.transcript.replaceChildren(
       ...model.transcript.slice(model.mode === "transcribe" ? -500 : -3).map((line) => {
         const li = document.createElement("li");
@@ -660,6 +662,7 @@
         return li;
       })
     );
+    if (atEnd) box.scrollTop = box.scrollHeight;
   }
 
   function renderHistory() {

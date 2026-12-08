@@ -751,3 +751,23 @@ a { color: var(--accent); }
 .row .btn.start, .row .btn.stop { min-height: 36px; height: 38px; padding: 0 20px; font-size: 15px; line-height: 1; }
 .row .btn.ghost { min-height: 36px; height: 36px; }
 .btn.start:disabled { background: transparent; color: var(--muted); border-color: var(--border); opacity: 0.7; }
+
+/* ---- Transcribe mode: the transcript is the page (no answer card, no ask box, one wide column that follows the newest line) ---- */
+body[data-mode="transcribe"] .col-main,
+body[data-mode="transcribe"] .screen,
+body[data-mode="transcribe"] .ask-images,
+body[data-mode="transcribe"] .ask-note { display: none; }
+body[data-mode="transcribe"] .cols { grid-template-columns: minmax(0, 1fr); }
+@container live (min-width: 820px) {
+  body[data-mode="transcribe"] .cols { grid-template-columns: minmax(0, 1fr); }
+}
+body[data-mode="transcribe"] .layer3 { padding: 16px 20px; }
+body[data-mode="transcribe"] .layer3 > summary,
+body[data-mode="transcribe"] .layer3 > .sub { display: none; }
+body[data-mode="transcribe"] .transcript {
+  max-height: calc(100vh - 190px); min-height: 40vh; overflow-y: auto; scroll-behavior: smooth;
+  font-size: 19px; line-height: 1.55; max-width: 72ch;
+}
+body[data-mode="transcribe"] .transcript li { color: var(--fg); }
+body[data-mode="transcribe"] .transcript li + li { margin-top: 14px; }
+body[data-mode="transcribe"] .transcript li:not(:last-child) { color: var(--muted); }
