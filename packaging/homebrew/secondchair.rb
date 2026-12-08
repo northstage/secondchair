@@ -1,8 +1,8 @@
 class Secondchair < Formula
   desc "Local-first live assistant for calls and meetings"
   homepage "https://secondchair.northstage.io"
-  url "https://github.com/northstage/secondchair/releases/download/v0.3.2/secondchair-0.3.2.tar.gz"
-  sha256 "fef8613fdf9f303fd179d28a68614307e88c91de53d34fb70b549fc4abb3c1f2"
+  url "https://github.com/northstage/secondchair/releases/download/v0.3.3/secondchair-0.3.3.tar.gz"
+  sha256 "3197f075ca8a0eea5349e961791cc689a5bce11d9d03b5c881dcc0e6deb631ef"
   license "Apache-2.0"
 
   depends_on arch: :arm64
