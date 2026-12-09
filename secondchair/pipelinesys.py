@@ -23,6 +23,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlencode, urlparse
@@ -287,10 +288,24 @@ def to_event(row: dict[str, Any], process: dict[str, Any] | None = None) -> dict
             "vocabulary": callplan.vocabulary(people, callplan.company_term(item.get("company")))}
 
 
+def aware(stamp: str, zone: str | None = None) -> datetime:
+    """A call time as an aware datetime. A time without an offset is wall-clock time in `zone` (an IANA name such as
+    Europe/Zurich), else in this machine's zone. Raises ValueError for a stamp or zone that does not parse."""
+    when = datetime.fromisoformat(stamp.strip().replace("Z", "+00:00"))
+    if when.tzinfo is not None:
+        return when
+    if zone:
+        try:
+            return when.replace(tzinfo=ZoneInfo(zone))
+        except (ZoneInfoNotFoundError, ValueError) as exc:
+            raise ValueError(f"unknown time zone {zone!r}") from exc
+    return when.astimezone()                 # a naive datetime is read as this machine's local time
+
+
 def _utc(stamp: str) -> str:
-    """A call time with an offset: the pipeline reads a time without one as UTC, so a local 09:10 would show an hour late."""
+    """A call time as UTC with a Z: the pipeline reads a time without one as UTC, so a local 09:10 would show an hour late."""
     try:
-        when = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        when = aware(stamp)
     except ValueError:
         return stamp
     return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")

@@ -9,6 +9,7 @@ import asyncio
 import ipaddress
 import json
 import logging
+import re
 import secrets
 import time
 from dataclasses import replace
@@ -128,7 +129,8 @@ def vocab_for_now(calls: list[dict[str, Any]], now: datetime | None = None) -> s
 
 class CallIn(BaseModel):
     title: str = Field(min_length=1, max_length=200)
-    start: str = Field(min_length=10, max_length=40)       # ISO 8601, local time unless it carries an offset
+    start: str = Field(min_length=10, max_length=40)       # ISO 8601; with an offset (Z, +01:00) it is exact, without one it is wall-clock time in `tz`, else on this machine
+    tz: str | None = Field(default=None, max_length=64)    # IANA zone for a start without an offset, e.g. Europe/Zurich; not stored
     url: str | None = Field(default=None, max_length=600)
     language: str = "de"
     note: str | None = Field(default=None, max_length=500)
@@ -620,7 +622,13 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
 
     @app.post("/api/calls")
     async def api_calls_add(body: CallIn) -> dict[str, Any]:
-        call = {"id": "sc-" + secrets.token_hex(6), **body.model_dump()}
+        try:
+            moment = pipelinesys.aware(body.start, body.tz)
+        except ValueError as exc:
+            raise HTTPException(422, f"start: {exc}") from exc
+        naive = not re.search(r"(Z|[+-]\d\d:?\d\d)$", body.start.strip())      # no offset given: tell the caller which zone was assumed
+        call = {"id": "sc-" + secrets.token_hex(6), **body.model_dump(exclude={"tz"})}
+        call["start"] = moment.astimezone().isoformat(timespec="minutes")     # one form everywhere: this machine's wall clock plus its offset
         call["vocabulary"] = callplan.vocabulary(body.vocabulary, callplan.names_from(body.interviewers))
         shared = False
         system = pipeline_system()
@@ -632,7 +640,7 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
                 shared = False
         if not shared:
             save_calls(load_calls() + [call])
-        return {**call, "shared": shared}
+        return {**call, "shared": shared, **({"assumed_zone": body.tz or moment.astimezone().tzname()} if naive else {})}
 
     @app.delete("/api/calls/{call_id}")
     async def api_calls_delete(call_id: str) -> dict[str, bool]:

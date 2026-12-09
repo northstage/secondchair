@@ -557,3 +557,46 @@ def test_a_session_started_from_a_call_without_a_pipeline_interview_takes_the_na
 def test_call_body_namespace():
     assert pipelinesys.call_body({"title": "T", "start": "2026-12-07T09:10"})["namespace"] == "manual"
     assert pipelinesys.call_body({"title": "T", "start": "2026-12-07T09:10", "namespace": "liip"})["namespace"] == "liip"
+
+
+def test_aware_reads_a_time_without_an_offset_in_the_given_zone_else_on_this_machine():
+    """conftest pins Europe/Zurich. The same wall time means different moments in different zones: say which."""
+    assert pipelinesys.aware("2026-12-09T10:30").utcoffset() == timedelta(hours=1)
+    assert pipelinesys.aware("2026-07-09T10:30").utcoffset() == timedelta(hours=2)           # summer time is applied
+    assert pipelinesys.aware("2026-12-09T10:30", "UTC").utcoffset() == timedelta(0)
+    assert pipelinesys.aware("2026-12-09T10:30", "America/New_York").utcoffset() == timedelta(hours=-5)
+    assert pipelinesys.aware("2026-12-09T10:30:00Z", "America/New_York").utcoffset() == timedelta(0)    # an offset wins
+    with pytest.raises(ValueError):
+        pipelinesys.aware("2026-12-09T10:30", "Nowhere/Land")
+    with pytest.raises(ValueError):
+        pipelinesys.aware("tomorrow at ten")
+
+
+@pytest.mark.parametrize("start, zone, shown", [
+    ("2026-12-09T10:30", None, "2026-12-09T10:30"),                  # this machine's clock
+    ("2026-12-09T10:30:00+01:00", None, "2026-12-09T10:30"),
+    ("2026-12-09T09:30:00Z", None, "2026-12-09T10:30"),              # the form the shared list stores
+    ("2026-12-09T09:30", "UTC", "2026-12-09T10:30"),                 # a caller in another zone says so
+    ("2026-12-09T04:30", "America/New_York", "2026-12-09T10:30"),
+])
+def test_a_call_shows_at_the_same_wall_time_however_its_start_was_written(tmp_path, monkeypatch, start, zone, shown):
+    """The regression from 8 and 9 December: calls showed an hour late. Whatever way the start is written, the Upcoming list
+    must show the moment it names, in this machine's wall clock, through the shared list and through this device alone."""
+    sys_, http = system([])
+    sys_ = pipelinesys.PipelineSystem(sys_.url, TOKEN, opener=http, calls_token="calls-tok")
+    monkeypatch.setattr(pipelinesys, "load", lambda directory=None, env=None: sys_)
+    payload = {"title": "Acme: sync", "start": start, **({"tz": zone} if zone else {})}
+    with TestClient(app_for(tmp_path, tmp_path)) as client:
+        added = client.post("/api/calls", json=payload).json()
+        assert added["shared"] is True and "tz" not in added
+        assert client.get("/api/upcoming?refresh=true").json()["events"][0]["start"] == shown
+        http.down = True
+        local = client.post("/api/calls", json={**payload, "title": "Acme: local"}).json()
+        assert local["shared"] is False and local["start"][:16] == shown
+        assert ("assumed_zone" in added) == ("+" not in start and "Z" not in start)     # a start without an offset says what was assumed
+
+
+def test_a_bad_start_or_zone_is_refused_instead_of_guessed(tmp_path):
+    with TestClient(app_for(tmp_path, tmp_path)) as client:
+        assert client.post("/api/calls", json={"title": "x", "start": "next tuesday ok"}).status_code == 422
+        assert client.post("/api/calls", json={"title": "x", "start": "2026-12-09T10:30", "tz": "Nowhere/Land"}).status_code == 422

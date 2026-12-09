@@ -5,6 +5,8 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+- A call's time can no longer drift by an hour. `POST /api/calls` reads a start with an offset (`Z`, `+01:00`) exactly, reads one without an offset as wall-clock time in the new optional `tz` (an IANA name such as `Europe/Zurich`) or else on this machine, stores one form (this machine's wall time plus its offset), answers `assumed_zone` when it had to assume, and refuses a start or zone it cannot read (422) instead of guessing. Tests cover every spelling through the shared list and through this device alone.
+
 ## [0.3.3] - 2026-12-08
 
 - Transcribe mode on a wide screen shows the transcript as one wide, readable column that follows the newest line (older lines dimmed, no timing figures, no answer card or ask box). Before it sat in the narrow side column and did not scroll to the end.
