@@ -113,8 +113,13 @@ class ConsentIn(BaseModel):
 
 
 def vocab_for_now(calls: list[dict[str, Any]], now: datetime | None = None) -> str | None:
-    """Names and terms of the call that is on now (from 15 minutes before its start to 90 minutes after), else None."""
+    """Names and terms of the call that is on now (from 15 minutes before its start to 90 minutes after), else None.
+
+    The same call can be listed twice (a pipeline interview and a call added by hand share the meeting link): their
+    terms are merged, the first one's first, so terms typed on one are not lost behind the other."""
     now = now or datetime.now()
+    terms: list[str] = []
+    link = None
     for call in sorted(calls, key=lambda c: c["start"]):
         try:
             start = datetime.fromisoformat(call["start"])
@@ -122,9 +127,13 @@ def vocab_for_now(calls: list[dict[str, Any]], now: datetime | None = None) -> s
             continue
         if start.tzinfo is not None:
             start = start.astimezone().replace(tzinfo=None)
-        if start - timedelta(minutes=15) <= now <= start + timedelta(minutes=90) and call.get("vocabulary"):
-            return ", ".join(call["vocabulary"])
-    return None
+        if not (start - timedelta(minutes=15) <= now <= start + timedelta(minutes=90) and call.get("vocabulary")):
+            continue
+        if terms and not (link and call.get("url") == link):
+            break
+        link = link or call.get("url")
+        terms = callplan.vocabulary(terms, call["vocabulary"])
+    return ", ".join(terms) or None
 
 
 class CallIn(BaseModel):

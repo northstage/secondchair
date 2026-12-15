@@ -5,6 +5,7 @@ Every merged change adds a line under "Unreleased" in the same pull request. Wor
 
 ## [Unreleased]
 
+- The speech vocabulary of a call that is listed twice (a pipeline interview and a call added by hand with the same meeting link) is now merged. Before, only the first entry's terms were used, so terms typed on the second were ignored.
 - A call's time can no longer drift by an hour. `POST /api/calls` reads a start with an offset (`Z`, `+01:00`) exactly, reads one without an offset as wall-clock time in the new optional `tz` (an IANA name such as `Europe/Zurich`) or else on this machine, stores one form (this machine's wall time plus its offset), answers `assumed_zone` when it had to assume, and refuses a start or zone it cannot read (422) instead of guessing. Tests cover every spelling through the shared list and through this device alone.
 
 ## [0.3.3] - 2026-12-08
