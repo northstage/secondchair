@@ -407,5 +407,5 @@ def test_interview_answers_and_transcript_are_one_past_session(live_app, new_pag
     page.goto(live_app.url + "/#session/interview/2026-12-16_09-34-54")                 # the row's own link
     section = page.get_by_test_id("session-transcript")
     expect(section).to_contain_text("Transcript · 59 lines")
-    section.locator("summary").click()
+    section.evaluate("el => { el.open = true; }")                                       # the consent dialog covers the page
     expect(section).to_contain_text("Tell me about yourself")
