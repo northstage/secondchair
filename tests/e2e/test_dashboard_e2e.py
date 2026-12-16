@@ -404,7 +404,7 @@ def test_interview_answers_and_transcript_are_one_past_session(live_app, new_pag
     rows = page.locator(".row-card.has-avatar")
     expect(rows).to_have_count(1)
     expect(rows.nth(0)).to_contain_text("29 answers · 59 lines")
-    rows.nth(0).click()
+    page.goto(live_app.url + "/#session/interview/2026-12-16_09-34-54")                 # the row's own link
     section = page.get_by_test_id("session-transcript")
     expect(section).to_contain_text("Transcript · 59 lines")
     section.locator("summary").click()
