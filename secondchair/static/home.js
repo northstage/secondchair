@@ -172,9 +172,19 @@
     } catch (_) { /* offline */ }
   }
 
+  // An interview-mode call writes an answers log and a whole-call transcript under one start time: one session in the list.
+  function mergeSessions(list) {
+    const transcripts = new Map(list.filter((s) => s.kind === "transcript").map((s) => [s.name, s]));
+    const hasAnswers = (name) => list.some((s) => s.kind === "interview" && s.name === name);
+    return list.filter((s) => s.kind !== "transcript" || !hasAnswers(s.name)).map((s) => {
+      const t = s.kind === "interview" ? transcripts.get(s.name) : null;
+      return t ? { ...s, lines: t.count, title: s.title || t.title, interview_id: s.interview_id || t.interview_id } : s;
+    });
+  }
+
   async function loadSessions() {
     try {
-      data.sessions = await api("GET", "/api/sessions");
+      data.sessions = mergeSessions(await api("GET", "/api/sessions"));
     } catch (_) { /* optional */ }
   }
 
@@ -376,7 +386,7 @@
     const stamp = when.toLocaleDateString([], { day: "numeric", month: "short" }) + " " + clock(item.started);
     const kindLabel = item.kind === "interview" ? "Interview" : "Transcript";
     const facts = [stamp, item.minutes ? item.minutes + " min" : null, (item.languages || []).map((l) => LANG_NAMES[l] || l).join(", ") || null,
-      item.kind === "interview" ? item.count + " answers" + (item.average !== null ? " · avg " + item.average : "") : item.count + " lines"]
+      item.kind === "interview" ? item.count + " answers" + (item.average !== null ? " · avg " + item.average : "") + (item.lines ? " · " + item.lines + " lines" : "") : item.count + " lines"]
       .filter(Boolean).join(" · ");
     const chip = item.interview_id ? badge("Linked to a pipeline call")
       : item.suggested && item.call_title ? badge("Probably this call") : null;
@@ -576,6 +586,26 @@
     return bar;
   }
 
+  // The whole-call transcript of an interview-mode session, opened on demand under its answers.
+  function transcriptSection(name, count) {
+    const body = h("ul", { class: "lines" });
+    const box = h("details", { class: "panel", "data-testid": "session-transcript" }, h("summary", { text: "Transcript · " + count + " lines" }), body);
+    let loaded = false;
+    box.addEventListener("toggle", async () => {
+      if (!box.open || loaded) return;
+      loaded = true;
+      try {
+        const detail = await api("GET", "/api/sessions/transcript/" + encodeURIComponent(name));
+        body.replaceChildren(...detail.lines.map((line) => h("li", {}, h("time", { text: line.at ? clock(line.at) : "" }), " ",
+          line.speaker ? h("strong", { text: line.speaker + ": " }) : null, line.text)));
+      } catch (error) {
+        loaded = false;
+        body.replaceChildren(h("li", { class: "muted", text: error.message }));
+      }
+    });
+    return box;
+  }
+
   async function renderSession(kind, name) {
     const view = $("view-session");
     view.replaceChildren(pageNav(), h("a", { class: "more", href: "#past", text: "← Past sessions" }));
@@ -595,6 +625,8 @@
     if (kind === "interview") {
       if (detail.answers.length === 0) view.append(h("p", { class: "muted", text: "No answers in this session." }));
       view.append(h("ol", { class: "answers" }, detail.answers.map(answerCard)));
+      const merged = data.sessions.find((s) => s.kind === "interview" && s.name === name);
+      if (merged && merged.lines) view.append(transcriptSection(name, merged.lines));
     } else {
       const labelled = detail.lines.some((line) => typeof line.speaker === "string");
       const speakersPanel = h("section", { class: "panel", hidden: !labelled, "data-testid": "speakers" });

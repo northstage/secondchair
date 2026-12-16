@@ -385,3 +385,27 @@ def test_a_call_page_fills_the_people_in_the_room_from_the_invite(live_app, new_
     page.locator("#view-call").get_by_test_id("audio-source").select_option("mic")
     expect(page.locator("#view-call").get_by_test_id("roster")).to_have_value("")
     expect(page.locator("#view-call").get_by_test_id("roster-hint")).to_have_text("Invite has 14 people; type who is in the room.")
+
+
+def test_interview_answers_and_transcript_are_one_past_session(live_app, new_page):
+    import json
+    base = {"rated": 0, "average": None, "interview_id": None, "languages": ["en"], "minutes": 43, "title": "",
+            "name": "2026-12-16_09-34-54", "started": "2026-12-16T09:34:54"}
+    sessions = [{**base, "kind": "transcript", "count": 59},
+                {**base, "kind": "interview", "count": 29}]
+    answers = {**base, "kind": "interview", "count": 29, "answers": []}
+    transcript = {**base, "kind": "transcript", "count": 59,
+                  "lines": [{"at": "2026-12-16T09:35:11", "text": "Tell me about yourself", "language": "en"}]}
+    page = new_page(*PHONE)
+    page.route("**/api/sessions", lambda route: route.fulfill(content_type="application/json", body=json.dumps(sessions)))
+    page.route("**/api/sessions/interview/*", lambda route: route.fulfill(content_type="application/json", body=json.dumps(answers)))
+    page.route("**/api/sessions/transcript/*", lambda route: route.fulfill(content_type="application/json", body=json.dumps(transcript)))
+    page.goto(live_app.url + "/#past")
+    rows = page.locator(".row-card.has-avatar")
+    expect(rows).to_have_count(1)
+    expect(rows.nth(0)).to_contain_text("29 answers · 59 lines")
+    rows.nth(0).click()
+    section = page.get_by_test_id("session-transcript")
+    expect(section).to_contain_text("Transcript · 59 lines")
+    section.locator("summary").click()
+    expect(section).to_contain_text("Tell me about yourself")
