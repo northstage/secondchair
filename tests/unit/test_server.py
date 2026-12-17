@@ -351,13 +351,13 @@ def test_starting_another_call_empties_the_live_page(tmp_path):
     app = create_app(Config(assume_consent=True, settings_path=str(tmp_path / "s.json"), calls_path=str(tmp_path / "c.json"),
                             interview_log_dir=str(tmp_path / "i"), transcript_dir=str(tmp_path / "t")), pipeline_factory=_logged_factory(tmp_path))
     with TestClient(app) as client:
-        client.post("/api/start", json={"interview_id": "int_a", "interview_title": "A"})
+        client.post("/api/start", json={"interview_id": "int_15df3960141122fb", "interview_title": "A"})
         app.state.hub.publish({"type": "transcript", "text": "old line"})
         client.post("/api/stop")
-        client.post("/api/start", json={"interview_id": "int_a", "interview_title": "A"})
+        client.post("/api/start", json={"interview_id": "int_15df3960141122fb", "interview_title": "A"})
         assert any(e.get("text") == "old line" for e in app.state.hub.snapshot())      # the same call continues
         client.post("/api/stop")
-        client.post("/api/start", json={"interview_id": "int_b", "interview_title": "B"})
+        client.post("/api/start", json={"interview_id": "int_26e0a071252233ac", "interview_title": "B"})
         assert not any(e.get("text") == "old line" for e in app.state.hub.snapshot())  # another call starts empty
 
 
