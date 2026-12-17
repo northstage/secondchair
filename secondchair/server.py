@@ -1053,6 +1053,8 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
             if pipe is not None and pipe.listening:
                 raise HTTPException(status_code=409, detail="stop listening before changing mode, language or vocabulary")
             if "interview_id" in body.model_fields_set:       # the call page names the call (or none); a bare Start keeps it
+                if (body.interview_id or None) != (session.call[0] if session.call else None):
+                    session.pipeline = None      # another call than the last one: its own files and an empty Live page, whatever the pause
                 session.call = (body.interview_id, body.interview_title or "", time.monotonic()) if body.interview_id else None
             changed = False
             if body.mode and body.mode != config.mode:
