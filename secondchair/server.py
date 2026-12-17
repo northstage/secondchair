@@ -415,6 +415,8 @@ def create_app(config: Config, *, pipeline_factory: Callable[[Hub], Pipeline] | 
 
     def get_pipeline() -> Pipeline:
         if session.pipeline is None:
+            hub.clear()      # a new session: the lines and answers of the previous call must not come back on a reload or a second device
+            hub.publish({"type": "session"}, record=False)      # open pages empty themselves too
             session.pipeline = factory(hub)
         return session.pipeline
 

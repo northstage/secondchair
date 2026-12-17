@@ -75,3 +75,10 @@ async def test_publish_never_blocks_without_subscribers():
     for n in range(1000):
         hub.publish(event(n))
     assert len(hub.snapshot()) == HISTORY
+
+
+def test_clear_forgets_the_history():
+    hub = Hub()
+    hub.publish({"type": "transcript", "text": "old"})
+    hub.clear()
+    assert hub.snapshot() == []

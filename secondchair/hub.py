@@ -32,6 +32,10 @@ class Hub:
                 self.dropped += 1
             queue.put_nowait(event)
 
+    def clear(self) -> None:
+        """Forget the retained history, so a client that connects later starts from an empty page."""
+        self._history.clear()
+
     def subscribe(self) -> asyncio.Queue[dict[str, Any]]:
         queue: asyncio.Queue[dict[str, Any]] = asyncio.Queue(maxsize=self._queue_size)
         self._subscribers.add(queue)

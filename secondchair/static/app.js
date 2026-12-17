@@ -418,7 +418,9 @@
       renderControls();
       return;
     }
-    if (ev.type === "snapshot") {
+    if (ev.type === "session") {      // a new call began: nothing of the previous one stays on the page
+      resetModel();
+    } else if (ev.type === "snapshot") {
       resetModel();
       (ev.events || []).forEach((item) => applyEvent(item, false));
       applyState(ev.state);
